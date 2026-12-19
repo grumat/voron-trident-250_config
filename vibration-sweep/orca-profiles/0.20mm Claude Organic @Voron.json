@@ -14,7 +14,7 @@
 	"from": "User",
 	"gap_fill_target": "everywhere",
 	"gap_infill_speed": [
-		"86"
+		"72"
 	],
 	"infill_wall_overlap": "40%",
 	"inherits": "0.20mm Standard @Voron",
@@ -22,10 +22,10 @@
 		"64"
 	],
 	"initial_layer_speed": [
-		"45"
+		"32"
 	],
 	"inner_wall_speed": [
-		"200"
+		"210"
 	],
 	"internal_bridge_speed": [
 		"30"
@@ -36,16 +36,16 @@
 	"minimum_sparse_infill_area": "10",
 	"name": "0.20mm Claude Organic @Voron",
 	"outer_wall_speed": [
-		"200"
+		"210"
 	],
 	"overhang_1_4_speed": [
-		"86"
-	],
-	"overhang_2_4_speed": [
 		"72"
 	],
+	"overhang_2_4_speed": [
+		"32"
+	],
 	"overhang_3_4_speed": [
-		"30"
+		"24"
 	],
 	"overhang_4_4_speed": [
 		"20"
@@ -67,10 +67,10 @@
 	"seam_slope_conditional": "1",
 	"small_area_infill_flow_compensation": "1",
 	"small_perimeter_speed": [
-		"86"
+		"72"
 	],
 	"small_support_perimeter_speed": [
-		"86"
+		"72"
 	],
 	"sparse_infill_pattern": "gyroid",
 	"support_angle": "30",

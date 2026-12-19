@@ -92,21 +92,29 @@ Runs in `sweeps/` (the folder name is the start time):
 | `20261219_005444` | 0/45/90/135 | 20–300, step 10 | 3000 | first full map |
 | `20261219_012432` | 0/45/90/135 | 150–300, step 10 | 5000 | inner walls / infill accel |
 | `20261219_013104` | 0/45/90/135 | 20–160, step 6 % | 3000 | fine low-speed map |
+| `20261219_110218` | 0–170, step 10 | 22, 32, 46, 72, 86, 190, 210 | 6500 | all directions (organic shapes) |
+| `20261219_112105` | 0/45/90/135 | 150–300, step 10 | 3000 | repeat of the first map |
 
 Main finding: **one motor resonance at ~54 mm/s motor speed (540 Hz full-step) and
 its harmonic at ~108 mm/s.** Walls hit it at 54 and 108 mm/s, diagonals at 38 and
 76 mm/s (one motor runs 1.41× faster). Keep each motor out of ~50–58 and
-~104–115 mm/s. The 5000 run differs from the 3000 run by up to ~40 % at high
-speed, so a repeat run is still needed to separate accel effects from scatter.
+~104–115 mm/s. The 18-angle run confirms this at in-between angles: 46 mm/s peaks
+at 10°/80°/100°/170° and 86 mm/s at 20°/70°/110°/160°, exactly where one motor
+reaches ~54 or ~108 mm/s. For features that run in all directions, 22, 32 and 72
+mm/s are the safe choices below 100.
+
+Repeatability: the repeat at 3000 matches the first run with a median ratio of
+0.97 (most points within ±20 %). 5000 mm/s² reads ~11–16 % higher on average,
+with the same shape.
 
 Profiles derived from the data are in `orca-profiles/` (copies of the OrcaSlicer
 user files; earlier states in `profile-backups/`):
 
 - `0.20mm Claude @Voron`: outer/inner wall 200, top surface 130, solid infill 220,
-  small perimeters / small support perimeters / gap fill 86, overhangs 86/72/30/20,
-  bridges 22, internal bridges 30, first layer 45, first-layer infill 64.
-- `0.20mm Claude Organic @Voron`: same for now; all-direction values pending an
-  18-angle sweep (`--angles 0:170:10`).
+  small perimeters / small support perimeters / gap fill 72, overhangs 72/32/24/20,
+  bridges 22, internal bridges 30, first layer 32, first-layer infill 64.
+- `0.20mm Claude Organic @Voron`: the same, but outer and inner walls at 210 (the
+  quieter of the two fast speeds measured at all 18 angles).
 - Machine profile: resonance avoidance window 46–64 mm/s (was 60–70).
 
 ## Things to try once you have a baseline
