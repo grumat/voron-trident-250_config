@@ -1,0 +1,1815 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Vibration sweep comparison</title>
+<style>
+:root{--bg:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--empty:#f0f0f0}
+.s0{--c:#257de0}.s1{--c:#f47230}.s2{--c:#00b894}.s3{--c:#f2a600}.s4{--c:#ee7fac}.s5{--c:#008a17}.s6{--c:#6a4ce2}.s7{--c:#ec4647}.q0{fill:#cce3fd;background:#cce3fd}.q1{fill:#b6d5f8;background:#b6d5f8}.q2{fill:#9dc8f7;background:#9dc8f7}.q3{fill:#84b9f3;background:#84b9f3}.q4{fill:#6aabf1;background:#6aabf1}.q5{fill:#338ced;background:#338ced}.q6{fill:#2370cd;background:#2370cd}.q7{fill:#1757ac;background:#1757ac}.q8{fill:#0e3d7e;background:#0e3d7e}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--empty:#222}.s0{--c:#338ced}.s1{--c:#e76624}.s2{--c:#00a888}.s3{--c:#d28e05}.s4{--c:#e24d8b}.s5{--c:#0aac23}.s6{--c:#9887ef}.s7{--c:#eb6263}.q0{fill:#0e3d7e;background:#0e3d7e}.q1{fill:#0f4a96;background:#0f4a96}.q2{fill:#1757ac;background:#1757ac}.q3{fill:#1b64be;background:#1b64be}.q4{fill:#2370cd;background:#2370cd}.q5{fill:#338ced;background:#338ced}.q6{fill:#6aabf1;background:#6aabf1}.q7{fill:#9dc8f7;background:#9dc8f7}.q8{fill:#cce3fd;background:#cce3fd}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px} section{background:var(--surface);border-radius:10px;padding:16px 20px;margin:16px 0}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:0 0 4px} h3{font-size:14px;margin:18px 0 6px;color:var(--ink2)}
+.dim{color:var(--ink2)} .chart{width:100%;height:auto;display:block}
+.grid{stroke:var(--grid);stroke-width:1} .axis{stroke:var(--axis);stroke-width:1}
+.tick,.endlab{fill:var(--ink2);font-size:11px} .axtitle{fill:var(--ink2);font-size:11px}
+.line{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round} .dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.sw{fill:var(--c)} .hit{fill:transparent;cursor:crosshair} .hit:hover+*{}
+.empty{fill:var(--empty)} rect[data-tip]:hover{stroke:var(--ink);stroke-width:1.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 6px;color:var(--ink2);font-size:12px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.scale{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--ink2);margin-top:4px}
+.scale i{width:22px;height:10px;border-radius:2px} .scale span{margin:0 6px} .scale em{margin-left:10px}
+table{border-collapse:collapse;font-size:12px;width:100%} th,td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--grid)}
+th{color:var(--ink2);font-weight:600} td:last-child,th:last-child{text-align:left} .cmp td,.cmp th{text-align:left;vertical-align:top}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;
+padding:6px 8px;font-size:12px;white-space:pre;display:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<h1>Vibration sweep comparison</h1>
+<p class="dim">6 runs, mm/s² during cruise, lower is better. Each run is compared with the first one
+(“Baseline (start)”) on the angle × speed points both have. Repeats of the same settings differed by
+up to about ±20 % per point, with a median near 0 %, so look at the median and at whole stretches of a curve,
+not at single points.</p>
+<section><h2>Change against “Baseline (start)”</h2><table class=cmp><thead><tr><th>run</th><th>all angles</th><th>Walls</th><th>Surfaces / solid infill</th></tr></thead><tbody><tr><td><span class="lg"><i class="s0"></i></span>Baseline (start)<br><span class=dim>20261219_201811 · accel 3000</span></td><td><b>+0 %</b> <span class=dim>(+0…+0)</span></td><td><b>+0 %</b> <span class=dim>(+0…+0)</span></td><td><b>+0 %</b> <span class=dim>(+0…+0)</span></td></tr><tr><td><span class="lg"><i class="s1"></i></span>Baseline (end)<br><span class=dim>20261219_221308 · accel 3000</span></td><td><b>+5 %</b> <span class=dim>(-9…+17)</span></td><td><b>+5 %</b> <span class=dim>(-8…+17)</span></td><td><b>+6 %</b> <span class=dim>(-12…+19)</span></td></tr><tr><td><span class="lg"><i class="s2"></i></span>Reference (morning)<br><span class=dim>20261219_013104 · accel 3000</span></td><td><b>+10 %</b> <span class=dim>(-7…+61)</span></td><td><b>+27 %</b> <span class=dim>(-2…+74)</span></td><td><b>+4 %</b> <span class=dim>(-7…+19)</span></td></tr><tr><td><span class="lg"><i class="s3"></i></span>StealthChop<br><span class=dim>20261219_212429 · accel 3000</span></td><td><b>-12 %</b> <span class=dim>(-54…+502)</span></td><td><b>-11 %</b> <span class=dim>(-47…+89)</span></td><td><b>-12 %</b> <span class=dim>(-62…+655)</span></td></tr><tr><td><span class="lg"><i class="s4"></i></span>1.3 A<br><span class=dim>20261219_214201 · accel 3000</span></td><td><b>+0 %</b> <span class=dim>(-11…+15)</span></td><td><b>+0 %</b> <span class=dim>(-9…+15)</span></td><td><b>+0 %</b> <span class=dim>(-14…+19)</span></td></tr><tr><td><span class="lg"><i class="s5"></i></span>No interpolation<br><span class=dim>20261219_215736 · accel 3000</span></td><td><b>+7 %</b> <span class=dim>(-6…+22)</span></td><td><b>+7 %</b> <span class=dim>(-5…+22)</span></td><td><b>+8 %</b> <span class=dim>(-12…+26)</span></td></tr></tbody></table></section>
+<section><h2>By angle</h2><div class="legend"><span class="lg"><i class="s0"></i>Baseline (start)</span><span class="lg"><i class="s1"></i>Baseline (end)</span><span class="lg"><i class="s2"></i>Reference (morning)</span><span class="lg"><i class="s3"></i>StealthChop</span><span class="lg"><i class="s4"></i>1.3 A</span><span class="lg"><i class="s5"></i>No interpolation</span></div><h3>0°</h3><svg viewBox="0 0 760 300" class="chart" role="img" aria-label="0 degrees: mm/s² versus speed per run"><line class="grid" x1="56" x2="650" y1="256.0" y2="256.0"/><text class="tick" x="48" y="260.0" text-anchor="end">0</text><line class="grid" x1="56" x2="650" y1="176.0" y2="176.0"/><text class="tick" x="48" y="180.0" text-anchor="end">5000</text><line class="grid" x1="56" x2="650" y1="96.0" y2="96.0"/><text class="tick" x="48" y="100.0" text-anchor="end">10000</text><line class="grid" x1="56" x2="650" y1="16.0" y2="16.0"/><text class="tick" x="48" y="20.0" text-anchor="end">15000</text><line class="axis" x1="56" x2="650" y1="256" y2="256"/><text class="tick" x="56.0" y="274" text-anchor="middle">20</text><text class="tick" x="140.9" y="274" text-anchor="middle">40</text><text class="tick" x="225.7" y="274" text-anchor="middle">60</text><text class="tick" x="310.6" y="274" text-anchor="middle">80</text><text class="tick" x="395.4" y="274" text-anchor="middle">100</text><text class="tick" x="480.3" y="274" text-anchor="middle">120</text><text class="tick" x="565.1" y="274" text-anchor="middle">140</text><text class="tick" x="650.0" y="274" text-anchor="middle">160</text><text class="axtitle" x="353.0" y="294" text-anchor="middle">speed (mm/s)</text><text class="axtitle" x="14" y="136.0" transform="rotate(-90 14 136.0)" text-anchor="middle">mm/s²</text><path class="line s0" d="M56.0,248.1 L60.2,246.4 L64.5,244.5 L73.0,242.3 L77.2,239.0 L85.7,231.8 L89.9,234.8 L98.4,241.2 L106.9,242.0 L115.4,241.3 L123.9,233.5 L132.4,240.7 L140.9,242.8 L153.6,242.7 L162.1,241.5 L174.8,234.0 L187.5,194.9 L200.3,164.6 L213.0,212.7 L230.0,230.7 L242.7,233.6 L259.7,233.9 L276.6,235.2 L293.6,237.1 L314.8,236.3 L336.0,231.9 L357.2,227.3 L378.5,224.9 L403.9,196.0 L429.4,87.1 L459.1,187.5 L488.8,213.6 L518.5,215.7 L552.4,205.1 L586.4,205.5 L624.5,225.2 L650.0,219.3"/><circle class="hit" cx="56.0" cy="248.1" r="7" data-tip="Baseline (start)
+0° at 20 mm/s: 490.8 mm/s²
+motor A 20 · B 20 mm/s"/><circle class="hit" cx="60.2" cy="246.4" r="7" data-tip="Baseline (start)
+0° at 21 mm/s: 599.1 mm/s²
+motor A 21 · B 21 mm/s"/><circle class="hit" cx="64.5" cy="244.5" r="7" data-tip="Baseline (start)
+0° at 22 mm/s: 718.9 mm/s²
+motor A 22 · B 22 mm/s"/><circle class="hit" cx="73.0" cy="242.3" r="7" data-tip="Baseline (start)
+0° at 24 mm/s: 857.4 mm/s²
+motor A 24 · B 24 mm/s"/><circle class="hit" cx="77.2" cy="239.0" r="7" data-tip="Baseline (start)
+0° at 25 mm/s: 1059.4 mm/s²
+motor A 25 · B 25 mm/s"/><circle class="hit" cx="85.7" cy="231.8" r="7" data-tip="Baseline (start)
+0° at 27 mm/s: 1513.3 mm/s²
+motor A 27 · B 27 mm/s"/><circle class="hit" cx="89.9" cy="234.8" r="7" data-tip="Baseline (start)
+0° at 28 mm/s: 1325.9 mm/s²
+motor A 28 · B 28 mm/s"/><circle class="hit" cx="98.4" cy="241.2" r="7" data-tip="Baseline (start)
+0° at 30 mm/s: 926.7 mm/s²
+motor A 30 · B 30 mm/s"/><circle class="hit" cx="106.9" cy="242.0" r="7" data-tip="Baseline (start)
+0° at 32 mm/s: 875.1 mm/s²
+motor A 32 · B 32 mm/s"/><circle class="hit" cx="115.4" cy="241.3" r="7" data-tip="Baseline (start)
+0° at 34 mm/s: 919.5 mm/s²
+motor A 34 · B 34 mm/s"/><circle class="hit" cx="123.9" cy="233.5" r="7" data-tip="Baseline (start)
+0° at 36 mm/s: 1403.8 mm/s²
+motor A 36 · B 36 mm/s"/><circle class="hit" cx="132.4" cy="240.7" r="7" data-tip="Baseline (start)
+0° at 38 mm/s: 955.5 mm/s²
+motor A 38 · B 38 mm/s"/><circle class="hit" cx="140.9" cy="242.8" r="7" data-tip="Baseline (start)
+0° at 40 mm/s: 826.2 mm/s²
+motor A 40 · B 40 mm/s"/><circle class="hit" cx="153.6" cy="242.7" r="7" data-tip="Baseline (start)
+0° at 43 mm/s: 831.8 mm/s²
+motor A 43 · B 43 mm/s"/><circle class="hit" cx="162.1" cy="241.5" r="7" data-tip="Baseline (start)
+0° at 45 mm/s: 907.1 mm/s²
+motor A 45 · B 45 mm/s"/><circle class="hit" cx="174.8" cy="234.0" r="7" data-tip="Baseline (start)
+0° at 48 mm/s: 1373.9 mm/s²
+motor A 48 · B 48 mm/s"/><circle class="hit" cx="187.5" cy="194.9" r="7" data-tip="Baseline (start)
+0° at 51 mm/s: 3818.8 mm/s²
+motor A 51 · B 51 mm/s"/><circle class="hit" cx="200.3" cy="164.6" r="7" data-tip="Baseline (start)
+0° at 54 mm/s: 5710 mm/s²
+motor A 54 · B 54 mm/s"/><circle class="hit" cx="213.0" cy="212.7" r="7" data-tip="Baseline (start)
+0° at 57 mm/s: 2707.4 mm/s²
+motor A 57 · B 57 mm/s"/><circle class="hit" cx="230.0" cy="230.7" r="7" data-tip="Baseline (start)
+0° at 61 mm/s: 1578.2 mm/s²
+motor A 61 · B 61 mm/s"/><circle class="hit" cx="242.7" cy="233.6" r="7" data-tip="Baseline (start)
+0° at 64 mm/s: 1398.5 mm/s²
+motor A 64 · B 64 mm/s"/><circle class="hit" cx="259.7" cy="233.9" r="7" data-tip="Baseline (start)
+0° at 68 mm/s: 1380.7 mm/s²
+motor A 68 · B 68 mm/s"/><circle class="hit" cx="276.6" cy="235.2" r="7" data-tip="Baseline (start)
+0° at 72 mm/s: 1297.3 mm/s²
+motor A 72 · B 72 mm/s"/><circle class="hit" cx="293.6" cy="237.1" r="7" data-tip="Baseline (start)
+0° at 76 mm/s: 1182.7 mm/s²
+motor A 76 · B 76 mm/s"/><circle class="hit" cx="314.8" cy="236.3" r="7" data-tip="Baseline (start)
+0° at 81 mm/s: 1233.5 mm/s²
+motor A 81 · B 81 mm/s"/><circle class="hit" cx="336.0" cy="231.9" r="7" data-tip="Baseline (start)
+0° at 86 mm/s: 1505.8 mm/s²
+motor A 86 · B 86 mm/s"/><circle class="hit" cx="357.2" cy="227.3" r="7" data-tip="Baseline (start)
+0° at 91 mm/s: 1794.4 mm/s²
+motor A 91 · B 91 mm/s"/><circle class="hit" cx="378.5" cy="224.9" r="7" data-tip="Baseline (start)
+0° at 96 mm/s: 1945.4 mm/s²
+motor A 96 · B 96 mm/s"/><circle class="hit" cx="403.9" cy="196.0" r="7" data-tip="Baseline (start)
+0° at 102 mm/s: 3750.3 mm/s²
+motor A 102 · B 102 mm/s"/><circle class="hit" cx="429.4" cy="87.1" r="7" data-tip="Baseline (start)
+0° at 108 mm/s: 10555.1 mm/s²
+motor A 108 · B 108 mm/s"/><circle class="hit" cx="459.1" cy="187.5" r="7" data-tip="Baseline (start)
+0° at 115 mm/s: 4281.6 mm/s²
+motor A 115 · B 115 mm/s"/><circle class="hit" cx="488.8" cy="213.6" r="7" data-tip="Baseline (start)
+0° at 122 mm/s: 2650.7 mm/s²
+motor A 122 · B 122 mm/s"/><circle class="hit" cx="518.5" cy="215.7" r="7" data-tip="Baseline (start)
+0° at 129 mm/s: 2521.8 mm/s²
+motor A 129 · B 129 mm/s"/><circle class="hit" cx="552.4" cy="205.1" r="7" data-tip="Baseline (start)
+0° at 137 mm/s: 3183.1 mm/s²
+motor A 137 · B 137 mm/s"/><circle class="hit" cx="586.4" cy="205.5" r="7" data-tip="Baseline (start)
+0° at 145 mm/s: 3157.2 mm/s²
+motor A 145 · B 145 mm/s"/><circle class="hit" cx="624.5" cy="225.2" r="7" data-tip="Baseline (start)
+0° at 154 mm/s: 1925 mm/s²
+motor A 154 · B 154 mm/s"/><circle class="hit" cx="650.0" cy="219.3" r="7" data-tip="Baseline (start)
+0° at 160 mm/s: 2293.8 mm/s²
+motor A 160 · B 160 mm/s"/><path class="line s1" d="M56.0,248.0 L60.2,247.2 L64.5,243.5 L73.0,242.7 L77.2,239.3 L85.7,224.4 L89.9,224.8 L98.4,238.4 L106.9,240.5 L115.4,241.1 L123.9,233.7 L132.4,239.6 L140.9,242.4 L153.6,242.7 L162.1,241.7 L174.8,235.8 L187.5,207.6 L200.3,145.3 L213.0,197.5 L230.0,226.8 L242.7,232.2 L259.7,233.7 L276.6,234.8 L293.6,234.9 L314.8,236.4 L336.0,232.4 L357.2,227.4 L378.5,227.7 L403.9,211.3 L429.4,79.3 L459.1,174.9 L488.8,206.3 L518.5,210.7 L552.4,200.9 L586.4,203.0 L624.5,224.4 L650.0,217.6"/><circle class="hit" cx="56.0" cy="248.0" r="7" data-tip="Baseline (end)
+0° at 20 mm/s: 501.7 mm/s²
+motor A 20 · B 20 mm/s"/><circle class="hit" cx="60.2" cy="247.2" r="7" data-tip="Baseline (end)
+0° at 21 mm/s: 547.8 mm/s²
+motor A 21 · B 21 mm/s"/><circle class="hit" cx="64.5" cy="243.5" r="7" data-tip="Baseline (end)
+0° at 22 mm/s: 780.3 mm/s²
+motor A 22 · B 22 mm/s"/><circle class="hit" cx="73.0" cy="242.7" r="7" data-tip="Baseline (end)
+0° at 24 mm/s: 828.6 mm/s²
+motor A 24 · B 24 mm/s"/><circle class="hit" cx="77.2" cy="239.3" r="7" data-tip="Baseline (end)
+0° at 25 mm/s: 1044.9 mm/s²
+motor A 25 · B 25 mm/s"/><circle class="hit" cx="85.7" cy="224.4" r="7" data-tip="Baseline (end)
+0° at 27 mm/s: 1972.7 mm/s²
+motor A 27 · B 27 mm/s"/><circle class="hit" cx="89.9" cy="224.8" r="7" data-tip="Baseline (end)
+0° at 28 mm/s: 1948.2 mm/s²
+motor A 28 · B 28 mm/s"/><circle class="hit" cx="98.4" cy="238.4" r="7" data-tip="Baseline (end)
+0° at 30 mm/s: 1100.2 mm/s²
+motor A 30 · B 30 mm/s"/><circle class="hit" cx="106.9" cy="240.5" r="7" data-tip="Baseline (end)
+0° at 32 mm/s: 971.4 mm/s²
+motor A 32 · B 32 mm/s"/><circle class="hit" cx="115.4" cy="241.1" r="7" data-tip="Baseline (end)
+0° at 34 mm/s: 930.3 mm/s²
+motor A 34 · B 34 mm/s"/><circle class="hit" cx="123.9" cy="233.7" r="7" data-tip="Baseline (end)
+0° at 36 mm/s: 1394.3 mm/s²
+motor A 36 · B 36 mm/s"/><circle class="hit" cx="132.4" cy="239.6" r="7" data-tip="Baseline (end)
+0° at 38 mm/s: 1025.9 mm/s²
+motor A 38 · B 38 mm/s"/><circle class="hit" cx="140.9" cy="242.4" r="7" data-tip="Baseline (end)
+0° at 40 mm/s: 848.2 mm/s²
+motor A 40 · B 40 mm/s"/><circle class="hit" cx="153.6" cy="242.7" r="7" data-tip="Baseline (end)
+0° at 43 mm/s: 829.9 mm/s²
+motor A 43 · B 43 mm/s"/><circle class="hit" cx="162.1" cy="241.7" r="7" data-tip="Baseline (end)
+0° at 45 mm/s: 891.2 mm/s²
+motor A 45 · B 45 mm/s"/><circle class="hit" cx="174.8" cy="235.8" r="7" data-tip="Baseline (end)
+0° at 48 mm/s: 1262.3 mm/s²
+motor A 48 · B 48 mm/s"/><circle class="hit" cx="187.5" cy="207.6" r="7" data-tip="Baseline (end)
+0° at 51 mm/s: 3026.6 mm/s²
+motor A 51 · B 51 mm/s"/><circle class="hit" cx="200.3" cy="145.3" r="7" data-tip="Baseline (end)
+0° at 54 mm/s: 6920.5 mm/s²
+motor A 54 · B 54 mm/s"/><circle class="hit" cx="213.0" cy="197.5" r="7" data-tip="Baseline (end)
+0° at 57 mm/s: 3658.5 mm/s²
+motor A 57 · B 57 mm/s"/><circle class="hit" cx="230.0" cy="226.8" r="7" data-tip="Baseline (end)
+0° at 61 mm/s: 1824.5 mm/s²
+motor A 61 · B 61 mm/s"/><circle class="hit" cx="242.7" cy="232.2" r="7" data-tip="Baseline (end)
+0° at 64 mm/s: 1484.7 mm/s²
+motor A 64 · B 64 mm/s"/><circle class="hit" cx="259.7" cy="233.7" r="7" data-tip="Baseline (end)
+0° at 68 mm/s: 1396.1 mm/s²
+motor A 68 · B 68 mm/s"/><circle class="hit" cx="276.6" cy="234.8" r="7" data-tip="Baseline (end)
+0° at 72 mm/s: 1325.1 mm/s²
+motor A 72 · B 72 mm/s"/><circle class="hit" cx="293.6" cy="234.9" r="7" data-tip="Baseline (end)
+0° at 76 mm/s: 1321.5 mm/s²
+motor A 76 · B 76 mm/s"/><circle class="hit" cx="314.8" cy="236.4" r="7" data-tip="Baseline (end)
+0° at 81 mm/s: 1225.5 mm/s²
+motor A 81 · B 81 mm/s"/><circle class="hit" cx="336.0" cy="232.4" r="7" data-tip="Baseline (end)
+0° at 86 mm/s: 1475.6 mm/s²
+motor A 86 · B 86 mm/s"/><circle class="hit" cx="357.2" cy="227.4" r="7" data-tip="Baseline (end)
+0° at 91 mm/s: 1785.3 mm/s²
+motor A 91 · B 91 mm/s"/><circle class="hit" cx="378.5" cy="227.7" r="7" data-tip="Baseline (end)
+0° at 96 mm/s: 1769 mm/s²
+motor A 96 · B 96 mm/s"/><circle class="hit" cx="403.9" cy="211.3" r="7" data-tip="Baseline (end)
+0° at 102 mm/s: 2790.7 mm/s²
+motor A 102 · B 102 mm/s"/><circle class="hit" cx="429.4" cy="79.3" r="7" data-tip="Baseline (end)
+0° at 108 mm/s: 11044.4 mm/s²
+motor A 108 · B 108 mm/s"/><circle class="hit" cx="459.1" cy="174.9" r="7" data-tip="Baseline (end)
+0° at 115 mm/s: 5071.8 mm/s²
+motor A 115 · B 115 mm/s"/><circle class="hit" cx="488.8" cy="206.3" r="7" data-tip="Baseline (end)
+0° at 122 mm/s: 3107.8 mm/s²
+motor A 122 · B 122 mm/s"/><circle class="hit" cx="518.5" cy="210.7" r="7" data-tip="Baseline (end)
+0° at 129 mm/s: 2833.3 mm/s²
+motor A 129 · B 129 mm/s"/><circle class="hit" cx="552.4" cy="200.9" r="7" data-tip="Baseline (end)
+0° at 137 mm/s: 3446.7 mm/s²
+motor A 137 · B 137 mm/s"/><circle class="hit" cx="586.4" cy="203.0" r="7" data-tip="Baseline (end)
+0° at 145 mm/s: 3310 mm/s²
+motor A 145 · B 145 mm/s"/><circle class="hit" cx="624.5" cy="224.4" r="7" data-tip="Baseline (end)
+0° at 154 mm/s: 1977.1 mm/s²
+motor A 154 · B 154 mm/s"/><circle class="hit" cx="650.0" cy="217.6" r="7" data-tip="Baseline (end)
+0° at 160 mm/s: 2400.9 mm/s²
+motor A 160 · B 160 mm/s"/><path class="line s2" d="M56.0,242.4 L60.2,242.2 L64.5,240.0 L73.0,239.2 L77.2,236.4 L85.7,227.5 L89.9,227.5 L98.4,235.4 L106.9,235.6 L115.4,234.1 L123.9,219.9 L132.4,226.9 L140.9,233.8 L153.6,234.9 L162.1,231.0 L174.8,221.3 L187.5,176.2 L200.3,19.6 L213.0,126.2 L230.0,190.1 L242.7,206.1 L259.7,215.4 L276.6,221.1 L293.6,222.7 L314.8,228.7 L336.0,224.4 L357.2,220.1 L378.5,216.4 L403.9,203.4 L429.4,77.0 L459.1,170.8 L488.8,201.0 L518.5,189.8 L552.4,169.1 L586.4,194.8 L624.5,207.3 L650.0,210.0"/><circle class="hit" cx="56.0" cy="242.4" r="7" data-tip="Reference (morning)
+0° at 20 mm/s: 852.1 mm/s²
+motor A 20 · B 20 mm/s"/><circle class="hit" cx="60.2" cy="242.2" r="7" data-tip="Reference (morning)
+0° at 21 mm/s: 862.6 mm/s²
+motor A 21 · B 21 mm/s"/><circle class="hit" cx="64.5" cy="240.0" r="7" data-tip="Reference (morning)
+0° at 22 mm/s: 999.8 mm/s²
+motor A 22 · B 22 mm/s"/><circle class="hit" cx="73.0" cy="239.2" r="7" data-tip="Reference (morning)
+0° at 24 mm/s: 1049.7 mm/s²
+motor A 24 · B 24 mm/s"/><circle class="hit" cx="77.2" cy="236.4" r="7" data-tip="Reference (morning)
+0° at 25 mm/s: 1222.8 mm/s²
+motor A 25 · B 25 mm/s"/><circle class="hit" cx="85.7" cy="227.5" r="7" data-tip="Reference (morning)
+0° at 27 mm/s: 1780.7 mm/s²
+motor A 27 · B 27 mm/s"/><circle class="hit" cx="89.9" cy="227.5" r="7" data-tip="Reference (morning)
+0° at 28 mm/s: 1784 mm/s²
+motor A 28 · B 28 mm/s"/><circle class="hit" cx="98.4" cy="235.4" r="7" data-tip="Reference (morning)
+0° at 30 mm/s: 1284.5 mm/s²
+motor A 30 · B 30 mm/s"/><circle class="hit" cx="106.9" cy="235.6" r="7" data-tip="Reference (morning)
+0° at 32 mm/s: 1273.8 mm/s²
+motor A 32 · B 32 mm/s"/><circle class="hit" cx="115.4" cy="234.1" r="7" data-tip="Reference (morning)
+0° at 34 mm/s: 1370.1 mm/s²
+motor A 34 · B 34 mm/s"/><circle class="hit" cx="123.9" cy="219.9" r="7" data-tip="Reference (morning)
+0° at 36 mm/s: 2253.5 mm/s²
+motor A 36 · B 36 mm/s"/><circle class="hit" cx="132.4" cy="226.9" r="7" data-tip="Reference (morning)
+0° at 38 mm/s: 1819.3 mm/s²
+motor A 38 · B 38 mm/s"/><circle class="hit" cx="140.9" cy="233.8" r="7" data-tip="Reference (morning)
+0° at 40 mm/s: 1387.9 mm/s²
+motor A 40 · B 40 mm/s"/><circle class="hit" cx="153.6" cy="234.9" r="7" data-tip="Reference (morning)
+0° at 43 mm/s: 1321.8 mm/s²
+motor A 43 · B 43 mm/s"/><circle class="hit" cx="162.1" cy="231.0" r="7" data-tip="Reference (morning)
+0° at 45 mm/s: 1561.9 mm/s²
+motor A 45 · B 45 mm/s"/><circle class="hit" cx="174.8" cy="221.3" r="7" data-tip="Reference (morning)
+0° at 48 mm/s: 2165.8 mm/s²
+motor A 48 · B 48 mm/s"/><circle class="hit" cx="187.5" cy="176.2" r="7" data-tip="Reference (morning)
+0° at 51 mm/s: 4988.6 mm/s²
+motor A 51 · B 51 mm/s"/><circle class="hit" cx="200.3" cy="19.6" r="7" data-tip="Reference (morning)
+0° at 54 mm/s: 14774.6 mm/s²
+motor A 54 · B 54 mm/s"/><circle class="hit" cx="213.0" cy="126.2" r="7" data-tip="Reference (morning)
+0° at 57 mm/s: 8115.3 mm/s²
+motor A 57 · B 57 mm/s"/><circle class="hit" cx="230.0" cy="190.1" r="7" data-tip="Reference (morning)
+0° at 61 mm/s: 4120.7 mm/s²
+motor A 61 · B 61 mm/s"/><circle class="hit" cx="242.7" cy="206.1" r="7" data-tip="Reference (morning)
+0° at 64 mm/s: 3117.4 mm/s²
+motor A 64 · B 64 mm/s"/><circle class="hit" cx="259.7" cy="215.4" r="7" data-tip="Reference (morning)
+0° at 68 mm/s: 2538.4 mm/s²
+motor A 68 · B 68 mm/s"/><circle class="hit" cx="276.6" cy="221.1" r="7" data-tip="Reference (morning)
+0° at 72 mm/s: 2178.4 mm/s²
+motor A 72 · B 72 mm/s"/><circle class="hit" cx="293.6" cy="222.7" r="7" data-tip="Reference (morning)
+0° at 76 mm/s: 2080 mm/s²
+motor A 76 · B 76 mm/s"/><circle class="hit" cx="314.8" cy="228.7" r="7" data-tip="Reference (morning)
+0° at 81 mm/s: 1708.5 mm/s²
+motor A 81 · B 81 mm/s"/><circle class="hit" cx="336.0" cy="224.4" r="7" data-tip="Reference (morning)
+0° at 86 mm/s: 1975.9 mm/s²
+motor A 86 · B 86 mm/s"/><circle class="hit" cx="357.2" cy="220.1" r="7" data-tip="Reference (morning)
+0° at 91 mm/s: 2245.3 mm/s²
+motor A 91 · B 91 mm/s"/><circle class="hit" cx="378.5" cy="216.4" r="7" data-tip="Reference (morning)
+0° at 96 mm/s: 2475 mm/s²
+motor A 96 · B 96 mm/s"/><circle class="hit" cx="403.9" cy="203.4" r="7" data-tip="Reference (morning)
+0° at 102 mm/s: 3287.5 mm/s²
+motor A 102 · B 102 mm/s"/><circle class="hit" cx="429.4" cy="77.0" r="7" data-tip="Reference (morning)
+0° at 108 mm/s: 11190.4 mm/s²
+motor A 108 · B 108 mm/s"/><circle class="hit" cx="459.1" cy="170.8" r="7" data-tip="Reference (morning)
+0° at 115 mm/s: 5327 mm/s²
+motor A 115 · B 115 mm/s"/><circle class="hit" cx="488.8" cy="201.0" r="7" data-tip="Reference (morning)
+0° at 122 mm/s: 3439.7 mm/s²
+motor A 122 · B 122 mm/s"/><circle class="hit" cx="518.5" cy="189.8" r="7" data-tip="Reference (morning)
+0° at 129 mm/s: 4134.6 mm/s²
+motor A 129 · B 129 mm/s"/><circle class="hit" cx="552.4" cy="169.1" r="7" data-tip="Reference (morning)
+0° at 137 mm/s: 5433.8 mm/s²
+motor A 137 · B 137 mm/s"/><circle class="hit" cx="586.4" cy="194.8" r="7" data-tip="Reference (morning)
+0° at 145 mm/s: 3823.1 mm/s²
+motor A 145 · B 145 mm/s"/><circle class="hit" cx="624.5" cy="207.3" r="7" data-tip="Reference (morning)
+0° at 154 mm/s: 3045.1 mm/s²
+motor A 154 · B 154 mm/s"/><circle class="hit" cx="650.0" cy="210.0" r="7" data-tip="Reference (morning)
+0° at 160 mm/s: 2872.8 mm/s²
+motor A 160 · B 160 mm/s"/><path class="line s3" d="M56.0,249.7 L60.2,249.2 L64.5,248.3 L73.0,244.5 L77.2,241.2 L85.7,237.6 L89.9,239.1 L98.4,240.1 L106.9,239.3 L115.4,242.2 L123.9,244.1 L132.4,244.3 L140.9,244.0 L153.6,244.4 L162.1,244.3 L174.8,244.2 L187.5,242.7 L200.3,239.0 L213.0,234.8 L230.0,228.3 L242.7,230.7 L259.7,236.0 L276.6,236.1 L293.6,238.6 L314.8,238.0 L336.0,235.5 L357.2,233.3 L378.5,231.6 L403.9,222.8 L429.4,196.1 L459.1,126.4 L488.8,160.9 L518.5,194.2 L552.4,201.9 L586.4,198.0 L624.5,22.2 L650.0,-21.3"/><circle class="hit" cx="56.0" cy="249.7" r="7" data-tip="StealthChop
+0° at 20 mm/s: 392.7 mm/s²
+motor A 20 · B 20 mm/s"/><circle class="hit" cx="60.2" cy="249.2" r="7" data-tip="StealthChop
+0° at 21 mm/s: 427.7 mm/s²
+motor A 21 · B 21 mm/s"/><circle class="hit" cx="64.5" cy="248.3" r="7" data-tip="StealthChop
+0° at 22 mm/s: 484.3 mm/s²
+motor A 22 · B 22 mm/s"/><circle class="hit" cx="73.0" cy="244.5" r="7" data-tip="StealthChop
+0° at 24 mm/s: 720.3 mm/s²
+motor A 24 · B 24 mm/s"/><circle class="hit" cx="77.2" cy="241.2" r="7" data-tip="StealthChop
+0° at 25 mm/s: 925.7 mm/s²
+motor A 25 · B 25 mm/s"/><circle class="hit" cx="85.7" cy="237.6" r="7" data-tip="StealthChop
+0° at 27 mm/s: 1153.1 mm/s²
+motor A 27 · B 27 mm/s"/><circle class="hit" cx="89.9" cy="239.1" r="7" data-tip="StealthChop
+0° at 28 mm/s: 1057.2 mm/s²
+motor A 28 · B 28 mm/s"/><circle class="hit" cx="98.4" cy="240.1" r="7" data-tip="StealthChop
+0° at 30 mm/s: 994.7 mm/s²
+motor A 30 · B 30 mm/s"/><circle class="hit" cx="106.9" cy="239.3" r="7" data-tip="StealthChop
+0° at 32 mm/s: 1041 mm/s²
+motor A 32 · B 32 mm/s"/><circle class="hit" cx="115.4" cy="242.2" r="7" data-tip="StealthChop
+0° at 34 mm/s: 859.5 mm/s²
+motor A 34 · B 34 mm/s"/><circle class="hit" cx="123.9" cy="244.1" r="7" data-tip="StealthChop
+0° at 36 mm/s: 741.6 mm/s²
+motor A 36 · B 36 mm/s"/><circle class="hit" cx="132.4" cy="244.3" r="7" data-tip="StealthChop
+0° at 38 mm/s: 728.3 mm/s²
+motor A 38 · B 38 mm/s"/><circle class="hit" cx="140.9" cy="244.0" r="7" data-tip="StealthChop
+0° at 40 mm/s: 750.7 mm/s²
+motor A 40 · B 40 mm/s"/><circle class="hit" cx="153.6" cy="244.4" r="7" data-tip="StealthChop
+0° at 43 mm/s: 727.5 mm/s²
+motor A 43 · B 43 mm/s"/><circle class="hit" cx="162.1" cy="244.3" r="7" data-tip="StealthChop
+0° at 45 mm/s: 732 mm/s²
+motor A 45 · B 45 mm/s"/><circle class="hit" cx="174.8" cy="244.2" r="7" data-tip="StealthChop
+0° at 48 mm/s: 734.8 mm/s²
+motor A 48 · B 48 mm/s"/><circle class="hit" cx="187.5" cy="242.7" r="7" data-tip="StealthChop
+0° at 51 mm/s: 829.3 mm/s²
+motor A 51 · B 51 mm/s"/><circle class="hit" cx="200.3" cy="239.0" r="7" data-tip="StealthChop
+0° at 54 mm/s: 1062.1 mm/s²
+motor A 54 · B 54 mm/s"/><circle class="hit" cx="213.0" cy="234.8" r="7" data-tip="StealthChop
+0° at 57 mm/s: 1327.2 mm/s²
+motor A 57 · B 57 mm/s"/><circle class="hit" cx="230.0" cy="228.3" r="7" data-tip="StealthChop
+0° at 61 mm/s: 1733 mm/s²
+motor A 61 · B 61 mm/s"/><circle class="hit" cx="242.7" cy="230.7" r="7" data-tip="StealthChop
+0° at 64 mm/s: 1578.5 mm/s²
+motor A 64 · B 64 mm/s"/><circle class="hit" cx="259.7" cy="236.0" r="7" data-tip="StealthChop
+0° at 68 mm/s: 1251.6 mm/s²
+motor A 68 · B 68 mm/s"/><circle class="hit" cx="276.6" cy="236.1" r="7" data-tip="StealthChop
+0° at 72 mm/s: 1243.9 mm/s²
+motor A 72 · B 72 mm/s"/><circle class="hit" cx="293.6" cy="238.6" r="7" data-tip="StealthChop
+0° at 76 mm/s: 1087.8 mm/s²
+motor A 76 · B 76 mm/s"/><circle class="hit" cx="314.8" cy="238.0" r="7" data-tip="StealthChop
+0° at 81 mm/s: 1122.1 mm/s²
+motor A 81 · B 81 mm/s"/><circle class="hit" cx="336.0" cy="235.5" r="7" data-tip="StealthChop
+0° at 86 mm/s: 1281.7 mm/s²
+motor A 86 · B 86 mm/s"/><circle class="hit" cx="357.2" cy="233.3" r="7" data-tip="StealthChop
+0° at 91 mm/s: 1418.5 mm/s²
+motor A 91 · B 91 mm/s"/><circle class="hit" cx="378.5" cy="231.6" r="7" data-tip="StealthChop
+0° at 96 mm/s: 1528.1 mm/s²
+motor A 96 · B 96 mm/s"/><circle class="hit" cx="403.9" cy="222.8" r="7" data-tip="StealthChop
+0° at 102 mm/s: 2076.9 mm/s²
+motor A 102 · B 102 mm/s"/><circle class="hit" cx="429.4" cy="196.1" r="7" data-tip="StealthChop
+0° at 108 mm/s: 3744 mm/s²
+motor A 108 · B 108 mm/s"/><circle class="hit" cx="459.1" cy="126.4" r="7" data-tip="StealthChop
+0° at 115 mm/s: 8097.4 mm/s²
+motor A 115 · B 115 mm/s"/><circle class="hit" cx="488.8" cy="160.9" r="7" data-tip="StealthChop
+0° at 122 mm/s: 5944.6 mm/s²
+motor A 122 · B 122 mm/s"/><circle class="hit" cx="518.5" cy="194.2" r="7" data-tip="StealthChop
+0° at 129 mm/s: 3861.3 mm/s²
+motor A 129 · B 129 mm/s"/><circle class="hit" cx="552.4" cy="201.9" r="7" data-tip="StealthChop
+0° at 137 mm/s: 3383.5 mm/s²
+motor A 137 · B 137 mm/s"/><circle class="hit" cx="586.4" cy="198.0" r="7" data-tip="StealthChop
+0° at 145 mm/s: 3623.8 mm/s²
+motor A 145 · B 145 mm/s"/><circle class="hit" cx="624.5" cy="22.2" r="7" data-tip="StealthChop
+0° at 154 mm/s: 14613.5 mm/s²
+motor A 154 · B 154 mm/s"/><circle class="hit" cx="650.0" cy="-21.3" r="7" data-tip="StealthChop
+0° at 160 mm/s: 17332.3 mm/s²
+motor A 160 · B 160 mm/s"/><path class="line s4" d="M56.0,248.1 L60.2,246.5 L64.5,245.7 L73.0,242.5 L77.2,238.2 L85.7,228.9 L89.9,234.8 L98.4,240.7 L106.9,241.2 L115.4,239.7 L123.9,236.7 L132.4,242.0 L140.9,243.1 L153.6,242.5 L162.1,241.0 L174.8,230.7 L187.5,178.9 L200.3,181.1 L213.0,216.3 L230.0,232.0 L242.7,234.7 L259.7,235.0 L276.6,235.5 L293.6,237.6 L314.8,236.7 L336.0,232.1 L357.2,227.1 L378.5,223.9 L403.9,186.7 L429.4,121.9 L459.1,199.1 L488.8,216.4 L518.5,215.5 L552.4,204.4 L586.4,208.5 L624.5,216.1 L650.0,219.0"/><circle class="hit" cx="56.0" cy="248.1" r="7" data-tip="1.3 A
+0° at 20 mm/s: 496.1 mm/s²
+motor A 20 · B 20 mm/s"/><circle class="hit" cx="60.2" cy="246.5" r="7" data-tip="1.3 A
+0° at 21 mm/s: 592.2 mm/s²
+motor A 21 · B 21 mm/s"/><circle class="hit" cx="64.5" cy="245.7" r="7" data-tip="1.3 A
+0° at 22 mm/s: 643.4 mm/s²
+motor A 22 · B 22 mm/s"/><circle class="hit" cx="73.0" cy="242.5" r="7" data-tip="1.3 A
+0° at 24 mm/s: 842.1 mm/s²
+motor A 24 · B 24 mm/s"/><circle class="hit" cx="77.2" cy="238.2" r="7" data-tip="1.3 A
+0° at 25 mm/s: 1113.1 mm/s²
+motor A 25 · B 25 mm/s"/><circle class="hit" cx="85.7" cy="228.9" r="7" data-tip="1.3 A
+0° at 27 mm/s: 1695.7 mm/s²
+motor A 27 · B 27 mm/s"/><circle class="hit" cx="89.9" cy="234.8" r="7" data-tip="1.3 A
+0° at 28 mm/s: 1325.7 mm/s²
+motor A 28 · B 28 mm/s"/><circle class="hit" cx="98.4" cy="240.7" r="7" data-tip="1.3 A
+0° at 30 mm/s: 957.1 mm/s²
+motor A 30 · B 30 mm/s"/><circle class="hit" cx="106.9" cy="241.2" r="7" data-tip="1.3 A
+0° at 32 mm/s: 925.1 mm/s²
+motor A 32 · B 32 mm/s"/><circle class="hit" cx="115.4" cy="239.7" r="7" data-tip="1.3 A
+0° at 34 mm/s: 1021.6 mm/s²
+motor A 34 · B 34 mm/s"/><circle class="hit" cx="123.9" cy="236.7" r="7" data-tip="1.3 A
+0° at 36 mm/s: 1204.8 mm/s²
+motor A 36 · B 36 mm/s"/><circle class="hit" cx="132.4" cy="242.0" r="7" data-tip="1.3 A
+0° at 38 mm/s: 876.3 mm/s²
+motor A 38 · B 38 mm/s"/><circle class="hit" cx="140.9" cy="243.1" r="7" data-tip="1.3 A
+0° at 40 mm/s: 804.3 mm/s²
+motor A 40 · B 40 mm/s"/><circle class="hit" cx="153.6" cy="242.5" r="7" data-tip="1.3 A
+0° at 43 mm/s: 843.6 mm/s²
+motor A 43 · B 43 mm/s"/><circle class="hit" cx="162.1" cy="241.0" r="7" data-tip="1.3 A
+0° at 45 mm/s: 939.4 mm/s²
+motor A 45 · B 45 mm/s"/><circle class="hit" cx="174.8" cy="230.7" r="7" data-tip="1.3 A
+0° at 48 mm/s: 1581.7 mm/s²
+motor A 48 · B 48 mm/s"/><circle class="hit" cx="187.5" cy="178.9" r="7" data-tip="1.3 A
+0° at 51 mm/s: 4821.7 mm/s²
+motor A 51 · B 51 mm/s"/><circle class="hit" cx="200.3" cy="181.1" r="7" data-tip="1.3 A
+0° at 54 mm/s: 4682.2 mm/s²
+motor A 54 · B 54 mm/s"/><circle class="hit" cx="213.0" cy="216.3" r="7" data-tip="1.3 A
+0° at 57 mm/s: 2483.7 mm/s²
+motor A 57 · B 57 mm/s"/><circle class="hit" cx="230.0" cy="232.0" r="7" data-tip="1.3 A
+0° at 61 mm/s: 1499.9 mm/s²
+motor A 61 · B 61 mm/s"/><circle class="hit" cx="242.7" cy="234.7" r="7" data-tip="1.3 A
+0° at 64 mm/s: 1332.7 mm/s²
+motor A 64 · B 64 mm/s"/><circle class="hit" cx="259.7" cy="235.0" r="7" data-tip="1.3 A
+0° at 68 mm/s: 1313.9 mm/s²
+motor A 68 · B 68 mm/s"/><circle class="hit" cx="276.6" cy="235.5" r="7" data-tip="1.3 A
+0° at 72 mm/s: 1283.9 mm/s²
+motor A 72 · B 72 mm/s"/><circle class="hit" cx="293.6" cy="237.6" r="7" data-tip="1.3 A
+0° at 76 mm/s: 1150.6 mm/s²
+motor A 76 · B 76 mm/s"/><circle class="hit" cx="314.8" cy="236.7" r="7" data-tip="1.3 A
+0° at 81 mm/s: 1203.8 mm/s²
+motor A 81 · B 81 mm/s"/><circle class="hit" cx="336.0" cy="232.1" r="7" data-tip="1.3 A
+0° at 86 mm/s: 1492.2 mm/s²
+motor A 86 · B 86 mm/s"/><circle class="hit" cx="357.2" cy="227.1" r="7" data-tip="1.3 A
+0° at 91 mm/s: 1805.5 mm/s²
+motor A 91 · B 91 mm/s"/><circle class="hit" cx="378.5" cy="223.9" r="7" data-tip="1.3 A
+0° at 96 mm/s: 2007.5 mm/s²
+motor A 96 · B 96 mm/s"/><circle class="hit" cx="403.9" cy="186.7" r="7" data-tip="1.3 A
+0° at 102 mm/s: 4331 mm/s²
+motor A 102 · B 102 mm/s"/><circle class="hit" cx="429.4" cy="121.9" r="7" data-tip="1.3 A
+0° at 108 mm/s: 8384.3 mm/s²
+motor A 108 · B 108 mm/s"/><circle class="hit" cx="459.1" cy="199.1" r="7" data-tip="1.3 A
+0° at 115 mm/s: 3555.1 mm/s²
+motor A 115 · B 115 mm/s"/><circle class="hit" cx="488.8" cy="216.4" r="7" data-tip="1.3 A
+0° at 122 mm/s: 2472 mm/s²
+motor A 122 · B 122 mm/s"/><circle class="hit" cx="518.5" cy="215.5" r="7" data-tip="1.3 A
+0° at 129 mm/s: 2533 mm/s²
+motor A 129 · B 129 mm/s"/><circle class="hit" cx="552.4" cy="204.4" r="7" data-tip="1.3 A
+0° at 137 mm/s: 3227.7 mm/s²
+motor A 137 · B 137 mm/s"/><circle class="hit" cx="586.4" cy="208.5" r="7" data-tip="1.3 A
+0° at 145 mm/s: 2969.5 mm/s²
+motor A 145 · B 145 mm/s"/><circle class="hit" cx="624.5" cy="216.1" r="7" data-tip="1.3 A
+0° at 154 mm/s: 2495 mm/s²
+motor A 154 · B 154 mm/s"/><circle class="hit" cx="650.0" cy="219.0" r="7" data-tip="1.3 A
+0° at 160 mm/s: 2315 mm/s²
+motor A 160 · B 160 mm/s"/><path class="line s5" d="M56.0,247.4 L60.2,247.2 L64.5,243.5 L73.0,242.6 L77.2,239.4 L85.7,229.5 L89.9,230.5 L98.4,237.5 L106.9,241.0 L115.4,241.1 L123.9,235.5 L132.4,240.6 L140.9,241.4 L153.6,242.7 L162.1,241.4 L174.8,234.7 L187.5,207.5 L200.3,144.6 L213.0,196.7 L230.0,226.7 L242.7,233.4 L259.7,236.2 L276.6,235.4 L293.6,235.1 L314.8,234.6 L336.0,233.1 L357.2,228.4 L378.5,226.0 L403.9,209.5 L429.4,75.6 L459.1,174.6 L488.8,204.2 L518.5,211.7 L552.4,204.0 L586.4,204.3 L624.5,215.2 L650.0,227.3"/><circle class="hit" cx="56.0" cy="247.4" r="7" data-tip="No interpolation
+0° at 20 mm/s: 538.7 mm/s²
+motor A 20 · B 20 mm/s"/><circle class="hit" cx="60.2" cy="247.2" r="7" data-tip="No interpolation
+0° at 21 mm/s: 550.6 mm/s²
+motor A 21 · B 21 mm/s"/><circle class="hit" cx="64.5" cy="243.5" r="7" data-tip="No interpolation
+0° at 22 mm/s: 781 mm/s²
+motor A 22 · B 22 mm/s"/><circle class="hit" cx="73.0" cy="242.6" r="7" data-tip="No interpolation
+0° at 24 mm/s: 834.6 mm/s²
+motor A 24 · B 24 mm/s"/><circle class="hit" cx="77.2" cy="239.4" r="7" data-tip="No interpolation
+0° at 25 mm/s: 1040.1 mm/s²
+motor A 25 · B 25 mm/s"/><circle class="hit" cx="85.7" cy="229.5" r="7" data-tip="No interpolation
+0° at 27 mm/s: 1657 mm/s²
+motor A 27 · B 27 mm/s"/><circle class="hit" cx="89.9" cy="230.5" r="7" data-tip="No interpolation
+0° at 28 mm/s: 1596.5 mm/s²
+motor A 28 · B 28 mm/s"/><circle class="hit" cx="98.4" cy="237.5" r="7" data-tip="No interpolation
+0° at 30 mm/s: 1158.8 mm/s²
+motor A 30 · B 30 mm/s"/><circle class="hit" cx="106.9" cy="241.0" r="7" data-tip="No interpolation
+0° at 32 mm/s: 935.5 mm/s²
+motor A 32 · B 32 mm/s"/><circle class="hit" cx="115.4" cy="241.1" r="7" data-tip="No interpolation
+0° at 34 mm/s: 932.8 mm/s²
+motor A 34 · B 34 mm/s"/><circle class="hit" cx="123.9" cy="235.5" r="7" data-tip="No interpolation
+0° at 36 mm/s: 1281.6 mm/s²
+motor A 36 · B 36 mm/s"/><circle class="hit" cx="132.4" cy="240.6" r="7" data-tip="No interpolation
+0° at 38 mm/s: 964.5 mm/s²
+motor A 38 · B 38 mm/s"/><circle class="hit" cx="140.9" cy="241.4" r="7" data-tip="No interpolation
+0° at 40 mm/s: 912.4 mm/s²
+motor A 40 · B 40 mm/s"/><circle class="hit" cx="153.6" cy="242.7" r="7" data-tip="No interpolation
+0° at 43 mm/s: 830 mm/s²
+motor A 43 · B 43 mm/s"/><circle class="hit" cx="162.1" cy="241.4" r="7" data-tip="No interpolation
+0° at 45 mm/s: 911.8 mm/s²
+motor A 45 · B 45 mm/s"/><circle class="hit" cx="174.8" cy="234.7" r="7" data-tip="No interpolation
+0° at 48 mm/s: 1329.1 mm/s²
+motor A 48 · B 48 mm/s"/><circle class="hit" cx="187.5" cy="207.5" r="7" data-tip="No interpolation
+0° at 51 mm/s: 3032 mm/s²
+motor A 51 · B 51 mm/s"/><circle class="hit" cx="200.3" cy="144.6" r="7" data-tip="No interpolation
+0° at 54 mm/s: 6965 mm/s²
+motor A 54 · B 54 mm/s"/><circle class="hit" cx="213.0" cy="196.7" r="7" data-tip="No interpolation
+0° at 57 mm/s: 3709.2 mm/s²
+motor A 57 · B 57 mm/s"/><circle class="hit" cx="230.0" cy="226.7" r="7" data-tip="No interpolation
+0° at 61 mm/s: 1829.6 mm/s²
+motor A 61 · B 61 mm/s"/><circle class="hit" cx="242.7" cy="233.4" r="7" data-tip="No interpolation
+0° at 64 mm/s: 1413.1 mm/s²
+motor A 64 · B 64 mm/s"/><circle class="hit" cx="259.7" cy="236.2" r="7" data-tip="No interpolation
+0° at 68 mm/s: 1235.9 mm/s²
+motor A 68 · B 68 mm/s"/><circle class="hit" cx="276.6" cy="235.4" r="7" data-tip="No interpolation
+0° at 72 mm/s: 1290 mm/s²
+motor A 72 · B 72 mm/s"/><circle class="hit" cx="293.6" cy="235.1" r="7" data-tip="No interpolation
+0° at 76 mm/s: 1306.8 mm/s²
+motor A 76 · B 76 mm/s"/><circle class="hit" cx="314.8" cy="234.6" r="7" data-tip="No interpolation
+0° at 81 mm/s: 1339.3 mm/s²
+motor A 81 · B 81 mm/s"/><circle class="hit" cx="336.0" cy="233.1" r="7" data-tip="No interpolation
+0° at 86 mm/s: 1429.7 mm/s²
+motor A 86 · B 86 mm/s"/><circle class="hit" cx="357.2" cy="228.4" r="7" data-tip="No interpolation
+0° at 91 mm/s: 1723 mm/s²
+motor A 91 · B 91 mm/s"/><circle class="hit" cx="378.5" cy="226.0" r="7" data-tip="No interpolation
+0° at 96 mm/s: 1874.3 mm/s²
+motor A 96 · B 96 mm/s"/><circle class="hit" cx="403.9" cy="209.5" r="7" data-tip="No interpolation
+0° at 102 mm/s: 2904.1 mm/s²
+motor A 102 · B 102 mm/s"/><circle class="hit" cx="429.4" cy="75.6" r="7" data-tip="No interpolation
+0° at 108 mm/s: 11277.8 mm/s²
+motor A 108 · B 108 mm/s"/><circle class="hit" cx="459.1" cy="174.6" r="7" data-tip="No interpolation
+0° at 115 mm/s: 5089.6 mm/s²
+motor A 115 · B 115 mm/s"/><circle class="hit" cx="488.8" cy="204.2" r="7" data-tip="No interpolation
+0° at 122 mm/s: 3239.1 mm/s²
+motor A 122 · B 122 mm/s"/><circle class="hit" cx="518.5" cy="211.7" r="7" data-tip="No interpolation
+0° at 129 mm/s: 2769 mm/s²
+motor A 129 · B 129 mm/s"/><circle class="hit" cx="552.4" cy="204.0" r="7" data-tip="No interpolation
+0° at 137 mm/s: 3247 mm/s²
+motor A 137 · B 137 mm/s"/><circle class="hit" cx="586.4" cy="204.3" r="7" data-tip="No interpolation
+0° at 145 mm/s: 3233.1 mm/s²
+motor A 145 · B 145 mm/s"/><circle class="hit" cx="624.5" cy="215.2" r="7" data-tip="No interpolation
+0° at 154 mm/s: 2551.5 mm/s²
+motor A 154 · B 154 mm/s"/><circle class="hit" cx="650.0" cy="227.3" r="7" data-tip="No interpolation
+0° at 160 mm/s: 1795 mm/s²
+motor A 160 · B 160 mm/s"/></svg><h3>45°</h3><svg viewBox="0 0 760 300" class="chart" role="img" aria-label="45 degrees: mm/s² versus speed per run"><line class="grid" x1="56" x2="650" y1="256.0" y2="256.0"/><text class="tick" x="48" y="260.0" text-anchor="end">0</text><line class="grid" x1="56" x2="650" y1="176.0" y2="176.0"/><text class="tick" x="48" y="180.0" text-anchor="end">5000</text><line class="grid" x1="56" x2="650" y1="96.0" y2="96.0"/><text class="tick" x="48" y="100.0" text-anchor="end">10000</text><line class="grid" x1="56" x2="650" y1="16.0" y2="16.0"/><text class="tick" x="48" y="20.0" text-anchor="end">15000</text><line class="axis" x1="56" x2="650" y1="256" y2="256"/><text class="tick" x="56.0" y="274" text-anchor="middle">20</text><text class="tick" x="140.9" y="274" text-anchor="middle">40</text><text class="tick" x="225.7" y="274" text-anchor="middle">60</text><text class="tick" x="310.6" y="274" text-anchor="middle">80</text><text class="tick" x="395.4" y="274" text-anchor="middle">100</text><text class="tick" x="480.3" y="274" text-anchor="middle">120</text><text class="tick" x="565.1" y="274" text-anchor="middle">140</text><text class="tick" x="650.0" y="274" text-anchor="middle">160</text><text class="axtitle" x="353.0" y="294" text-anchor="middle">speed (mm/s)</text><text class="axtitle" x="14" y="136.0" transform="rotate(-90 14 136.0)" text-anchor="middle">mm/s²</text><path class="line s0" d="M56.0,240.7 L60.2,242.9 L64.5,242.7 L73.0,240.0 L77.2,231.4 L85.7,238.0 L89.9,240.5 L98.4,243.0 L106.9,241.8 L115.4,234.7 L123.9,194.2 L132.4,132.4 L140.9,183.6 L153.6,214.6 L162.1,223.5 L174.8,230.2 L187.5,234.3 L200.3,234.7 L213.0,234.6 L230.0,236.0 L242.7,232.8 L259.7,230.8 L276.6,213.1 L293.6,150.8 L314.8,200.8 L336.0,221.8 L357.2,218.6 L378.5,206.1 L403.9,222.2 L429.4,228.7 L459.1,235.0 L488.8,235.3 L518.5,231.6 L552.4,234.9 L586.4,227.8 L624.5,235.2 L650.0,224.7"/><circle class="hit" cx="56.0" cy="240.7" r="7" data-tip="Baseline (start)
+45° at 20 mm/s: 953.5 mm/s²
+motor A 28.28 · B 0 mm/s"/><circle class="hit" cx="60.2" cy="242.9" r="7" data-tip="Baseline (start)
+45° at 21 mm/s: 821 mm/s²
+motor A 29.7 · B 0 mm/s"/><circle class="hit" cx="64.5" cy="242.7" r="7" data-tip="Baseline (start)
+45° at 22 mm/s: 830.6 mm/s²
+motor A 31.11 · B 0 mm/s"/><circle class="hit" cx="73.0" cy="240.0" r="7" data-tip="Baseline (start)
+45° at 24 mm/s: 997.1 mm/s²
+motor A 33.94 · B 0 mm/s"/><circle class="hit" cx="77.2" cy="231.4" r="7" data-tip="Baseline (start)
+45° at 25 mm/s: 1539.8 mm/s²
+motor A 35.36 · B 0 mm/s"/><circle class="hit" cx="85.7" cy="238.0" r="7" data-tip="Baseline (start)
+45° at 27 mm/s: 1127.1 mm/s²
+motor A 38.18 · B 0 mm/s"/><circle class="hit" cx="89.9" cy="240.5" r="7" data-tip="Baseline (start)
+45° at 28 mm/s: 969.6 mm/s²
+motor A 39.6 · B 0 mm/s"/><circle class="hit" cx="98.4" cy="243.0" r="7" data-tip="Baseline (start)
+45° at 30 mm/s: 810.2 mm/s²
+motor A 42.43 · B 0 mm/s"/><circle class="hit" cx="106.9" cy="241.8" r="7" data-tip="Baseline (start)
+45° at 32 mm/s: 889.4 mm/s²
+motor A 45.25 · B 0 mm/s"/><circle class="hit" cx="115.4" cy="234.7" r="7" data-tip="Baseline (start)
+45° at 34 mm/s: 1328.4 mm/s²
+motor A 48.08 · B 0 mm/s"/><circle class="hit" cx="123.9" cy="194.2" r="7" data-tip="Baseline (start)
+45° at 36 mm/s: 3861.5 mm/s²
+motor A 50.91 · B 0 mm/s"/><circle class="hit" cx="132.4" cy="132.4" r="7" data-tip="Baseline (start)
+45° at 38 mm/s: 7727.8 mm/s²
+motor A 53.74 · B 0 mm/s"/><circle class="hit" cx="140.9" cy="183.6" r="7" data-tip="Baseline (start)
+45° at 40 mm/s: 4523.3 mm/s²
+motor A 56.57 · B 0 mm/s"/><circle class="hit" cx="153.6" cy="214.6" r="7" data-tip="Baseline (start)
+45° at 43 mm/s: 2588.3 mm/s²
+motor A 60.81 · B 0 mm/s"/><circle class="hit" cx="162.1" cy="223.5" r="7" data-tip="Baseline (start)
+45° at 45 mm/s: 2032.7 mm/s²
+motor A 63.64 · B 0 mm/s"/><circle class="hit" cx="174.8" cy="230.2" r="7" data-tip="Baseline (start)
+45° at 48 mm/s: 1615.6 mm/s²
+motor A 67.88 · B 0 mm/s"/><circle class="hit" cx="187.5" cy="234.3" r="7" data-tip="Baseline (start)
+45° at 51 mm/s: 1354.4 mm/s²
+motor A 72.12 · B 0 mm/s"/><circle class="hit" cx="200.3" cy="234.7" r="7" data-tip="Baseline (start)
+45° at 54 mm/s: 1333.2 mm/s²
+motor A 76.37 · B 0 mm/s"/><circle class="hit" cx="213.0" cy="234.6" r="7" data-tip="Baseline (start)
+45° at 57 mm/s: 1337 mm/s²
+motor A 80.61 · B 0 mm/s"/><circle class="hit" cx="230.0" cy="236.0" r="7" data-tip="Baseline (start)
+45° at 61 mm/s: 1249.2 mm/s²
+motor A 86.27 · B 0 mm/s"/><circle class="hit" cx="242.7" cy="232.8" r="7" data-tip="Baseline (start)
+45° at 64 mm/s: 1450.9 mm/s²
+motor A 90.51 · B 0 mm/s"/><circle class="hit" cx="259.7" cy="230.8" r="7" data-tip="Baseline (start)
+45° at 68 mm/s: 1575.8 mm/s²
+motor A 96.17 · B 0 mm/s"/><circle class="hit" cx="276.6" cy="213.1" r="7" data-tip="Baseline (start)
+45° at 72 mm/s: 2682 mm/s²
+motor A 101.82 · B 0 mm/s"/><circle class="hit" cx="293.6" cy="150.8" r="7" data-tip="Baseline (start)
+45° at 76 mm/s: 6576.4 mm/s²
+motor A 107.48 · B 0 mm/s"/><circle class="hit" cx="314.8" cy="200.8" r="7" data-tip="Baseline (start)
+45° at 81 mm/s: 3452.8 mm/s²
+motor A 114.55 · B 0 mm/s"/><circle class="hit" cx="336.0" cy="221.8" r="7" data-tip="Baseline (start)
+45° at 86 mm/s: 2135 mm/s²
+motor A 121.62 · B 0 mm/s"/><circle class="hit" cx="357.2" cy="218.6" r="7" data-tip="Baseline (start)
+45° at 91 mm/s: 2339.5 mm/s²
+motor A 128.69 · B 0 mm/s"/><circle class="hit" cx="378.5" cy="206.1" r="7" data-tip="Baseline (start)
+45° at 96 mm/s: 3120.5 mm/s²
+motor A 135.76 · B 0 mm/s"/><circle class="hit" cx="403.9" cy="222.2" r="7" data-tip="Baseline (start)
+45° at 102 mm/s: 2114.9 mm/s²
+motor A 144.25 · B 0 mm/s"/><circle class="hit" cx="429.4" cy="228.7" r="7" data-tip="Baseline (start)
+45° at 108 mm/s: 1708.9 mm/s²
+motor A 152.74 · B 0 mm/s"/><circle class="hit" cx="459.1" cy="235.0" r="7" data-tip="Baseline (start)
+45° at 115 mm/s: 1314.6 mm/s²
+motor A 162.63 · B 0 mm/s"/><circle class="hit" cx="488.8" cy="235.3" r="7" data-tip="Baseline (start)
+45° at 122 mm/s: 1295.9 mm/s²
+motor A 172.53 · B 0 mm/s"/><circle class="hit" cx="518.5" cy="231.6" r="7" data-tip="Baseline (start)
+45° at 129 mm/s: 1527.1 mm/s²
+motor A 182.43 · B 0 mm/s"/><circle class="hit" cx="552.4" cy="234.9" r="7" data-tip="Baseline (start)
+45° at 137 mm/s: 1318.4 mm/s²
+motor A 193.75 · B 0 mm/s"/><circle class="hit" cx="586.4" cy="227.8" r="7" data-tip="Baseline (start)
+45° at 145 mm/s: 1759.8 mm/s²
+motor A 205.06 · B 0 mm/s"/><circle class="hit" cx="624.5" cy="235.2" r="7" data-tip="Baseline (start)
+45° at 154 mm/s: 1299.1 mm/s²
+motor A 217.79 · B 0 mm/s"/><circle class="hit" cx="650.0" cy="224.7" r="7" data-tip="Baseline (start)
+45° at 160 mm/s: 1958.8 mm/s²
+motor A 226.27 · B 0 mm/s"/><path class="line s1" d="M56.0,234.5 L60.2,240.6 L64.5,241.5 L73.0,241.1 L77.2,234.2 L85.7,235.1 L89.9,239.3 L98.4,242.7 L106.9,241.8 L115.4,236.3 L123.9,205.7 L132.4,116.9 L140.9,166.4 L153.6,209.5 L162.1,219.7 L174.8,227.4 L187.5,232.9 L200.3,233.5 L213.0,232.5 L230.0,234.8 L242.7,231.3 L259.7,229.4 L276.6,219.7 L293.6,135.8 L314.8,190.5 L336.0,218.7 L357.2,214.4 L378.5,198.2 L403.9,215.2 L429.4,228.9 L459.1,233.5 L488.8,234.8 L518.5,236.1 L552.4,234.1 L586.4,233.9 L624.5,235.3 L650.0,223.2"/><circle class="hit" cx="56.0" cy="234.5" r="7" data-tip="Baseline (end)
+45° at 20 mm/s: 1343.7 mm/s²
+motor A 28.28 · B 0 mm/s"/><circle class="hit" cx="60.2" cy="240.6" r="7" data-tip="Baseline (end)
+45° at 21 mm/s: 961.8 mm/s²
+motor A 29.7 · B 0 mm/s"/><circle class="hit" cx="64.5" cy="241.5" r="7" data-tip="Baseline (end)
+45° at 22 mm/s: 907.1 mm/s²
+motor A 31.11 · B 0 mm/s"/><circle class="hit" cx="73.0" cy="241.1" r="7" data-tip="Baseline (end)
+45° at 24 mm/s: 930.2 mm/s²
+motor A 33.94 · B 0 mm/s"/><circle class="hit" cx="77.2" cy="234.2" r="7" data-tip="Baseline (end)
+45° at 25 mm/s: 1362.6 mm/s²
+motor A 35.36 · B 0 mm/s"/><circle class="hit" cx="85.7" cy="235.1" r="7" data-tip="Baseline (end)
+45° at 27 mm/s: 1308.2 mm/s²
+motor A 38.18 · B 0 mm/s"/><circle class="hit" cx="89.9" cy="239.3" r="7" data-tip="Baseline (end)
+45° at 28 mm/s: 1044.3 mm/s²
+motor A 39.6 · B 0 mm/s"/><circle class="hit" cx="98.4" cy="242.7" r="7" data-tip="Baseline (end)
+45° at 30 mm/s: 828.2 mm/s²
+motor A 42.43 · B 0 mm/s"/><circle class="hit" cx="106.9" cy="241.8" r="7" data-tip="Baseline (end)
+45° at 32 mm/s: 886.4 mm/s²
+motor A 45.25 · B 0 mm/s"/><circle class="hit" cx="115.4" cy="236.3" r="7" data-tip="Baseline (end)
+45° at 34 mm/s: 1232 mm/s²
+motor A 48.08 · B 0 mm/s"/><circle class="hit" cx="123.9" cy="205.7" r="7" data-tip="Baseline (end)
+45° at 36 mm/s: 3141.8 mm/s²
+motor A 50.91 · B 0 mm/s"/><circle class="hit" cx="132.4" cy="116.9" r="7" data-tip="Baseline (end)
+45° at 38 mm/s: 8695.2 mm/s²
+motor A 53.74 · B 0 mm/s"/><circle class="hit" cx="140.9" cy="166.4" r="7" data-tip="Baseline (end)
+45° at 40 mm/s: 5602.7 mm/s²
+motor A 56.57 · B 0 mm/s"/><circle class="hit" cx="153.6" cy="209.5" r="7" data-tip="Baseline (end)
+45° at 43 mm/s: 2906.7 mm/s²
+motor A 60.81 · B 0 mm/s"/><circle class="hit" cx="162.1" cy="219.7" r="7" data-tip="Baseline (end)
+45° at 45 mm/s: 2266.4 mm/s²
+motor A 63.64 · B 0 mm/s"/><circle class="hit" cx="174.8" cy="227.4" r="7" data-tip="Baseline (end)
+45° at 48 mm/s: 1785 mm/s²
+motor A 67.88 · B 0 mm/s"/><circle class="hit" cx="187.5" cy="232.9" r="7" data-tip="Baseline (end)
+45° at 51 mm/s: 1444.1 mm/s²
+motor A 72.12 · B 0 mm/s"/><circle class="hit" cx="200.3" cy="233.5" r="7" data-tip="Baseline (end)
+45° at 54 mm/s: 1404.2 mm/s²
+motor A 76.37 · B 0 mm/s"/><circle class="hit" cx="213.0" cy="232.5" r="7" data-tip="Baseline (end)
+45° at 57 mm/s: 1471.1 mm/s²
+motor A 80.61 · B 0 mm/s"/><circle class="hit" cx="230.0" cy="234.8" r="7" data-tip="Baseline (end)
+45° at 61 mm/s: 1325.5 mm/s²
+motor A 86.27 · B 0 mm/s"/><circle class="hit" cx="242.7" cy="231.3" r="7" data-tip="Baseline (end)
+45° at 64 mm/s: 1543.1 mm/s²
+motor A 90.51 · B 0 mm/s"/><circle class="hit" cx="259.7" cy="229.4" r="7" data-tip="Baseline (end)
+45° at 68 mm/s: 1664 mm/s²
+motor A 96.17 · B 0 mm/s"/><circle class="hit" cx="276.6" cy="219.7" r="7" data-tip="Baseline (end)
+45° at 72 mm/s: 2271.1 mm/s²
+motor A 101.82 · B 0 mm/s"/><circle class="hit" cx="293.6" cy="135.8" r="7" data-tip="Baseline (end)
+45° at 76 mm/s: 7513.5 mm/s²
+motor A 107.48 · B 0 mm/s"/><circle class="hit" cx="314.8" cy="190.5" r="7" data-tip="Baseline (end)
+45° at 81 mm/s: 4093.9 mm/s²
+motor A 114.55 · B 0 mm/s"/><circle class="hit" cx="336.0" cy="218.7" r="7" data-tip="Baseline (end)
+45° at 86 mm/s: 2328.3 mm/s²
+motor A 121.62 · B 0 mm/s"/><circle class="hit" cx="357.2" cy="214.4" r="7" data-tip="Baseline (end)
+45° at 91 mm/s: 2599.8 mm/s²
+motor A 128.69 · B 0 mm/s"/><circle class="hit" cx="378.5" cy="198.2" r="7" data-tip="Baseline (end)
+45° at 96 mm/s: 3611.5 mm/s²
+motor A 135.76 · B 0 mm/s"/><circle class="hit" cx="403.9" cy="215.2" r="7" data-tip="Baseline (end)
+45° at 102 mm/s: 2551.9 mm/s²
+motor A 144.25 · B 0 mm/s"/><circle class="hit" cx="429.4" cy="228.9" r="7" data-tip="Baseline (end)
+45° at 108 mm/s: 1695.2 mm/s²
+motor A 152.74 · B 0 mm/s"/><circle class="hit" cx="459.1" cy="233.5" r="7" data-tip="Baseline (end)
+45° at 115 mm/s: 1405.7 mm/s²
+motor A 162.63 · B 0 mm/s"/><circle class="hit" cx="488.8" cy="234.8" r="7" data-tip="Baseline (end)
+45° at 122 mm/s: 1324.2 mm/s²
+motor A 172.53 · B 0 mm/s"/><circle class="hit" cx="518.5" cy="236.1" r="7" data-tip="Baseline (end)
+45° at 129 mm/s: 1244.7 mm/s²
+motor A 182.43 · B 0 mm/s"/><circle class="hit" cx="552.4" cy="234.1" r="7" data-tip="Baseline (end)
+45° at 137 mm/s: 1366.8 mm/s²
+motor A 193.75 · B 0 mm/s"/><circle class="hit" cx="586.4" cy="233.9" r="7" data-tip="Baseline (end)
+45° at 145 mm/s: 1383.8 mm/s²
+motor A 205.06 · B 0 mm/s"/><circle class="hit" cx="624.5" cy="235.3" r="7" data-tip="Baseline (end)
+45° at 154 mm/s: 1293.9 mm/s²
+motor A 217.79 · B 0 mm/s"/><circle class="hit" cx="650.0" cy="223.2" r="7" data-tip="Baseline (end)
+45° at 160 mm/s: 2047.5 mm/s²
+motor A 226.27 · B 0 mm/s"/><path class="line s2" d="M56.0,238.6 L60.2,241.5 L64.5,242.8 L73.0,241.0 L77.2,232.7 L85.7,235.5 L89.9,239.4 L98.4,242.4 L106.9,241.3 L115.4,235.7 L123.9,206.1 L132.4,132.8 L140.9,175.2 L153.6,212.7 L162.1,222.2 L174.8,229.0 L187.5,233.9 L200.3,233.1 L213.0,232.9 L230.0,233.9 L242.7,231.8 L259.7,229.7 L276.6,218.5 L293.6,139.9 L314.8,198.2 L336.0,220.6 L357.2,212.4 L378.5,202.8 L403.9,217.1 L429.4,225.4 L459.1,231.1 L488.8,230.1 L518.5,229.9 L552.4,228.9 L586.4,227.0 L624.5,226.2 L650.0,232.9"/><circle class="hit" cx="56.0" cy="238.6" r="7" data-tip="Reference (morning)
+45° at 20 mm/s: 1087.9 mm/s²
+motor A 28.28 · B 0 mm/s"/><circle class="hit" cx="60.2" cy="241.5" r="7" data-tip="Reference (morning)
+45° at 21 mm/s: 903.7 mm/s²
+motor A 29.7 · B 0 mm/s"/><circle class="hit" cx="64.5" cy="242.8" r="7" data-tip="Reference (morning)
+45° at 22 mm/s: 822.1 mm/s²
+motor A 31.11 · B 0 mm/s"/><circle class="hit" cx="73.0" cy="241.0" r="7" data-tip="Reference (morning)
+45° at 24 mm/s: 935.8 mm/s²
+motor A 33.94 · B 0 mm/s"/><circle class="hit" cx="77.2" cy="232.7" r="7" data-tip="Reference (morning)
+45° at 25 mm/s: 1457.7 mm/s²
+motor A 35.36 · B 0 mm/s"/><circle class="hit" cx="85.7" cy="235.5" r="7" data-tip="Reference (morning)
+45° at 27 mm/s: 1281.3 mm/s²
+motor A 38.18 · B 0 mm/s"/><circle class="hit" cx="89.9" cy="239.4" r="7" data-tip="Reference (morning)
+45° at 28 mm/s: 1035.4 mm/s²
+motor A 39.6 · B 0 mm/s"/><circle class="hit" cx="98.4" cy="242.4" r="7" data-tip="Reference (morning)
+45° at 30 mm/s: 852.3 mm/s²
+motor A 42.43 · B 0 mm/s"/><circle class="hit" cx="106.9" cy="241.3" r="7" data-tip="Reference (morning)
+45° at 32 mm/s: 919.6 mm/s²
+motor A 45.25 · B 0 mm/s"/><circle class="hit" cx="115.4" cy="235.7" r="7" data-tip="Reference (morning)
+45° at 34 mm/s: 1269.2 mm/s²
+motor A 48.08 · B 0 mm/s"/><circle class="hit" cx="123.9" cy="206.1" r="7" data-tip="Reference (morning)
+45° at 36 mm/s: 3117.4 mm/s²
+motor A 50.91 · B 0 mm/s"/><circle class="hit" cx="132.4" cy="132.8" r="7" data-tip="Reference (morning)
+45° at 38 mm/s: 7697.8 mm/s²
+motor A 53.74 · B 0 mm/s"/><circle class="hit" cx="140.9" cy="175.2" r="7" data-tip="Reference (morning)
+45° at 40 mm/s: 5047.3 mm/s²
+motor A 56.57 · B 0 mm/s"/><circle class="hit" cx="153.6" cy="212.7" r="7" data-tip="Reference (morning)
+45° at 43 mm/s: 2704.5 mm/s²
+motor A 60.81 · B 0 mm/s"/><circle class="hit" cx="162.1" cy="222.2" r="7" data-tip="Reference (morning)
+45° at 45 mm/s: 2109.7 mm/s²
+motor A 63.64 · B 0 mm/s"/><circle class="hit" cx="174.8" cy="229.0" r="7" data-tip="Reference (morning)
+45° at 48 mm/s: 1689.9 mm/s²
+motor A 67.88 · B 0 mm/s"/><circle class="hit" cx="187.5" cy="233.9" r="7" data-tip="Reference (morning)
+45° at 51 mm/s: 1383.5 mm/s²
+motor A 72.12 · B 0 mm/s"/><circle class="hit" cx="200.3" cy="233.1" r="7" data-tip="Reference (morning)
+45° at 54 mm/s: 1431.8 mm/s²
+motor A 76.37 · B 0 mm/s"/><circle class="hit" cx="213.0" cy="232.9" r="7" data-tip="Reference (morning)
+45° at 57 mm/s: 1446.8 mm/s²
+motor A 80.61 · B 0 mm/s"/><circle class="hit" cx="230.0" cy="233.9" r="7" data-tip="Reference (morning)
+45° at 61 mm/s: 1380.2 mm/s²
+motor A 86.27 · B 0 mm/s"/><circle class="hit" cx="242.7" cy="231.8" r="7" data-tip="Reference (morning)
+45° at 64 mm/s: 1514.4 mm/s²
+motor A 90.51 · B 0 mm/s"/><circle class="hit" cx="259.7" cy="229.7" r="7" data-tip="Reference (morning)
+45° at 68 mm/s: 1642.7 mm/s²
+motor A 96.17 · B 0 mm/s"/><circle class="hit" cx="276.6" cy="218.5" r="7" data-tip="Reference (morning)
+45° at 72 mm/s: 2343.3 mm/s²
+motor A 101.82 · B 0 mm/s"/><circle class="hit" cx="293.6" cy="139.9" r="7" data-tip="Reference (morning)
+45° at 76 mm/s: 7253.5 mm/s²
+motor A 107.48 · B 0 mm/s"/><circle class="hit" cx="314.8" cy="198.2" r="7" data-tip="Reference (morning)
+45° at 81 mm/s: 3614.3 mm/s²
+motor A 114.55 · B 0 mm/s"/><circle class="hit" cx="336.0" cy="220.6" r="7" data-tip="Reference (morning)
+45° at 86 mm/s: 2211.9 mm/s²
+motor A 121.62 · B 0 mm/s"/><circle class="hit" cx="357.2" cy="212.4" r="7" data-tip="Reference (morning)
+45° at 91 mm/s: 2723.1 mm/s²
+motor A 128.69 · B 0 mm/s"/><circle class="hit" cx="378.5" cy="202.8" r="7" data-tip="Reference (morning)
+45° at 96 mm/s: 3323.6 mm/s²
+motor A 135.76 · B 0 mm/s"/><circle class="hit" cx="403.9" cy="217.1" r="7" data-tip="Reference (morning)
+45° at 102 mm/s: 2430.1 mm/s²
+motor A 144.25 · B 0 mm/s"/><circle class="hit" cx="429.4" cy="225.4" r="7" data-tip="Reference (morning)
+45° at 108 mm/s: 1912.4 mm/s²
+motor A 152.74 · B 0 mm/s"/><circle class="hit" cx="459.1" cy="231.1" r="7" data-tip="Reference (morning)
+45° at 115 mm/s: 1558.1 mm/s²
+motor A 162.63 · B 0 mm/s"/><circle class="hit" cx="488.8" cy="230.1" r="7" data-tip="Reference (morning)
+45° at 122 mm/s: 1618 mm/s²
+motor A 172.53 · B 0 mm/s"/><circle class="hit" cx="518.5" cy="229.9" r="7" data-tip="Reference (morning)
+45° at 129 mm/s: 1630.9 mm/s²
+motor A 182.43 · B 0 mm/s"/><circle class="hit" cx="552.4" cy="228.9" r="7" data-tip="Reference (morning)
+45° at 137 mm/s: 1696.6 mm/s²
+motor A 193.75 · B 0 mm/s"/><circle class="hit" cx="586.4" cy="227.0" r="7" data-tip="Reference (morning)
+45° at 145 mm/s: 1813.1 mm/s²
+motor A 205.06 · B 0 mm/s"/><circle class="hit" cx="624.5" cy="226.2" r="7" data-tip="Reference (morning)
+45° at 154 mm/s: 1860.1 mm/s²
+motor A 217.79 · B 0 mm/s"/><circle class="hit" cx="650.0" cy="232.9" r="7" data-tip="Reference (morning)
+45° at 160 mm/s: 1442.3 mm/s²
+motor A 226.27 · B 0 mm/s"/><path class="line s3" d="M56.0,246.2 L60.2,244.7 L64.5,242.9 L73.0,245.8 L77.2,246.6 L85.7,246.4 L89.9,243.9 L98.4,244.4 L106.9,246.0 L115.4,246.2 L123.9,244.4 L132.4,239.2 L140.9,230.4 L153.6,218.0 L162.1,225.1 L174.8,232.7 L187.5,238.6 L200.3,239.7 L213.0,240.0 L230.0,240.5 L242.7,238.4 L259.7,235.8 L276.6,232.1 L293.6,219.3 L314.8,172.8 L336.0,186.8 L357.2,213.3 L378.5,217.6 L403.9,222.2 L429.4,207.6 L459.1,92.7 L488.8,74.3 L518.5,71.4 L552.4,44.6 L586.4,72.4 L624.5,29.2 L650.0,73.3"/><circle class="hit" cx="56.0" cy="246.2" r="7" data-tip="StealthChop
+45° at 20 mm/s: 610 mm/s²
+motor A 28.28 · B 0 mm/s"/><circle class="hit" cx="60.2" cy="244.7" r="7" data-tip="StealthChop
+45° at 21 mm/s: 703.7 mm/s²
+motor A 29.7 · B 0 mm/s"/><circle class="hit" cx="64.5" cy="242.9" r="7" data-tip="StealthChop
+45° at 22 mm/s: 820.1 mm/s²
+motor A 31.11 · B 0 mm/s"/><circle class="hit" cx="73.0" cy="245.8" r="7" data-tip="StealthChop
+45° at 24 mm/s: 637.6 mm/s²
+motor A 33.94 · B 0 mm/s"/><circle class="hit" cx="77.2" cy="246.6" r="7" data-tip="StealthChop
+45° at 25 mm/s: 590.2 mm/s²
+motor A 35.36 · B 0 mm/s"/><circle class="hit" cx="85.7" cy="246.4" r="7" data-tip="StealthChop
+45° at 27 mm/s: 600.4 mm/s²
+motor A 38.18 · B 0 mm/s"/><circle class="hit" cx="89.9" cy="243.9" r="7" data-tip="StealthChop
+45° at 28 mm/s: 755.1 mm/s²
+motor A 39.6 · B 0 mm/s"/><circle class="hit" cx="98.4" cy="244.4" r="7" data-tip="StealthChop
+45° at 30 mm/s: 727.9 mm/s²
+motor A 42.43 · B 0 mm/s"/><circle class="hit" cx="106.9" cy="246.0" r="7" data-tip="StealthChop
+45° at 32 mm/s: 625 mm/s²
+motor A 45.25 · B 0 mm/s"/><circle class="hit" cx="115.4" cy="246.2" r="7" data-tip="StealthChop
+45° at 34 mm/s: 610.1 mm/s²
+motor A 48.08 · B 0 mm/s"/><circle class="hit" cx="123.9" cy="244.4" r="7" data-tip="StealthChop
+45° at 36 mm/s: 725.7 mm/s²
+motor A 50.91 · B 0 mm/s"/><circle class="hit" cx="132.4" cy="239.2" r="7" data-tip="StealthChop
+45° at 38 mm/s: 1048.2 mm/s²
+motor A 53.74 · B 0 mm/s"/><circle class="hit" cx="140.9" cy="230.4" r="7" data-tip="StealthChop
+45° at 40 mm/s: 1597.8 mm/s²
+motor A 56.57 · B 0 mm/s"/><circle class="hit" cx="153.6" cy="218.0" r="7" data-tip="StealthChop
+45° at 43 mm/s: 2373.2 mm/s²
+motor A 60.81 · B 0 mm/s"/><circle class="hit" cx="162.1" cy="225.1" r="7" data-tip="StealthChop
+45° at 45 mm/s: 1933.6 mm/s²
+motor A 63.64 · B 0 mm/s"/><circle class="hit" cx="174.8" cy="232.7" r="7" data-tip="StealthChop
+45° at 48 mm/s: 1454.3 mm/s²
+motor A 67.88 · B 0 mm/s"/><circle class="hit" cx="187.5" cy="238.6" r="7" data-tip="StealthChop
+45° at 51 mm/s: 1088.4 mm/s²
+motor A 72.12 · B 0 mm/s"/><circle class="hit" cx="200.3" cy="239.7" r="7" data-tip="StealthChop
+45° at 54 mm/s: 1016 mm/s²
+motor A 76.37 · B 0 mm/s"/><circle class="hit" cx="213.0" cy="240.0" r="7" data-tip="StealthChop
+45° at 57 mm/s: 1001.6 mm/s²
+motor A 80.61 · B 0 mm/s"/><circle class="hit" cx="230.0" cy="240.5" r="7" data-tip="StealthChop
+45° at 61 mm/s: 967.7 mm/s²
+motor A 86.27 · B 0 mm/s"/><circle class="hit" cx="242.7" cy="238.4" r="7" data-tip="StealthChop
+45° at 64 mm/s: 1097.9 mm/s²
+motor A 90.51 · B 0 mm/s"/><circle class="hit" cx="259.7" cy="235.8" r="7" data-tip="StealthChop
+45° at 68 mm/s: 1259.9 mm/s²
+motor A 96.17 · B 0 mm/s"/><circle class="hit" cx="276.6" cy="232.1" r="7" data-tip="StealthChop
+45° at 72 mm/s: 1491.3 mm/s²
+motor A 101.82 · B 0 mm/s"/><circle class="hit" cx="293.6" cy="219.3" r="7" data-tip="StealthChop
+45° at 76 mm/s: 2295.7 mm/s²
+motor A 107.48 · B 0 mm/s"/><circle class="hit" cx="314.8" cy="172.8" r="7" data-tip="StealthChop
+45° at 81 mm/s: 5197.3 mm/s²
+motor A 114.55 · B 0 mm/s"/><circle class="hit" cx="336.0" cy="186.8" r="7" data-tip="StealthChop
+45° at 86 mm/s: 4323.4 mm/s²
+motor A 121.62 · B 0 mm/s"/><circle class="hit" cx="357.2" cy="213.3" r="7" data-tip="StealthChop
+45° at 91 mm/s: 2666.3 mm/s²
+motor A 128.69 · B 0 mm/s"/><circle class="hit" cx="378.5" cy="217.6" r="7" data-tip="StealthChop
+45° at 96 mm/s: 2400.4 mm/s²
+motor A 135.76 · B 0 mm/s"/><circle class="hit" cx="403.9" cy="222.2" r="7" data-tip="StealthChop
+45° at 102 mm/s: 2115.5 mm/s²
+motor A 144.25 · B 0 mm/s"/><circle class="hit" cx="429.4" cy="207.6" r="7" data-tip="StealthChop
+45° at 108 mm/s: 3027.7 mm/s²
+motor A 152.74 · B 0 mm/s"/><circle class="hit" cx="459.1" cy="92.7" r="7" data-tip="StealthChop
+45° at 115 mm/s: 10208.2 mm/s²
+motor A 162.63 · B 0 mm/s"/><circle class="hit" cx="488.8" cy="74.3" r="7" data-tip="StealthChop
+45° at 122 mm/s: 11355 mm/s²
+motor A 172.53 · B 0 mm/s"/><circle class="hit" cx="518.5" cy="71.4" r="7" data-tip="StealthChop
+45° at 129 mm/s: 11537 mm/s²
+motor A 182.43 · B 0 mm/s"/><circle class="hit" cx="552.4" cy="44.6" r="7" data-tip="StealthChop
+45° at 137 mm/s: 13213.5 mm/s²
+motor A 193.75 · B 0 mm/s"/><circle class="hit" cx="586.4" cy="72.4" r="7" data-tip="StealthChop
+45° at 145 mm/s: 11473.6 mm/s²
+motor A 205.06 · B 0 mm/s"/><circle class="hit" cx="624.5" cy="29.2" r="7" data-tip="StealthChop
+45° at 154 mm/s: 14172.8 mm/s²
+motor A 217.79 · B 0 mm/s"/><circle class="hit" cx="650.0" cy="73.3" r="7" data-tip="StealthChop
+45° at 160 mm/s: 11416.1 mm/s²
+motor A 226.27 · B 0 mm/s"/><path class="line s4" d="M56.0,240.0 L60.2,242.3 L64.5,241.7 L73.0,237.8 L77.2,230.2 L85.7,239.4 L89.9,240.9 L98.4,242.3 L106.9,240.9 L115.4,231.8 L123.9,178.4 L132.4,152.0 L140.9,193.4 L153.6,217.2 L162.1,225.0 L174.8,230.6 L187.5,235.0 L200.3,235.1 L213.0,234.3 L230.0,236.6 L242.7,232.8 L259.7,229.3 L276.6,201.3 L293.6,165.3 L314.8,209.5 L336.0,223.0 L357.2,216.0 L378.5,207.1 L403.9,217.8 L429.4,228.0 L459.1,230.5 L488.8,230.9 L518.5,231.9 L552.4,229.7 L586.4,228.3 L624.5,227.3 L650.0,231.3"/><circle class="hit" cx="56.0" cy="240.0" r="7" data-tip="1.3 A
+45° at 20 mm/s: 997 mm/s²
+motor A 28.28 · B 0 mm/s"/><circle class="hit" cx="60.2" cy="242.3" r="7" data-tip="1.3 A
+45° at 21 mm/s: 856.9 mm/s²
+motor A 29.7 · B 0 mm/s"/><circle class="hit" cx="64.5" cy="241.7" r="7" data-tip="1.3 A
+45° at 22 mm/s: 891.5 mm/s²
+motor A 31.11 · B 0 mm/s"/><circle class="hit" cx="73.0" cy="237.8" r="7" data-tip="1.3 A
+45° at 24 mm/s: 1139.5 mm/s²
+motor A 33.94 · B 0 mm/s"/><circle class="hit" cx="77.2" cy="230.2" r="7" data-tip="1.3 A
+45° at 25 mm/s: 1612.3 mm/s²
+motor A 35.36 · B 0 mm/s"/><circle class="hit" cx="85.7" cy="239.4" r="7" data-tip="1.3 A
+45° at 27 mm/s: 1038.1 mm/s²
+motor A 38.18 · B 0 mm/s"/><circle class="hit" cx="89.9" cy="240.9" r="7" data-tip="1.3 A
+45° at 28 mm/s: 944.6 mm/s²
+motor A 39.6 · B 0 mm/s"/><circle class="hit" cx="98.4" cy="242.3" r="7" data-tip="1.3 A
+45° at 30 mm/s: 857.2 mm/s²
+motor A 42.43 · B 0 mm/s"/><circle class="hit" cx="106.9" cy="240.9" r="7" data-tip="1.3 A
+45° at 32 mm/s: 946.8 mm/s²
+motor A 45.25 · B 0 mm/s"/><circle class="hit" cx="115.4" cy="231.8" r="7" data-tip="1.3 A
+45° at 34 mm/s: 1513.3 mm/s²
+motor A 48.08 · B 0 mm/s"/><circle class="hit" cx="123.9" cy="178.4" r="7" data-tip="1.3 A
+45° at 36 mm/s: 4851.6 mm/s²
+motor A 50.91 · B 0 mm/s"/><circle class="hit" cx="132.4" cy="152.0" r="7" data-tip="1.3 A
+45° at 38 mm/s: 6500.8 mm/s²
+motor A 53.74 · B 0 mm/s"/><circle class="hit" cx="140.9" cy="193.4" r="7" data-tip="1.3 A
+45° at 40 mm/s: 3910.8 mm/s²
+motor A 56.57 · B 0 mm/s"/><circle class="hit" cx="153.6" cy="217.2" r="7" data-tip="1.3 A
+45° at 43 mm/s: 2423.3 mm/s²
+motor A 60.81 · B 0 mm/s"/><circle class="hit" cx="162.1" cy="225.0" r="7" data-tip="1.3 A
+45° at 45 mm/s: 1934.7 mm/s²
+motor A 63.64 · B 0 mm/s"/><circle class="hit" cx="174.8" cy="230.6" r="7" data-tip="1.3 A
+45° at 48 mm/s: 1584.8 mm/s²
+motor A 67.88 · B 0 mm/s"/><circle class="hit" cx="187.5" cy="235.0" r="7" data-tip="1.3 A
+45° at 51 mm/s: 1315.4 mm/s²
+motor A 72.12 · B 0 mm/s"/><circle class="hit" cx="200.3" cy="235.1" r="7" data-tip="1.3 A
+45° at 54 mm/s: 1308.7 mm/s²
+motor A 76.37 · B 0 mm/s"/><circle class="hit" cx="213.0" cy="234.3" r="7" data-tip="1.3 A
+45° at 57 mm/s: 1358.8 mm/s²
+motor A 80.61 · B 0 mm/s"/><circle class="hit" cx="230.0" cy="236.6" r="7" data-tip="1.3 A
+45° at 61 mm/s: 1210.8 mm/s²
+motor A 86.27 · B 0 mm/s"/><circle class="hit" cx="242.7" cy="232.8" r="7" data-tip="1.3 A
+45° at 64 mm/s: 1452.4 mm/s²
+motor A 90.51 · B 0 mm/s"/><circle class="hit" cx="259.7" cy="229.3" r="7" data-tip="1.3 A
+45° at 68 mm/s: 1668.4 mm/s²
+motor A 96.17 · B 0 mm/s"/><circle class="hit" cx="276.6" cy="201.3" r="7" data-tip="1.3 A
+45° at 72 mm/s: 3419 mm/s²
+motor A 101.82 · B 0 mm/s"/><circle class="hit" cx="293.6" cy="165.3" r="7" data-tip="1.3 A
+45° at 76 mm/s: 5668.5 mm/s²
+motor A 107.48 · B 0 mm/s"/><circle class="hit" cx="314.8" cy="209.5" r="7" data-tip="1.3 A
+45° at 81 mm/s: 2903.9 mm/s²
+motor A 114.55 · B 0 mm/s"/><circle class="hit" cx="336.0" cy="223.0" r="7" data-tip="1.3 A
+45° at 86 mm/s: 2065.5 mm/s²
+motor A 121.62 · B 0 mm/s"/><circle class="hit" cx="357.2" cy="216.0" r="7" data-tip="1.3 A
+45° at 91 mm/s: 2497 mm/s²
+motor A 128.69 · B 0 mm/s"/><circle class="hit" cx="378.5" cy="207.1" r="7" data-tip="1.3 A
+45° at 96 mm/s: 3056.5 mm/s²
+motor A 135.76 · B 0 mm/s"/><circle class="hit" cx="403.9" cy="217.8" r="7" data-tip="1.3 A
+45° at 102 mm/s: 2386.6 mm/s²
+motor A 144.25 · B 0 mm/s"/><circle class="hit" cx="429.4" cy="228.0" r="7" data-tip="1.3 A
+45° at 108 mm/s: 1747.2 mm/s²
+motor A 152.74 · B 0 mm/s"/><circle class="hit" cx="459.1" cy="230.5" r="7" data-tip="1.3 A
+45° at 115 mm/s: 1591.7 mm/s²
+motor A 162.63 · B 0 mm/s"/><circle class="hit" cx="488.8" cy="230.9" r="7" data-tip="1.3 A
+45° at 122 mm/s: 1568.1 mm/s²
+motor A 172.53 · B 0 mm/s"/><circle class="hit" cx="518.5" cy="231.9" r="7" data-tip="1.3 A
+45° at 129 mm/s: 1505.6 mm/s²
+motor A 182.43 · B 0 mm/s"/><circle class="hit" cx="552.4" cy="229.7" r="7" data-tip="1.3 A
+45° at 137 mm/s: 1644.7 mm/s²
+motor A 193.75 · B 0 mm/s"/><circle class="hit" cx="586.4" cy="228.3" r="7" data-tip="1.3 A
+45° at 145 mm/s: 1728.6 mm/s²
+motor A 205.06 · B 0 mm/s"/><circle class="hit" cx="624.5" cy="227.3" r="7" data-tip="1.3 A
+45° at 154 mm/s: 1790.8 mm/s²
+motor A 217.79 · B 0 mm/s"/><circle class="hit" cx="650.0" cy="231.3" r="7" data-tip="1.3 A
+45° at 160 mm/s: 1542.8 mm/s²
+motor A 226.27 · B 0 mm/s"/><path class="line s5" d="M56.0,237.9 L60.2,240.6 L64.5,241.5 L73.0,241.0 L77.2,235.2 L85.7,235.0 L89.9,240.0 L98.4,242.6 L106.9,241.4 L115.4,235.4 L123.9,204.7 L132.4,117.4 L140.9,163.7 L153.6,208.4 L162.1,219.6 L174.8,227.5 L187.5,232.9 L200.3,232.9 L213.0,232.2 L230.0,235.0 L242.7,230.8 L259.7,229.1 L276.6,218.2 L293.6,130.5 L314.8,191.6 L336.0,216.3 L357.2,214.0 L378.5,206.4 L403.9,215.8 L429.4,224.0 L459.1,229.1 L488.8,229.2 L518.5,229.9 L552.4,227.7 L586.4,226.8 L624.5,225.4 L650.0,230.2"/><circle class="hit" cx="56.0" cy="237.9" r="7" data-tip="No interpolation
+45° at 20 mm/s: 1131.9 mm/s²
+motor A 28.28 · B 0 mm/s"/><circle class="hit" cx="60.2" cy="240.6" r="7" data-tip="No interpolation
+45° at 21 mm/s: 960.1 mm/s²
+motor A 29.7 · B 0 mm/s"/><circle class="hit" cx="64.5" cy="241.5" r="7" data-tip="No interpolation
+45° at 22 mm/s: 907.1 mm/s²
+motor A 31.11 · B 0 mm/s"/><circle class="hit" cx="73.0" cy="241.0" r="7" data-tip="No interpolation
+45° at 24 mm/s: 936 mm/s²
+motor A 33.94 · B 0 mm/s"/><circle class="hit" cx="77.2" cy="235.2" r="7" data-tip="No interpolation
+45° at 25 mm/s: 1299 mm/s²
+motor A 35.36 · B 0 mm/s"/><circle class="hit" cx="85.7" cy="235.0" r="7" data-tip="No interpolation
+45° at 27 mm/s: 1310.5 mm/s²
+motor A 38.18 · B 0 mm/s"/><circle class="hit" cx="89.9" cy="240.0" r="7" data-tip="No interpolation
+45° at 28 mm/s: 1001.9 mm/s²
+motor A 39.6 · B 0 mm/s"/><circle class="hit" cx="98.4" cy="242.6" r="7" data-tip="No interpolation
+45° at 30 mm/s: 837.9 mm/s²
+motor A 42.43 · B 0 mm/s"/><circle class="hit" cx="106.9" cy="241.4" r="7" data-tip="No interpolation
+45° at 32 mm/s: 912 mm/s²
+motor A 45.25 · B 0 mm/s"/><circle class="hit" cx="115.4" cy="235.4" r="7" data-tip="No interpolation
+45° at 34 mm/s: 1289.8 mm/s²
+motor A 48.08 · B 0 mm/s"/><circle class="hit" cx="123.9" cy="204.7" r="7" data-tip="No interpolation
+45° at 36 mm/s: 3207 mm/s²
+motor A 50.91 · B 0 mm/s"/><circle class="hit" cx="132.4" cy="117.4" r="7" data-tip="No interpolation
+45° at 38 mm/s: 8660.2 mm/s²
+motor A 53.74 · B 0 mm/s"/><circle class="hit" cx="140.9" cy="163.7" r="7" data-tip="No interpolation
+45° at 40 mm/s: 5770.9 mm/s²
+motor A 56.57 · B 0 mm/s"/><circle class="hit" cx="153.6" cy="208.4" r="7" data-tip="No interpolation
+45° at 43 mm/s: 2978 mm/s²
+motor A 60.81 · B 0 mm/s"/><circle class="hit" cx="162.1" cy="219.6" r="7" data-tip="No interpolation
+45° at 45 mm/s: 2272.3 mm/s²
+motor A 63.64 · B 0 mm/s"/><circle class="hit" cx="174.8" cy="227.5" r="7" data-tip="No interpolation
+45° at 48 mm/s: 1781.8 mm/s²
+motor A 67.88 · B 0 mm/s"/><circle class="hit" cx="187.5" cy="232.9" r="7" data-tip="No interpolation
+45° at 51 mm/s: 1445.4 mm/s²
+motor A 72.12 · B 0 mm/s"/><circle class="hit" cx="200.3" cy="232.9" r="7" data-tip="No interpolation
+45° at 54 mm/s: 1444 mm/s²
+motor A 76.37 · B 0 mm/s"/><circle class="hit" cx="213.0" cy="232.2" r="7" data-tip="No interpolation
+45° at 57 mm/s: 1488.5 mm/s²
+motor A 80.61 · B 0 mm/s"/><circle class="hit" cx="230.0" cy="235.0" r="7" data-tip="No interpolation
+45° at 61 mm/s: 1309.5 mm/s²
+motor A 86.27 · B 0 mm/s"/><circle class="hit" cx="242.7" cy="230.8" r="7" data-tip="No interpolation
+45° at 64 mm/s: 1572.5 mm/s²
+motor A 90.51 · B 0 mm/s"/><circle class="hit" cx="259.7" cy="229.1" r="7" data-tip="No interpolation
+45° at 68 mm/s: 1679.4 mm/s²
+motor A 96.17 · B 0 mm/s"/><circle class="hit" cx="276.6" cy="218.2" r="7" data-tip="No interpolation
+45° at 72 mm/s: 2361.3 mm/s²
+motor A 101.82 · B 0 mm/s"/><circle class="hit" cx="293.6" cy="130.5" r="7" data-tip="No interpolation
+45° at 76 mm/s: 7846.5 mm/s²
+motor A 107.48 · B 0 mm/s"/><circle class="hit" cx="314.8" cy="191.6" r="7" data-tip="No interpolation
+45° at 81 mm/s: 4027.6 mm/s²
+motor A 114.55 · B 0 mm/s"/><circle class="hit" cx="336.0" cy="216.3" r="7" data-tip="No interpolation
+45° at 86 mm/s: 2482.5 mm/s²
+motor A 121.62 · B 0 mm/s"/><circle class="hit" cx="357.2" cy="214.0" r="7" data-tip="No interpolation
+45° at 91 mm/s: 2623.7 mm/s²
+motor A 128.69 · B 0 mm/s"/><circle class="hit" cx="378.5" cy="206.4" r="7" data-tip="No interpolation
+45° at 96 mm/s: 3098.3 mm/s²
+motor A 135.76 · B 0 mm/s"/><circle class="hit" cx="403.9" cy="215.8" r="7" data-tip="No interpolation
+45° at 102 mm/s: 2511.9 mm/s²
+motor A 144.25 · B 0 mm/s"/><circle class="hit" cx="429.4" cy="224.0" r="7" data-tip="No interpolation
+45° at 108 mm/s: 1997.5 mm/s²
+motor A 152.74 · B 0 mm/s"/><circle class="hit" cx="459.1" cy="229.1" r="7" data-tip="No interpolation
+45° at 115 mm/s: 1680.4 mm/s²
+motor A 162.63 · B 0 mm/s"/><circle class="hit" cx="488.8" cy="229.2" r="7" data-tip="No interpolation
+45° at 122 mm/s: 1675.9 mm/s²
+motor A 172.53 · B 0 mm/s"/><circle class="hit" cx="518.5" cy="229.9" r="7" data-tip="No interpolation
+45° at 129 mm/s: 1632.3 mm/s²
+motor A 182.43 · B 0 mm/s"/><circle class="hit" cx="552.4" cy="227.7" r="7" data-tip="No interpolation
+45° at 137 mm/s: 1766.5 mm/s²
+motor A 193.75 · B 0 mm/s"/><circle class="hit" cx="586.4" cy="226.8" r="7" data-tip="No interpolation
+45° at 145 mm/s: 1825.8 mm/s²
+motor A 205.06 · B 0 mm/s"/><circle class="hit" cx="624.5" cy="225.4" r="7" data-tip="No interpolation
+45° at 154 mm/s: 1910 mm/s²
+motor A 217.79 · B 0 mm/s"/><circle class="hit" cx="650.0" cy="230.2" r="7" data-tip="No interpolation
+45° at 160 mm/s: 1611.3 mm/s²
+motor A 226.27 · B 0 mm/s"/></svg><h3>90°</h3><svg viewBox="0 0 760 300" class="chart" role="img" aria-label="90 degrees: mm/s² versus speed per run"><line class="grid" x1="56" x2="650" y1="256.0" y2="256.0"/><text class="tick" x="48" y="260.0" text-anchor="end">0</text><line class="grid" x1="56" x2="650" y1="176.0" y2="176.0"/><text class="tick" x="48" y="180.0" text-anchor="end">5000</text><line class="grid" x1="56" x2="650" y1="96.0" y2="96.0"/><text class="tick" x="48" y="100.0" text-anchor="end">10000</text><line class="grid" x1="56" x2="650" y1="16.0" y2="16.0"/><text class="tick" x="48" y="20.0" text-anchor="end">15000</text><line class="axis" x1="56" x2="650" y1="256" y2="256"/><text class="tick" x="56.0" y="274" text-anchor="middle">20</text><text class="tick" x="140.9" y="274" text-anchor="middle">40</text><text class="tick" x="225.7" y="274" text-anchor="middle">60</text><text class="tick" x="310.6" y="274" text-anchor="middle">80</text><text class="tick" x="395.4" y="274" text-anchor="middle">100</text><text class="tick" x="480.3" y="274" text-anchor="middle">120</text><text class="tick" x="565.1" y="274" text-anchor="middle">140</text><text class="tick" x="650.0" y="274" text-anchor="middle">160</text><text class="axtitle" x="353.0" y="294" text-anchor="middle">speed (mm/s)</text><text class="axtitle" x="14" y="136.0" transform="rotate(-90 14 136.0)" text-anchor="middle">mm/s²</text><path class="line s0" d="M56.0,241.5 L60.2,243.7 L64.5,244.2 L73.0,245.2 L77.2,245.1 L85.7,239.2 L89.9,239.8 L98.4,243.5 L106.9,241.8 L115.4,239.8 L123.9,229.0 L132.4,238.1 L140.9,239.5 L153.6,233.4 L162.1,235.1 L174.8,230.6 L187.5,195.8 L200.3,104.2 L213.0,160.9 L230.0,198.9 L242.7,206.7 L259.7,218.7 L276.6,227.5 L293.6,229.3 L314.8,214.2 L336.0,228.3 L357.2,226.8 L378.5,226.4 L403.9,209.0 L429.4,141.3 L459.1,203.4 L488.8,215.6 L518.5,209.4 L552.4,181.7 L586.4,204.2 L624.5,217.0 L650.0,213.7"/><circle class="hit" cx="56.0" cy="241.5" r="7" data-tip="Baseline (start)
+90° at 20 mm/s: 904 mm/s²
+motor A 20 · B -20 mm/s"/><circle class="hit" cx="60.2" cy="243.7" r="7" data-tip="Baseline (start)
+90° at 21 mm/s: 768.4 mm/s²
+motor A 21 · B -21 mm/s"/><circle class="hit" cx="64.5" cy="244.2" r="7" data-tip="Baseline (start)
+90° at 22 mm/s: 735.2 mm/s²
+motor A 22 · B -22 mm/s"/><circle class="hit" cx="73.0" cy="245.2" r="7" data-tip="Baseline (start)
+90° at 24 mm/s: 673.2 mm/s²
+motor A 24 · B -24 mm/s"/><circle class="hit" cx="77.2" cy="245.1" r="7" data-tip="Baseline (start)
+90° at 25 mm/s: 684.3 mm/s²
+motor A 25 · B -25 mm/s"/><circle class="hit" cx="85.7" cy="239.2" r="7" data-tip="Baseline (start)
+90° at 27 mm/s: 1051 mm/s²
+motor A 27 · B -27 mm/s"/><circle class="hit" cx="89.9" cy="239.8" r="7" data-tip="Baseline (start)
+90° at 28 mm/s: 1010.5 mm/s²
+motor A 28 · B -28 mm/s"/><circle class="hit" cx="98.4" cy="243.5" r="7" data-tip="Baseline (start)
+90° at 30 mm/s: 783.3 mm/s²
+motor A 30 · B -30 mm/s"/><circle class="hit" cx="106.9" cy="241.8" r="7" data-tip="Baseline (start)
+90° at 32 mm/s: 885 mm/s²
+motor A 32 · B -32 mm/s"/><circle class="hit" cx="115.4" cy="239.8" r="7" data-tip="Baseline (start)
+90° at 34 mm/s: 1013.9 mm/s²
+motor A 34 · B -34 mm/s"/><circle class="hit" cx="123.9" cy="229.0" r="7" data-tip="Baseline (start)
+90° at 36 mm/s: 1685.7 mm/s²
+motor A 36 · B -36 mm/s"/><circle class="hit" cx="132.4" cy="238.1" r="7" data-tip="Baseline (start)
+90° at 38 mm/s: 1116.1 mm/s²
+motor A 38 · B -38 mm/s"/><circle class="hit" cx="140.9" cy="239.5" r="7" data-tip="Baseline (start)
+90° at 40 mm/s: 1028.8 mm/s²
+motor A 40 · B -40 mm/s"/><circle class="hit" cx="153.6" cy="233.4" r="7" data-tip="Baseline (start)
+90° at 43 mm/s: 1411.3 mm/s²
+motor A 43 · B -43 mm/s"/><circle class="hit" cx="162.1" cy="235.1" r="7" data-tip="Baseline (start)
+90° at 45 mm/s: 1304.4 mm/s²
+motor A 45 · B -45 mm/s"/><circle class="hit" cx="174.8" cy="230.6" r="7" data-tip="Baseline (start)
+90° at 48 mm/s: 1590.5 mm/s²
+motor A 48 · B -48 mm/s"/><circle class="hit" cx="187.5" cy="195.8" r="7" data-tip="Baseline (start)
+90° at 51 mm/s: 3763.3 mm/s²
+motor A 51 · B -51 mm/s"/><circle class="hit" cx="200.3" cy="104.2" r="7" data-tip="Baseline (start)
+90° at 54 mm/s: 9487 mm/s²
+motor A 54 · B -54 mm/s"/><circle class="hit" cx="213.0" cy="160.9" r="7" data-tip="Baseline (start)
+90° at 57 mm/s: 5945.1 mm/s²
+motor A 57 · B -57 mm/s"/><circle class="hit" cx="230.0" cy="198.9" r="7" data-tip="Baseline (start)
+90° at 61 mm/s: 3566.7 mm/s²
+motor A 61 · B -61 mm/s"/><circle class="hit" cx="242.7" cy="206.7" r="7" data-tip="Baseline (start)
+90° at 64 mm/s: 3079.6 mm/s²
+motor A 64 · B -64 mm/s"/><circle class="hit" cx="259.7" cy="218.7" r="7" data-tip="Baseline (start)
+90° at 68 mm/s: 2333.6 mm/s²
+motor A 68 · B -68 mm/s"/><circle class="hit" cx="276.6" cy="227.5" r="7" data-tip="Baseline (start)
+90° at 72 mm/s: 1781.1 mm/s²
+motor A 72 · B -72 mm/s"/><circle class="hit" cx="293.6" cy="229.3" r="7" data-tip="Baseline (start)
+90° at 76 mm/s: 1668.3 mm/s²
+motor A 76 · B -76 mm/s"/><circle class="hit" cx="314.8" cy="214.2" r="7" data-tip="Baseline (start)
+90° at 81 mm/s: 2610.8 mm/s²
+motor A 81 · B -81 mm/s"/><circle class="hit" cx="336.0" cy="228.3" r="7" data-tip="Baseline (start)
+90° at 86 mm/s: 1731.5 mm/s²
+motor A 86 · B -86 mm/s"/><circle class="hit" cx="357.2" cy="226.8" r="7" data-tip="Baseline (start)
+90° at 91 mm/s: 1826.7 mm/s²
+motor A 91 · B -91 mm/s"/><circle class="hit" cx="378.5" cy="226.4" r="7" data-tip="Baseline (start)
+90° at 96 mm/s: 1851.2 mm/s²
+motor A 96 · B -96 mm/s"/><circle class="hit" cx="403.9" cy="209.0" r="7" data-tip="Baseline (start)
+90° at 102 mm/s: 2936.6 mm/s²
+motor A 102 · B -102 mm/s"/><circle class="hit" cx="429.4" cy="141.3" r="7" data-tip="Baseline (start)
+90° at 108 mm/s: 7166.1 mm/s²
+motor A 108 · B -108 mm/s"/><circle class="hit" cx="459.1" cy="203.4" r="7" data-tip="Baseline (start)
+90° at 115 mm/s: 3290.3 mm/s²
+motor A 115 · B -115 mm/s"/><circle class="hit" cx="488.8" cy="215.6" r="7" data-tip="Baseline (start)
+90° at 122 mm/s: 2523.9 mm/s²
+motor A 122 · B -122 mm/s"/><circle class="hit" cx="518.5" cy="209.4" r="7" data-tip="Baseline (start)
+90° at 129 mm/s: 2910.3 mm/s²
+motor A 129 · B -129 mm/s"/><circle class="hit" cx="552.4" cy="181.7" r="7" data-tip="Baseline (start)
+90° at 137 mm/s: 4644.6 mm/s²
+motor A 137 · B -137 mm/s"/><circle class="hit" cx="586.4" cy="204.2" r="7" data-tip="Baseline (start)
+90° at 145 mm/s: 3240.3 mm/s²
+motor A 145 · B -145 mm/s"/><circle class="hit" cx="624.5" cy="217.0" r="7" data-tip="Baseline (start)
+90° at 154 mm/s: 2435.7 mm/s²
+motor A 154 · B -154 mm/s"/><circle class="hit" cx="650.0" cy="213.7" r="7" data-tip="Baseline (start)
+90° at 160 mm/s: 2644.7 mm/s²
+motor A 160 · B -160 mm/s"/><path class="line s1" d="M56.0,240.6 L60.2,243.8 L64.5,242.7 L73.0,245.1 L77.2,245.0 L85.7,236.4 L89.9,237.1 L98.4,243.2 L106.9,241.8 L115.4,239.6 L123.9,228.0 L132.4,237.3 L140.9,239.4 L153.6,234.2 L162.1,234.9 L174.8,231.1 L187.5,202.9 L200.3,82.0 L213.0,135.2 L230.0,192.0 L242.7,199.8 L259.7,212.6 L276.6,224.2 L293.6,226.9 L314.8,214.3 L336.0,226.8 L357.2,224.7 L378.5,223.6 L403.9,214.9 L429.4,128.8 L459.1,195.8 L488.8,213.0 L518.5,205.5 L552.4,182.2 L586.4,196.3 L624.5,211.8 L650.0,217.7"/><circle class="hit" cx="56.0" cy="240.6" r="7" data-tip="Baseline (end)
+90° at 20 mm/s: 965.1 mm/s²
+motor A 20 · B -20 mm/s"/><circle class="hit" cx="60.2" cy="243.8" r="7" data-tip="Baseline (end)
+90° at 21 mm/s: 763.1 mm/s²
+motor A 21 · B -21 mm/s"/><circle class="hit" cx="64.5" cy="242.7" r="7" data-tip="Baseline (end)
+90° at 22 mm/s: 828.9 mm/s²
+motor A 22 · B -22 mm/s"/><circle class="hit" cx="73.0" cy="245.1" r="7" data-tip="Baseline (end)
+90° at 24 mm/s: 681.2 mm/s²
+motor A 24 · B -24 mm/s"/><circle class="hit" cx="77.2" cy="245.0" r="7" data-tip="Baseline (end)
+90° at 25 mm/s: 686.3 mm/s²
+motor A 25 · B -25 mm/s"/><circle class="hit" cx="85.7" cy="236.4" r="7" data-tip="Baseline (end)
+90° at 27 mm/s: 1226.9 mm/s²
+motor A 27 · B -27 mm/s"/><circle class="hit" cx="89.9" cy="237.1" r="7" data-tip="Baseline (end)
+90° at 28 mm/s: 1181.9 mm/s²
+motor A 28 · B -28 mm/s"/><circle class="hit" cx="98.4" cy="243.2" r="7" data-tip="Baseline (end)
+90° at 30 mm/s: 800.3 mm/s²
+motor A 30 · B -30 mm/s"/><circle class="hit" cx="106.9" cy="241.8" r="7" data-tip="Baseline (end)
+90° at 32 mm/s: 887.6 mm/s²
+motor A 32 · B -32 mm/s"/><circle class="hit" cx="115.4" cy="239.6" r="7" data-tip="Baseline (end)
+90° at 34 mm/s: 1025.4 mm/s²
+motor A 34 · B -34 mm/s"/><circle class="hit" cx="123.9" cy="228.0" r="7" data-tip="Baseline (end)
+90° at 36 mm/s: 1748.9 mm/s²
+motor A 36 · B -36 mm/s"/><circle class="hit" cx="132.4" cy="237.3" r="7" data-tip="Baseline (end)
+90° at 38 mm/s: 1171.7 mm/s²
+motor A 38 · B -38 mm/s"/><circle class="hit" cx="140.9" cy="239.4" r="7" data-tip="Baseline (end)
+90° at 40 mm/s: 1038.7 mm/s²
+motor A 40 · B -40 mm/s"/><circle class="hit" cx="153.6" cy="234.2" r="7" data-tip="Baseline (end)
+90° at 43 mm/s: 1365.1 mm/s²
+motor A 43 · B -43 mm/s"/><circle class="hit" cx="162.1" cy="234.9" r="7" data-tip="Baseline (end)
+90° at 45 mm/s: 1316.7 mm/s²
+motor A 45 · B -45 mm/s"/><circle class="hit" cx="174.8" cy="231.1" r="7" data-tip="Baseline (end)
+90° at 48 mm/s: 1554.1 mm/s²
+motor A 48 · B -48 mm/s"/><circle class="hit" cx="187.5" cy="202.9" r="7" data-tip="Baseline (end)
+90° at 51 mm/s: 3321.5 mm/s²
+motor A 51 · B -51 mm/s"/><circle class="hit" cx="200.3" cy="82.0" r="7" data-tip="Baseline (end)
+90° at 54 mm/s: 10875.3 mm/s²
+motor A 54 · B -54 mm/s"/><circle class="hit" cx="213.0" cy="135.2" r="7" data-tip="Baseline (end)
+90° at 57 mm/s: 7550.8 mm/s²
+motor A 57 · B -57 mm/s"/><circle class="hit" cx="230.0" cy="192.0" r="7" data-tip="Baseline (end)
+90° at 61 mm/s: 4003.1 mm/s²
+motor A 61 · B -61 mm/s"/><circle class="hit" cx="242.7" cy="199.8" r="7" data-tip="Baseline (end)
+90° at 64 mm/s: 3513.6 mm/s²
+motor A 64 · B -64 mm/s"/><circle class="hit" cx="259.7" cy="212.6" r="7" data-tip="Baseline (end)
+90° at 68 mm/s: 2710.2 mm/s²
+motor A 68 · B -68 mm/s"/><circle class="hit" cx="276.6" cy="224.2" r="7" data-tip="Baseline (end)
+90° at 72 mm/s: 1988.8 mm/s²
+motor A 72 · B -72 mm/s"/><circle class="hit" cx="293.6" cy="226.9" r="7" data-tip="Baseline (end)
+90° at 76 mm/s: 1815.9 mm/s²
+motor A 76 · B -76 mm/s"/><circle class="hit" cx="314.8" cy="214.3" r="7" data-tip="Baseline (end)
+90° at 81 mm/s: 2603.4 mm/s²
+motor A 81 · B -81 mm/s"/><circle class="hit" cx="336.0" cy="226.8" r="7" data-tip="Baseline (end)
+90° at 86 mm/s: 1828.1 mm/s²
+motor A 86 · B -86 mm/s"/><circle class="hit" cx="357.2" cy="224.7" r="7" data-tip="Baseline (end)
+90° at 91 mm/s: 1958.1 mm/s²
+motor A 91 · B -91 mm/s"/><circle class="hit" cx="378.5" cy="223.6" r="7" data-tip="Baseline (end)
+90° at 96 mm/s: 2021.9 mm/s²
+motor A 96 · B -96 mm/s"/><circle class="hit" cx="403.9" cy="214.9" r="7" data-tip="Baseline (end)
+90° at 102 mm/s: 2569.2 mm/s²
+motor A 102 · B -102 mm/s"/><circle class="hit" cx="429.4" cy="128.8" r="7" data-tip="Baseline (end)
+90° at 108 mm/s: 7947.8 mm/s²
+motor A 108 · B -108 mm/s"/><circle class="hit" cx="459.1" cy="195.8" r="7" data-tip="Baseline (end)
+90° at 115 mm/s: 3760.4 mm/s²
+motor A 115 · B -115 mm/s"/><circle class="hit" cx="488.8" cy="213.0" r="7" data-tip="Baseline (end)
+90° at 122 mm/s: 2688.4 mm/s²
+motor A 122 · B -122 mm/s"/><circle class="hit" cx="518.5" cy="205.5" r="7" data-tip="Baseline (end)
+90° at 129 mm/s: 3153.9 mm/s²
+motor A 129 · B -129 mm/s"/><circle class="hit" cx="552.4" cy="182.2" r="7" data-tip="Baseline (end)
+90° at 137 mm/s: 4614.8 mm/s²
+motor A 137 · B -137 mm/s"/><circle class="hit" cx="586.4" cy="196.3" r="7" data-tip="Baseline (end)
+90° at 145 mm/s: 3730.1 mm/s²
+motor A 145 · B -145 mm/s"/><circle class="hit" cx="624.5" cy="211.8" r="7" data-tip="Baseline (end)
+90° at 154 mm/s: 2762.2 mm/s²
+motor A 154 · B -154 mm/s"/><circle class="hit" cx="650.0" cy="217.7" r="7" data-tip="Baseline (end)
+90° at 160 mm/s: 2393.3 mm/s²
+motor A 160 · B -160 mm/s"/><path class="line s2" d="M56.0,243.3 L60.2,244.8 L64.5,244.2 L73.0,244.1 L77.2,243.8 L85.7,227.3 L89.9,231.9 L98.4,237.0 L106.9,235.9 L115.4,235.2 L123.9,228.7 L132.4,238.1 L140.9,238.8 L153.6,232.1 L162.1,231.9 L174.8,230.0 L187.5,203.7 L200.3,85.3 L213.0,159.2 L230.0,196.7 L242.7,203.8 L259.7,213.3 L276.6,223.4 L293.6,226.6 L314.8,215.3 L336.0,225.4 L357.2,223.9 L378.5,222.9 L403.9,213.2 L429.4,85.1 L459.1,164.9 L488.8,195.0 L518.5,196.6 L552.4,189.8 L586.4,196.0 L624.5,217.2 L650.0,222.7"/><circle class="hit" cx="56.0" cy="243.3" r="7" data-tip="Reference (morning)
+90° at 20 mm/s: 790.8 mm/s²
+motor A 20 · B -20 mm/s"/><circle class="hit" cx="60.2" cy="244.8" r="7" data-tip="Reference (morning)
+90° at 21 mm/s: 701.1 mm/s²
+motor A 21 · B -21 mm/s"/><circle class="hit" cx="64.5" cy="244.2" r="7" data-tip="Reference (morning)
+90° at 22 mm/s: 738.8 mm/s²
+motor A 22 · B -22 mm/s"/><circle class="hit" cx="73.0" cy="244.1" r="7" data-tip="Reference (morning)
+90° at 24 mm/s: 743.1 mm/s²
+motor A 24 · B -24 mm/s"/><circle class="hit" cx="77.2" cy="243.8" r="7" data-tip="Reference (morning)
+90° at 25 mm/s: 761.9 mm/s²
+motor A 25 · B -25 mm/s"/><circle class="hit" cx="85.7" cy="227.3" r="7" data-tip="Reference (morning)
+90° at 27 mm/s: 1795.8 mm/s²
+motor A 27 · B -27 mm/s"/><circle class="hit" cx="89.9" cy="231.9" r="7" data-tip="Reference (morning)
+90° at 28 mm/s: 1507.1 mm/s²
+motor A 28 · B -28 mm/s"/><circle class="hit" cx="98.4" cy="237.0" r="7" data-tip="Reference (morning)
+90° at 30 mm/s: 1185 mm/s²
+motor A 30 · B -30 mm/s"/><circle class="hit" cx="106.9" cy="235.9" r="7" data-tip="Reference (morning)
+90° at 32 mm/s: 1255.2 mm/s²
+motor A 32 · B -32 mm/s"/><circle class="hit" cx="115.4" cy="235.2" r="7" data-tip="Reference (morning)
+90° at 34 mm/s: 1297.8 mm/s²
+motor A 34 · B -34 mm/s"/><circle class="hit" cx="123.9" cy="228.7" r="7" data-tip="Reference (morning)
+90° at 36 mm/s: 1703.5 mm/s²
+motor A 36 · B -36 mm/s"/><circle class="hit" cx="132.4" cy="238.1" r="7" data-tip="Reference (morning)
+90° at 38 mm/s: 1120.5 mm/s²
+motor A 38 · B -38 mm/s"/><circle class="hit" cx="140.9" cy="238.8" r="7" data-tip="Reference (morning)
+90° at 40 mm/s: 1075.4 mm/s²
+motor A 40 · B -40 mm/s"/><circle class="hit" cx="153.6" cy="232.1" r="7" data-tip="Reference (morning)
+90° at 43 mm/s: 1491.6 mm/s²
+motor A 43 · B -43 mm/s"/><circle class="hit" cx="162.1" cy="231.9" r="7" data-tip="Reference (morning)
+90° at 45 mm/s: 1508.2 mm/s²
+motor A 45 · B -45 mm/s"/><circle class="hit" cx="174.8" cy="230.0" r="7" data-tip="Reference (morning)
+90° at 48 mm/s: 1624.8 mm/s²
+motor A 48 · B -48 mm/s"/><circle class="hit" cx="187.5" cy="203.7" r="7" data-tip="Reference (morning)
+90° at 51 mm/s: 3267.5 mm/s²
+motor A 51 · B -51 mm/s"/><circle class="hit" cx="200.3" cy="85.3" r="7" data-tip="Reference (morning)
+90° at 54 mm/s: 10668.6 mm/s²
+motor A 54 · B -54 mm/s"/><circle class="hit" cx="213.0" cy="159.2" r="7" data-tip="Reference (morning)
+90° at 57 mm/s: 6052.2 mm/s²
+motor A 57 · B -57 mm/s"/><circle class="hit" cx="230.0" cy="196.7" r="7" data-tip="Reference (morning)
+90° at 61 mm/s: 3709.1 mm/s²
+motor A 61 · B -61 mm/s"/><circle class="hit" cx="242.7" cy="203.8" r="7" data-tip="Reference (morning)
+90° at 64 mm/s: 3265.3 mm/s²
+motor A 64 · B -64 mm/s"/><circle class="hit" cx="259.7" cy="213.3" r="7" data-tip="Reference (morning)
+90° at 68 mm/s: 2667.8 mm/s²
+motor A 68 · B -68 mm/s"/><circle class="hit" cx="276.6" cy="223.4" r="7" data-tip="Reference (morning)
+90° at 72 mm/s: 2036.9 mm/s²
+motor A 72 · B -72 mm/s"/><circle class="hit" cx="293.6" cy="226.6" r="7" data-tip="Reference (morning)
+90° at 76 mm/s: 1837.8 mm/s²
+motor A 76 · B -76 mm/s"/><circle class="hit" cx="314.8" cy="215.3" r="7" data-tip="Reference (morning)
+90° at 81 mm/s: 2545.9 mm/s²
+motor A 81 · B -81 mm/s"/><circle class="hit" cx="336.0" cy="225.4" r="7" data-tip="Reference (morning)
+90° at 86 mm/s: 1911 mm/s²
+motor A 86 · B -86 mm/s"/><circle class="hit" cx="357.2" cy="223.9" r="7" data-tip="Reference (morning)
+90° at 91 mm/s: 2004.3 mm/s²
+motor A 91 · B -91 mm/s"/><circle class="hit" cx="378.5" cy="222.9" r="7" data-tip="Reference (morning)
+90° at 96 mm/s: 2069.2 mm/s²
+motor A 96 · B -96 mm/s"/><circle class="hit" cx="403.9" cy="213.2" r="7" data-tip="Reference (morning)
+90° at 102 mm/s: 2677.8 mm/s²
+motor A 102 · B -102 mm/s"/><circle class="hit" cx="429.4" cy="85.1" r="7" data-tip="Reference (morning)
+90° at 108 mm/s: 10683.4 mm/s²
+motor A 108 · B -108 mm/s"/><circle class="hit" cx="459.1" cy="164.9" r="7" data-tip="Reference (morning)
+90° at 115 mm/s: 5691.2 mm/s²
+motor A 115 · B -115 mm/s"/><circle class="hit" cx="488.8" cy="195.0" r="7" data-tip="Reference (morning)
+90° at 122 mm/s: 3815.5 mm/s²
+motor A 122 · B -122 mm/s"/><circle class="hit" cx="518.5" cy="196.6" r="7" data-tip="Reference (morning)
+90° at 129 mm/s: 3715.6 mm/s²
+motor A 129 · B -129 mm/s"/><circle class="hit" cx="552.4" cy="189.8" r="7" data-tip="Reference (morning)
+90° at 137 mm/s: 4139.3 mm/s²
+motor A 137 · B -137 mm/s"/><circle class="hit" cx="586.4" cy="196.0" r="7" data-tip="Reference (morning)
+90° at 145 mm/s: 3748.4 mm/s²
+motor A 145 · B -145 mm/s"/><circle class="hit" cx="624.5" cy="217.2" r="7" data-tip="Reference (morning)
+90° at 154 mm/s: 2426.3 mm/s²
+motor A 154 · B -154 mm/s"/><circle class="hit" cx="650.0" cy="222.7" r="7" data-tip="Reference (morning)
+90° at 160 mm/s: 2079.7 mm/s²
+motor A 160 · B -160 mm/s"/><path class="line s3" d="M56.0,241.7 L60.2,244.8 L64.5,246.2 L73.0,246.9 L77.2,246.9 L85.7,245.1 L89.9,243.8 L98.4,242.2 L106.9,240.1 L115.4,239.5 L123.9,240.9 L132.4,240.5 L140.9,233.4 L153.6,234.2 L162.1,238.1 L174.8,240.0 L187.5,239.4 L200.3,232.9 L213.0,217.7 L230.0,198.4 L242.7,204.0 L259.7,222.6 L276.6,230.2 L293.6,233.5 L314.8,229.6 L336.0,228.9 L357.2,227.7 L378.5,224.3 L403.9,215.5 L429.4,191.2 L459.1,123.0 L488.8,158.4 L518.5,182.5 L552.4,192.8 L586.4,176.0 L624.5,40.2 L650.0,1.4"/><circle class="hit" cx="56.0" cy="241.7" r="7" data-tip="StealthChop
+90° at 20 mm/s: 895.9 mm/s²
+motor A 20 · B -20 mm/s"/><circle class="hit" cx="60.2" cy="244.8" r="7" data-tip="StealthChop
+90° at 21 mm/s: 697.6 mm/s²
+motor A 21 · B -21 mm/s"/><circle class="hit" cx="64.5" cy="246.2" r="7" data-tip="StealthChop
+90° at 22 mm/s: 614.1 mm/s²
+motor A 22 · B -22 mm/s"/><circle class="hit" cx="73.0" cy="246.9" r="7" data-tip="StealthChop
+90° at 24 mm/s: 570.1 mm/s²
+motor A 24 · B -24 mm/s"/><circle class="hit" cx="77.2" cy="246.9" r="7" data-tip="StealthChop
+90° at 25 mm/s: 566.7 mm/s²
+motor A 25 · B -25 mm/s"/><circle class="hit" cx="85.7" cy="245.1" r="7" data-tip="StealthChop
+90° at 27 mm/s: 679 mm/s²
+motor A 27 · B -27 mm/s"/><circle class="hit" cx="89.9" cy="243.8" r="7" data-tip="StealthChop
+90° at 28 mm/s: 760 mm/s²
+motor A 28 · B -28 mm/s"/><circle class="hit" cx="98.4" cy="242.2" r="7" data-tip="StealthChop
+90° at 30 mm/s: 862.1 mm/s²
+motor A 30 · B -30 mm/s"/><circle class="hit" cx="106.9" cy="240.1" r="7" data-tip="StealthChop
+90° at 32 mm/s: 992.4 mm/s²
+motor A 32 · B -32 mm/s"/><circle class="hit" cx="115.4" cy="239.5" r="7" data-tip="StealthChop
+90° at 34 mm/s: 1033.7 mm/s²
+motor A 34 · B -34 mm/s"/><circle class="hit" cx="123.9" cy="240.9" r="7" data-tip="StealthChop
+90° at 36 mm/s: 943.5 mm/s²
+motor A 36 · B -36 mm/s"/><circle class="hit" cx="132.4" cy="240.5" r="7" data-tip="StealthChop
+90° at 38 mm/s: 968.1 mm/s²
+motor A 38 · B -38 mm/s"/><circle class="hit" cx="140.9" cy="233.4" r="7" data-tip="StealthChop
+90° at 40 mm/s: 1413 mm/s²
+motor A 40 · B -40 mm/s"/><circle class="hit" cx="153.6" cy="234.2" r="7" data-tip="StealthChop
+90° at 43 mm/s: 1361.3 mm/s²
+motor A 43 · B -43 mm/s"/><circle class="hit" cx="162.1" cy="238.1" r="7" data-tip="StealthChop
+90° at 45 mm/s: 1120.8 mm/s²
+motor A 45 · B -45 mm/s"/><circle class="hit" cx="174.8" cy="240.0" r="7" data-tip="StealthChop
+90° at 48 mm/s: 999.6 mm/s²
+motor A 48 · B -48 mm/s"/><circle class="hit" cx="187.5" cy="239.4" r="7" data-tip="StealthChop
+90° at 51 mm/s: 1037.5 mm/s²
+motor A 51 · B -51 mm/s"/><circle class="hit" cx="200.3" cy="232.9" r="7" data-tip="StealthChop
+90° at 54 mm/s: 1443.6 mm/s²
+motor A 54 · B -54 mm/s"/><circle class="hit" cx="213.0" cy="217.7" r="7" data-tip="StealthChop
+90° at 57 mm/s: 2395.8 mm/s²
+motor A 57 · B -57 mm/s"/><circle class="hit" cx="230.0" cy="198.4" r="7" data-tip="StealthChop
+90° at 61 mm/s: 3603.1 mm/s²
+motor A 61 · B -61 mm/s"/><circle class="hit" cx="242.7" cy="204.0" r="7" data-tip="StealthChop
+90° at 64 mm/s: 3251.5 mm/s²
+motor A 64 · B -64 mm/s"/><circle class="hit" cx="259.7" cy="222.6" r="7" data-tip="StealthChop
+90° at 68 mm/s: 2086.7 mm/s²
+motor A 68 · B -68 mm/s"/><circle class="hit" cx="276.6" cy="230.2" r="7" data-tip="StealthChop
+90° at 72 mm/s: 1615.3 mm/s²
+motor A 72 · B -72 mm/s"/><circle class="hit" cx="293.6" cy="233.5" r="7" data-tip="StealthChop
+90° at 76 mm/s: 1403.8 mm/s²
+motor A 76 · B -76 mm/s"/><circle class="hit" cx="314.8" cy="229.6" r="7" data-tip="StealthChop
+90° at 81 mm/s: 1652.2 mm/s²
+motor A 81 · B -81 mm/s"/><circle class="hit" cx="336.0" cy="228.9" r="7" data-tip="StealthChop
+90° at 86 mm/s: 1696.8 mm/s²
+motor A 86 · B -86 mm/s"/><circle class="hit" cx="357.2" cy="227.7" r="7" data-tip="StealthChop
+90° at 91 mm/s: 1767.6 mm/s²
+motor A 91 · B -91 mm/s"/><circle class="hit" cx="378.5" cy="224.3" r="7" data-tip="StealthChop
+90° at 96 mm/s: 1983 mm/s²
+motor A 96 · B -96 mm/s"/><circle class="hit" cx="403.9" cy="215.5" r="7" data-tip="StealthChop
+90° at 102 mm/s: 2530 mm/s²
+motor A 102 · B -102 mm/s"/><circle class="hit" cx="429.4" cy="191.2" r="7" data-tip="StealthChop
+90° at 108 mm/s: 4048.1 mm/s²
+motor A 108 · B -108 mm/s"/><circle class="hit" cx="459.1" cy="123.0" r="7" data-tip="StealthChop
+90° at 115 mm/s: 8315.3 mm/s²
+motor A 115 · B -115 mm/s"/><circle class="hit" cx="488.8" cy="158.4" r="7" data-tip="StealthChop
+90° at 122 mm/s: 6099.4 mm/s²
+motor A 122 · B -122 mm/s"/><circle class="hit" cx="518.5" cy="182.5" r="7" data-tip="StealthChop
+90° at 129 mm/s: 4593.1 mm/s²
+motor A 129 · B -129 mm/s"/><circle class="hit" cx="552.4" cy="192.8" r="7" data-tip="StealthChop
+90° at 137 mm/s: 3948 mm/s²
+motor A 137 · B -137 mm/s"/><circle class="hit" cx="586.4" cy="176.0" r="7" data-tip="StealthChop
+90° at 145 mm/s: 5001.9 mm/s²
+motor A 145 · B -145 mm/s"/><circle class="hit" cx="624.5" cy="40.2" r="7" data-tip="StealthChop
+90° at 154 mm/s: 13487.4 mm/s²
+motor A 154 · B -154 mm/s"/><circle class="hit" cx="650.0" cy="1.4" r="7" data-tip="StealthChop
+90° at 160 mm/s: 15914.9 mm/s²
+motor A 160 · B -160 mm/s"/><path class="line s4" d="M56.0,240.5 L60.2,242.9 L64.5,244.5 L73.0,244.8 L77.2,244.1 L85.7,238.6 L89.9,239.9 L98.4,243.2 L106.9,241.7 L115.4,237.1 L123.9,230.9 L132.4,239.4 L140.9,239.0 L153.6,234.4 L162.1,234.5 L174.8,225.7 L187.5,164.7 L200.3,112.4 L213.0,165.2 L230.0,196.5 L242.7,208.3 L259.7,222.1 L276.6,229.3 L293.6,231.1 L314.8,214.9 L336.0,228.2 L357.2,225.1 L378.5,221.6 L403.9,183.9 L429.4,160.9 L459.1,198.4 L488.8,213.1 L518.5,209.3 L552.4,182.1 L586.4,203.4 L624.5,221.3 L650.0,214.4"/><circle class="hit" cx="56.0" cy="240.5" r="7" data-tip="1.3 A
+90° at 20 mm/s: 966.9 mm/s²
+motor A 20 · B -20 mm/s"/><circle class="hit" cx="60.2" cy="242.9" r="7" data-tip="1.3 A
+90° at 21 mm/s: 816.4 mm/s²
+motor A 21 · B -21 mm/s"/><circle class="hit" cx="64.5" cy="244.5" r="7" data-tip="1.3 A
+90° at 22 mm/s: 721.1 mm/s²
+motor A 22 · B -22 mm/s"/><circle class="hit" cx="73.0" cy="244.8" r="7" data-tip="1.3 A
+90° at 24 mm/s: 702.9 mm/s²
+motor A 24 · B -24 mm/s"/><circle class="hit" cx="77.2" cy="244.1" r="7" data-tip="1.3 A
+90° at 25 mm/s: 740.8 mm/s²
+motor A 25 · B -25 mm/s"/><circle class="hit" cx="85.7" cy="238.6" r="7" data-tip="1.3 A
+90° at 27 mm/s: 1087.6 mm/s²
+motor A 27 · B -27 mm/s"/><circle class="hit" cx="89.9" cy="239.9" r="7" data-tip="1.3 A
+90° at 28 mm/s: 1003.4 mm/s²
+motor A 28 · B -28 mm/s"/><circle class="hit" cx="98.4" cy="243.2" r="7" data-tip="1.3 A
+90° at 30 mm/s: 801.1 mm/s²
+motor A 30 · B -30 mm/s"/><circle class="hit" cx="106.9" cy="241.7" r="7" data-tip="1.3 A
+90° at 32 mm/s: 895.9 mm/s²
+motor A 32 · B -32 mm/s"/><circle class="hit" cx="115.4" cy="237.1" r="7" data-tip="1.3 A
+90° at 34 mm/s: 1179.9 mm/s²
+motor A 34 · B -34 mm/s"/><circle class="hit" cx="123.9" cy="230.9" r="7" data-tip="1.3 A
+90° at 36 mm/s: 1568.8 mm/s²
+motor A 36 · B -36 mm/s"/><circle class="hit" cx="132.4" cy="239.4" r="7" data-tip="1.3 A
+90° at 38 mm/s: 1035.4 mm/s²
+motor A 38 · B -38 mm/s"/><circle class="hit" cx="140.9" cy="239.0" r="7" data-tip="1.3 A
+90° at 40 mm/s: 1061.7 mm/s²
+motor A 40 · B -40 mm/s"/><circle class="hit" cx="153.6" cy="234.4" r="7" data-tip="1.3 A
+90° at 43 mm/s: 1349.3 mm/s²
+motor A 43 · B -43 mm/s"/><circle class="hit" cx="162.1" cy="234.5" r="7" data-tip="1.3 A
+90° at 45 mm/s: 1344.1 mm/s²
+motor A 45 · B -45 mm/s"/><circle class="hit" cx="174.8" cy="225.7" r="7" data-tip="1.3 A
+90° at 48 mm/s: 1896.7 mm/s²
+motor A 48 · B -48 mm/s"/><circle class="hit" cx="187.5" cy="164.7" r="7" data-tip="1.3 A
+90° at 51 mm/s: 5706.5 mm/s²
+motor A 51 · B -51 mm/s"/><circle class="hit" cx="200.3" cy="112.4" r="7" data-tip="1.3 A
+90° at 54 mm/s: 8975.2 mm/s²
+motor A 54 · B -54 mm/s"/><circle class="hit" cx="213.0" cy="165.2" r="7" data-tip="1.3 A
+90° at 57 mm/s: 5676.9 mm/s²
+motor A 57 · B -57 mm/s"/><circle class="hit" cx="230.0" cy="196.5" r="7" data-tip="1.3 A
+90° at 61 mm/s: 3715.7 mm/s²
+motor A 61 · B -61 mm/s"/><circle class="hit" cx="242.7" cy="208.3" r="7" data-tip="1.3 A
+90° at 64 mm/s: 2981.7 mm/s²
+motor A 64 · B -64 mm/s"/><circle class="hit" cx="259.7" cy="222.1" r="7" data-tip="1.3 A
+90° at 68 mm/s: 2121.4 mm/s²
+motor A 68 · B -68 mm/s"/><circle class="hit" cx="276.6" cy="229.3" r="7" data-tip="1.3 A
+90° at 72 mm/s: 1671.1 mm/s²
+motor A 72 · B -72 mm/s"/><circle class="hit" cx="293.6" cy="231.1" r="7" data-tip="1.3 A
+90° at 76 mm/s: 1557.2 mm/s²
+motor A 76 · B -76 mm/s"/><circle class="hit" cx="314.8" cy="214.9" r="7" data-tip="1.3 A
+90° at 81 mm/s: 2567.5 mm/s²
+motor A 81 · B -81 mm/s"/><circle class="hit" cx="336.0" cy="228.2" r="7" data-tip="1.3 A
+90° at 86 mm/s: 1734.6 mm/s²
+motor A 86 · B -86 mm/s"/><circle class="hit" cx="357.2" cy="225.1" r="7" data-tip="1.3 A
+90° at 91 mm/s: 1929.1 mm/s²
+motor A 91 · B -91 mm/s"/><circle class="hit" cx="378.5" cy="221.6" r="7" data-tip="1.3 A
+90° at 96 mm/s: 2149.4 mm/s²
+motor A 96 · B -96 mm/s"/><circle class="hit" cx="403.9" cy="183.9" r="7" data-tip="1.3 A
+90° at 102 mm/s: 4505.5 mm/s²
+motor A 102 · B -102 mm/s"/><circle class="hit" cx="429.4" cy="160.9" r="7" data-tip="1.3 A
+90° at 108 mm/s: 5946.4 mm/s²
+motor A 108 · B -108 mm/s"/><circle class="hit" cx="459.1" cy="198.4" r="7" data-tip="1.3 A
+90° at 115 mm/s: 3602.1 mm/s²
+motor A 115 · B -115 mm/s"/><circle class="hit" cx="488.8" cy="213.1" r="7" data-tip="1.3 A
+90° at 122 mm/s: 2678.5 mm/s²
+motor A 122 · B -122 mm/s"/><circle class="hit" cx="518.5" cy="209.3" r="7" data-tip="1.3 A
+90° at 129 mm/s: 2918 mm/s²
+motor A 129 · B -129 mm/s"/><circle class="hit" cx="552.4" cy="182.1" r="7" data-tip="1.3 A
+90° at 137 mm/s: 4616.1 mm/s²
+motor A 137 · B -137 mm/s"/><circle class="hit" cx="586.4" cy="203.4" r="7" data-tip="1.3 A
+90° at 145 mm/s: 3284.6 mm/s²
+motor A 145 · B -145 mm/s"/><circle class="hit" cx="624.5" cy="221.3" r="7" data-tip="1.3 A
+90° at 154 mm/s: 2170.6 mm/s²
+motor A 154 · B -154 mm/s"/><circle class="hit" cx="650.0" cy="214.4" r="7" data-tip="1.3 A
+90° at 160 mm/s: 2596.9 mm/s²
+motor A 160 · B -160 mm/s"/><path class="line s5" d="M56.0,240.0 L60.2,243.5 L64.5,242.3 L73.0,243.8 L77.2,244.9 L85.7,237.9 L89.9,237.4 L98.4,241.9 L106.9,241.1 L115.4,239.9 L123.9,228.4 L132.4,238.7 L140.9,237.1 L153.6,234.0 L162.1,233.9 L174.8,230.7 L187.5,198.9 L200.3,72.1 L213.0,128.9 L230.0,185.1 L242.7,196.3 L259.7,212.0 L276.6,224.7 L293.6,226.9 L314.8,213.4 L336.0,226.2 L357.2,224.7 L378.5,224.4 L403.9,213.9 L429.4,114.8 L459.1,192.3 L488.8,208.5 L518.5,203.5 L552.4,174.6 L586.4,197.0 L624.5,219.1 L650.0,212.5"/><circle class="hit" cx="56.0" cy="240.0" r="7" data-tip="No interpolation
+90° at 20 mm/s: 998.6 mm/s²
+motor A 20 · B -20 mm/s"/><circle class="hit" cx="60.2" cy="243.5" r="7" data-tip="No interpolation
+90° at 21 mm/s: 779.8 mm/s²
+motor A 21 · B -21 mm/s"/><circle class="hit" cx="64.5" cy="242.3" r="7" data-tip="No interpolation
+90° at 22 mm/s: 858.9 mm/s²
+motor A 22 · B -22 mm/s"/><circle class="hit" cx="73.0" cy="243.8" r="7" data-tip="No interpolation
+90° at 24 mm/s: 759.4 mm/s²
+motor A 24 · B -24 mm/s"/><circle class="hit" cx="77.2" cy="244.9" r="7" data-tip="No interpolation
+90° at 25 mm/s: 690.9 mm/s²
+motor A 25 · B -25 mm/s"/><circle class="hit" cx="85.7" cy="237.9" r="7" data-tip="No interpolation
+90° at 27 mm/s: 1129.9 mm/s²
+motor A 27 · B -27 mm/s"/><circle class="hit" cx="89.9" cy="237.4" r="7" data-tip="No interpolation
+90° at 28 mm/s: 1165 mm/s²
+motor A 28 · B -28 mm/s"/><circle class="hit" cx="98.4" cy="241.9" r="7" data-tip="No interpolation
+90° at 30 mm/s: 882.5 mm/s²
+motor A 30 · B -30 mm/s"/><circle class="hit" cx="106.9" cy="241.1" r="7" data-tip="No interpolation
+90° at 32 mm/s: 932.9 mm/s²
+motor A 32 · B -32 mm/s"/><circle class="hit" cx="115.4" cy="239.9" r="7" data-tip="No interpolation
+90° at 34 mm/s: 1008.3 mm/s²
+motor A 34 · B -34 mm/s"/><circle class="hit" cx="123.9" cy="228.4" r="7" data-tip="No interpolation
+90° at 36 mm/s: 1725.2 mm/s²
+motor A 36 · B -36 mm/s"/><circle class="hit" cx="132.4" cy="238.7" r="7" data-tip="No interpolation
+90° at 38 mm/s: 1078.9 mm/s²
+motor A 38 · B -38 mm/s"/><circle class="hit" cx="140.9" cy="237.1" r="7" data-tip="No interpolation
+90° at 40 mm/s: 1182.4 mm/s²
+motor A 40 · B -40 mm/s"/><circle class="hit" cx="153.6" cy="234.0" r="7" data-tip="No interpolation
+90° at 43 mm/s: 1376 mm/s²
+motor A 43 · B -43 mm/s"/><circle class="hit" cx="162.1" cy="233.9" r="7" data-tip="No interpolation
+90° at 45 mm/s: 1379.3 mm/s²
+motor A 45 · B -45 mm/s"/><circle class="hit" cx="174.8" cy="230.7" r="7" data-tip="No interpolation
+90° at 48 mm/s: 1583.5 mm/s²
+motor A 48 · B -48 mm/s"/><circle class="hit" cx="187.5" cy="198.9" r="7" data-tip="No interpolation
+90° at 51 mm/s: 3571.4 mm/s²
+motor A 51 · B -51 mm/s"/><circle class="hit" cx="200.3" cy="72.1" r="7" data-tip="No interpolation
+90° at 54 mm/s: 11490.9 mm/s²
+motor A 54 · B -54 mm/s"/><circle class="hit" cx="213.0" cy="128.9" r="7" data-tip="No interpolation
+90° at 57 mm/s: 7942.2 mm/s²
+motor A 57 · B -57 mm/s"/><circle class="hit" cx="230.0" cy="185.1" r="7" data-tip="No interpolation
+90° at 61 mm/s: 4431 mm/s²
+motor A 61 · B -61 mm/s"/><circle class="hit" cx="242.7" cy="196.3" r="7" data-tip="No interpolation
+90° at 64 mm/s: 3730 mm/s²
+motor A 64 · B -64 mm/s"/><circle class="hit" cx="259.7" cy="212.0" r="7" data-tip="No interpolation
+90° at 68 mm/s: 2750.9 mm/s²
+motor A 68 · B -68 mm/s"/><circle class="hit" cx="276.6" cy="224.7" r="7" data-tip="No interpolation
+90° at 72 mm/s: 1957.4 mm/s²
+motor A 72 · B -72 mm/s"/><circle class="hit" cx="293.6" cy="226.9" r="7" data-tip="No interpolation
+90° at 76 mm/s: 1817.3 mm/s²
+motor A 76 · B -76 mm/s"/><circle class="hit" cx="314.8" cy="213.4" r="7" data-tip="No interpolation
+90° at 81 mm/s: 2664.9 mm/s²
+motor A 81 · B -81 mm/s"/><circle class="hit" cx="336.0" cy="226.2" r="7" data-tip="No interpolation
+90° at 86 mm/s: 1859.6 mm/s²
+motor A 86 · B -86 mm/s"/><circle class="hit" cx="357.2" cy="224.7" r="7" data-tip="No interpolation
+90° at 91 mm/s: 1957.7 mm/s²
+motor A 91 · B -91 mm/s"/><circle class="hit" cx="378.5" cy="224.4" r="7" data-tip="No interpolation
+90° at 96 mm/s: 1972.4 mm/s²
+motor A 96 · B -96 mm/s"/><circle class="hit" cx="403.9" cy="213.9" r="7" data-tip="No interpolation
+90° at 102 mm/s: 2629.9 mm/s²
+motor A 102 · B -102 mm/s"/><circle class="hit" cx="429.4" cy="114.8" r="7" data-tip="No interpolation
+90° at 108 mm/s: 8822.6 mm/s²
+motor A 108 · B -108 mm/s"/><circle class="hit" cx="459.1" cy="192.3" r="7" data-tip="No interpolation
+90° at 115 mm/s: 3981.9 mm/s²
+motor A 115 · B -115 mm/s"/><circle class="hit" cx="488.8" cy="208.5" r="7" data-tip="No interpolation
+90° at 122 mm/s: 2966.1 mm/s²
+motor A 122 · B -122 mm/s"/><circle class="hit" cx="518.5" cy="203.5" r="7" data-tip="No interpolation
+90° at 129 mm/s: 3279.6 mm/s²
+motor A 129 · B -129 mm/s"/><circle class="hit" cx="552.4" cy="174.6" r="7" data-tip="No interpolation
+90° at 137 mm/s: 5089.3 mm/s²
+motor A 137 · B -137 mm/s"/><circle class="hit" cx="586.4" cy="197.0" r="7" data-tip="No interpolation
+90° at 145 mm/s: 3689 mm/s²
+motor A 145 · B -145 mm/s"/><circle class="hit" cx="624.5" cy="219.1" r="7" data-tip="No interpolation
+90° at 154 mm/s: 2307.2 mm/s²
+motor A 154 · B -154 mm/s"/><circle class="hit" cx="650.0" cy="212.5" r="7" data-tip="No interpolation
+90° at 160 mm/s: 2720.1 mm/s²
+motor A 160 · B -160 mm/s"/></svg><h3>135°</h3><svg viewBox="0 0 760 300" class="chart" role="img" aria-label="135 degrees: mm/s² versus speed per run"><line class="grid" x1="56" x2="650" y1="256.0" y2="256.0"/><text class="tick" x="48" y="260.0" text-anchor="end">0</text><line class="grid" x1="56" x2="650" y1="176.0" y2="176.0"/><text class="tick" x="48" y="180.0" text-anchor="end">5000</text><line class="grid" x1="56" x2="650" y1="96.0" y2="96.0"/><text class="tick" x="48" y="100.0" text-anchor="end">10000</text><line class="grid" x1="56" x2="650" y1="16.0" y2="16.0"/><text class="tick" x="48" y="20.0" text-anchor="end">15000</text><line class="axis" x1="56" x2="650" y1="256" y2="256"/><text class="tick" x="56.0" y="274" text-anchor="middle">20</text><text class="tick" x="140.9" y="274" text-anchor="middle">40</text><text class="tick" x="225.7" y="274" text-anchor="middle">60</text><text class="tick" x="310.6" y="274" text-anchor="middle">80</text><text class="tick" x="395.4" y="274" text-anchor="middle">100</text><text class="tick" x="480.3" y="274" text-anchor="middle">120</text><text class="tick" x="565.1" y="274" text-anchor="middle">140</text><text class="tick" x="650.0" y="274" text-anchor="middle">160</text><text class="axtitle" x="353.0" y="294" text-anchor="middle">speed (mm/s)</text><text class="axtitle" x="14" y="136.0" transform="rotate(-90 14 136.0)" text-anchor="middle">mm/s²</text><path class="line s0" d="M56.0,242.2 L60.2,244.6 L64.5,244.5 L73.0,243.3 L77.2,239.6 L85.7,241.1 L89.9,242.9 L98.4,244.3 L106.9,243.6 L115.4,237.7 L123.9,203.7 L132.4,136.3 L140.9,180.9 L153.6,219.9 L162.1,227.2 L174.8,232.6 L187.5,236.5 L200.3,236.9 L213.0,235.6 L230.0,239.3 L242.7,238.0 L259.7,235.8 L276.6,218.7 L293.6,158.7 L314.8,207.4 L336.0,226.2 L357.2,225.5 L378.5,219.1 L403.9,217.1 L429.4,232.7 L459.1,230.1 L488.8,229.3 L518.5,238.2 L552.4,237.9 L586.4,229.0 L624.5,237.7 L650.0,226.9"/><circle class="hit" cx="56.0" cy="242.2" r="7" data-tip="Baseline (start)
+135° at 20 mm/s: 862.7 mm/s²
+motor A 0 · B -28.28 mm/s"/><circle class="hit" cx="60.2" cy="244.6" r="7" data-tip="Baseline (start)
+135° at 21 mm/s: 710.9 mm/s²
+motor A 0 · B -29.7 mm/s"/><circle class="hit" cx="64.5" cy="244.5" r="7" data-tip="Baseline (start)
+135° at 22 mm/s: 721.4 mm/s²
+motor A 0 · B -31.11 mm/s"/><circle class="hit" cx="73.0" cy="243.3" r="7" data-tip="Baseline (start)
+135° at 24 mm/s: 793 mm/s²
+motor A 0 · B -33.94 mm/s"/><circle class="hit" cx="77.2" cy="239.6" r="7" data-tip="Baseline (start)
+135° at 25 mm/s: 1025.2 mm/s²
+motor A 0 · B -35.36 mm/s"/><circle class="hit" cx="85.7" cy="241.1" r="7" data-tip="Baseline (start)
+135° at 27 mm/s: 932.4 mm/s²
+motor A 0 · B -38.18 mm/s"/><circle class="hit" cx="89.9" cy="242.9" r="7" data-tip="Baseline (start)
+135° at 28 mm/s: 820.7 mm/s²
+motor A 0 · B -39.6 mm/s"/><circle class="hit" cx="98.4" cy="244.3" r="7" data-tip="Baseline (start)
+135° at 30 mm/s: 729.4 mm/s²
+motor A 0 · B -42.43 mm/s"/><circle class="hit" cx="106.9" cy="243.6" r="7" data-tip="Baseline (start)
+135° at 32 mm/s: 774.1 mm/s²
+motor A 0 · B -45.25 mm/s"/><circle class="hit" cx="115.4" cy="237.7" r="7" data-tip="Baseline (start)
+135° at 34 mm/s: 1144.2 mm/s²
+motor A 0 · B -48.08 mm/s"/><circle class="hit" cx="123.9" cy="203.7" r="7" data-tip="Baseline (start)
+135° at 36 mm/s: 3267.5 mm/s²
+motor A 0 · B -50.91 mm/s"/><circle class="hit" cx="132.4" cy="136.3" r="7" data-tip="Baseline (start)
+135° at 38 mm/s: 7480 mm/s²
+motor A 0 · B -53.74 mm/s"/><circle class="hit" cx="140.9" cy="180.9" r="7" data-tip="Baseline (start)
+135° at 40 mm/s: 4695 mm/s²
+motor A 0 · B -56.57 mm/s"/><circle class="hit" cx="153.6" cy="219.9" r="7" data-tip="Baseline (start)
+135° at 43 mm/s: 2254.5 mm/s²
+motor A 0 · B -60.81 mm/s"/><circle class="hit" cx="162.1" cy="227.2" r="7" data-tip="Baseline (start)
+135° at 45 mm/s: 1799.7 mm/s²
+motor A 0 · B -63.64 mm/s"/><circle class="hit" cx="174.8" cy="232.6" r="7" data-tip="Baseline (start)
+135° at 48 mm/s: 1461.4 mm/s²
+motor A 0 · B -67.88 mm/s"/><circle class="hit" cx="187.5" cy="236.5" r="7" data-tip="Baseline (start)
+135° at 51 mm/s: 1217.4 mm/s²
+motor A 0 · B -72.12 mm/s"/><circle class="hit" cx="200.3" cy="236.9" r="7" data-tip="Baseline (start)
+135° at 54 mm/s: 1193.6 mm/s²
+motor A 0 · B -76.37 mm/s"/><circle class="hit" cx="213.0" cy="235.6" r="7" data-tip="Baseline (start)
+135° at 57 mm/s: 1273.7 mm/s²
+motor A 0 · B -80.61 mm/s"/><circle class="hit" cx="230.0" cy="239.3" r="7" data-tip="Baseline (start)
+135° at 61 mm/s: 1042.9 mm/s²
+motor A 0 · B -86.27 mm/s"/><circle class="hit" cx="242.7" cy="238.0" r="7" data-tip="Baseline (start)
+135° at 64 mm/s: 1127 mm/s²
+motor A 0 · B -90.51 mm/s"/><circle class="hit" cx="259.7" cy="235.8" r="7" data-tip="Baseline (start)
+135° at 68 mm/s: 1262.5 mm/s²
+motor A 0 · B -96.17 mm/s"/><circle class="hit" cx="276.6" cy="218.7" r="7" data-tip="Baseline (start)
+135° at 72 mm/s: 2330.9 mm/s²
+motor A 0 · B -101.82 mm/s"/><circle class="hit" cx="293.6" cy="158.7" r="7" data-tip="Baseline (start)
+135° at 76 mm/s: 6080.4 mm/s²
+motor A 0 · B -107.48 mm/s"/><circle class="hit" cx="314.8" cy="207.4" r="7" data-tip="Baseline (start)
+135° at 81 mm/s: 3035.8 mm/s²
+motor A 0 · B -114.55 mm/s"/><circle class="hit" cx="336.0" cy="226.2" r="7" data-tip="Baseline (start)
+135° at 86 mm/s: 1860.7 mm/s²
+motor A 0 · B -121.62 mm/s"/><circle class="hit" cx="357.2" cy="225.5" r="7" data-tip="Baseline (start)
+135° at 91 mm/s: 1906.8 mm/s²
+motor A 0 · B -128.69 mm/s"/><circle class="hit" cx="378.5" cy="219.1" r="7" data-tip="Baseline (start)
+135° at 96 mm/s: 2305.5 mm/s²
+motor A 0 · B -135.76 mm/s"/><circle class="hit" cx="403.9" cy="217.1" r="7" data-tip="Baseline (start)
+135° at 102 mm/s: 2433.8 mm/s²
+motor A 0 · B -144.25 mm/s"/><circle class="hit" cx="429.4" cy="232.7" r="7" data-tip="Baseline (start)
+135° at 108 mm/s: 1458.1 mm/s²
+motor A 0 · B -152.74 mm/s"/><circle class="hit" cx="459.1" cy="230.1" r="7" data-tip="Baseline (start)
+135° at 115 mm/s: 1618.9 mm/s²
+motor A 0 · B -162.63 mm/s"/><circle class="hit" cx="488.8" cy="229.3" r="7" data-tip="Baseline (start)
+135° at 122 mm/s: 1668.9 mm/s²
+motor A 0 · B -172.53 mm/s"/><circle class="hit" cx="518.5" cy="238.2" r="7" data-tip="Baseline (start)
+135° at 129 mm/s: 1114.8 mm/s²
+motor A 0 · B -182.43 mm/s"/><circle class="hit" cx="552.4" cy="237.9" r="7" data-tip="Baseline (start)
+135° at 137 mm/s: 1130.9 mm/s²
+motor A 0 · B -193.75 mm/s"/><circle class="hit" cx="586.4" cy="229.0" r="7" data-tip="Baseline (start)
+135° at 145 mm/s: 1685.2 mm/s²
+motor A 0 · B -205.06 mm/s"/><circle class="hit" cx="624.5" cy="237.7" r="7" data-tip="Baseline (start)
+135° at 154 mm/s: 1144.9 mm/s²
+motor A 0 · B -217.79 mm/s"/><circle class="hit" cx="650.0" cy="226.9" r="7" data-tip="Baseline (start)
+135° at 160 mm/s: 1817.4 mm/s²
+motor A 0 · B -226.27 mm/s"/><path class="line s1" d="M56.0,238.2 L60.2,243.2 L64.5,243.9 L73.0,243.7 L77.2,240.8 L85.7,239.3 L89.9,242.4 L98.4,244.1 L106.9,244.0 L115.4,239.7 L123.9,212.6 L132.4,128.9 L140.9,162.8 L153.6,216.0 L162.1,223.8 L174.8,231.0 L187.5,234.8 L200.3,235.8 L213.0,234.8 L230.0,239.2 L242.7,237.9 L259.7,235.8 L276.6,224.6 L293.6,161.0 L314.8,205.0 L336.0,225.0 L357.2,223.9 L378.5,213.7 L403.9,211.8 L429.4,228.6 L459.1,229.6 L488.8,228.1 L518.5,230.3 L552.4,230.4 L586.4,228.7 L624.5,237.1 L650.0,237.7"/><circle class="hit" cx="56.0" cy="238.2" r="7" data-tip="Baseline (end)
+135° at 20 mm/s: 1111 mm/s²
+motor A 0 · B -28.28 mm/s"/><circle class="hit" cx="60.2" cy="243.2" r="7" data-tip="Baseline (end)
+135° at 21 mm/s: 799.3 mm/s²
+motor A 0 · B -29.7 mm/s"/><circle class="hit" cx="64.5" cy="243.9" r="7" data-tip="Baseline (end)
+135° at 22 mm/s: 757.2 mm/s²
+motor A 0 · B -31.11 mm/s"/><circle class="hit" cx="73.0" cy="243.7" r="7" data-tip="Baseline (end)
+135° at 24 mm/s: 771 mm/s²
+motor A 0 · B -33.94 mm/s"/><circle class="hit" cx="77.2" cy="240.8" r="7" data-tip="Baseline (end)
+135° at 25 mm/s: 949.3 mm/s²
+motor A 0 · B -35.36 mm/s"/><circle class="hit" cx="85.7" cy="239.3" r="7" data-tip="Baseline (end)
+135° at 27 mm/s: 1046.3 mm/s²
+motor A 0 · B -38.18 mm/s"/><circle class="hit" cx="89.9" cy="242.4" r="7" data-tip="Baseline (end)
+135° at 28 mm/s: 847.7 mm/s²
+motor A 0 · B -39.6 mm/s"/><circle class="hit" cx="98.4" cy="244.1" r="7" data-tip="Baseline (end)
+135° at 30 mm/s: 741.1 mm/s²
+motor A 0 · B -42.43 mm/s"/><circle class="hit" cx="106.9" cy="244.0" r="7" data-tip="Baseline (end)
+135° at 32 mm/s: 750.6 mm/s²
+motor A 0 · B -45.25 mm/s"/><circle class="hit" cx="115.4" cy="239.7" r="7" data-tip="Baseline (end)
+135° at 34 mm/s: 1020.2 mm/s²
+motor A 0 · B -48.08 mm/s"/><circle class="hit" cx="123.9" cy="212.6" r="7" data-tip="Baseline (end)
+135° at 36 mm/s: 2712.2 mm/s²
+motor A 0 · B -50.91 mm/s"/><circle class="hit" cx="132.4" cy="128.9" r="7" data-tip="Baseline (end)
+135° at 38 mm/s: 7945.7 mm/s²
+motor A 0 · B -53.74 mm/s"/><circle class="hit" cx="140.9" cy="162.8" r="7" data-tip="Baseline (end)
+135° at 40 mm/s: 5823.7 mm/s²
+motor A 0 · B -56.57 mm/s"/><circle class="hit" cx="153.6" cy="216.0" r="7" data-tip="Baseline (end)
+135° at 43 mm/s: 2499.2 mm/s²
+motor A 0 · B -60.81 mm/s"/><circle class="hit" cx="162.1" cy="223.8" r="7" data-tip="Baseline (end)
+135° at 45 mm/s: 2013.3 mm/s²
+motor A 0 · B -63.64 mm/s"/><circle class="hit" cx="174.8" cy="231.0" r="7" data-tip="Baseline (end)
+135° at 48 mm/s: 1565.6 mm/s²
+motor A 0 · B -67.88 mm/s"/><circle class="hit" cx="187.5" cy="234.8" r="7" data-tip="Baseline (end)
+135° at 51 mm/s: 1324.1 mm/s²
+motor A 0 · B -72.12 mm/s"/><circle class="hit" cx="200.3" cy="235.8" r="7" data-tip="Baseline (end)
+135° at 54 mm/s: 1259.6 mm/s²
+motor A 0 · B -76.37 mm/s"/><circle class="hit" cx="213.0" cy="234.8" r="7" data-tip="Baseline (end)
+135° at 57 mm/s: 1323.4 mm/s²
+motor A 0 · B -80.61 mm/s"/><circle class="hit" cx="230.0" cy="239.2" r="7" data-tip="Baseline (end)
+135° at 61 mm/s: 1051.8 mm/s²
+motor A 0 · B -86.27 mm/s"/><circle class="hit" cx="242.7" cy="237.9" r="7" data-tip="Baseline (end)
+135° at 64 mm/s: 1134.3 mm/s²
+motor A 0 · B -90.51 mm/s"/><circle class="hit" cx="259.7" cy="235.8" r="7" data-tip="Baseline (end)
+135° at 68 mm/s: 1260.8 mm/s²
+motor A 0 · B -96.17 mm/s"/><circle class="hit" cx="276.6" cy="224.6" r="7" data-tip="Baseline (end)
+135° at 72 mm/s: 1959.6 mm/s²
+motor A 0 · B -101.82 mm/s"/><circle class="hit" cx="293.6" cy="161.0" r="7" data-tip="Baseline (end)
+135° at 76 mm/s: 5936.8 mm/s²
+motor A 0 · B -107.48 mm/s"/><circle class="hit" cx="314.8" cy="205.0" r="7" data-tip="Baseline (end)
+135° at 81 mm/s: 3187.1 mm/s²
+motor A 0 · B -114.55 mm/s"/><circle class="hit" cx="336.0" cy="225.0" r="7" data-tip="Baseline (end)
+135° at 86 mm/s: 1937.3 mm/s²
+motor A 0 · B -121.62 mm/s"/><circle class="hit" cx="357.2" cy="223.9" r="7" data-tip="Baseline (end)
+135° at 91 mm/s: 2006.8 mm/s²
+motor A 0 · B -128.69 mm/s"/><circle class="hit" cx="378.5" cy="213.7" r="7" data-tip="Baseline (end)
+135° at 96 mm/s: 2641.8 mm/s²
+motor A 0 · B -135.76 mm/s"/><circle class="hit" cx="403.9" cy="211.8" r="7" data-tip="Baseline (end)
+135° at 102 mm/s: 2762.1 mm/s²
+motor A 0 · B -144.25 mm/s"/><circle class="hit" cx="429.4" cy="228.6" r="7" data-tip="Baseline (end)
+135° at 108 mm/s: 1711.1 mm/s²
+motor A 0 · B -152.74 mm/s"/><circle class="hit" cx="459.1" cy="229.6" r="7" data-tip="Baseline (end)
+135° at 115 mm/s: 1647.7 mm/s²
+motor A 0 · B -162.63 mm/s"/><circle class="hit" cx="488.8" cy="228.1" r="7" data-tip="Baseline (end)
+135° at 122 mm/s: 1745.5 mm/s²
+motor A 0 · B -172.53 mm/s"/><circle class="hit" cx="518.5" cy="230.3" r="7" data-tip="Baseline (end)
+135° at 129 mm/s: 1603.8 mm/s²
+motor A 0 · B -182.43 mm/s"/><circle class="hit" cx="552.4" cy="230.4" r="7" data-tip="Baseline (end)
+135° at 137 mm/s: 1600.7 mm/s²
+motor A 0 · B -193.75 mm/s"/><circle class="hit" cx="586.4" cy="228.7" r="7" data-tip="Baseline (end)
+135° at 145 mm/s: 1704.4 mm/s²
+motor A 0 · B -205.06 mm/s"/><circle class="hit" cx="624.5" cy="237.1" r="7" data-tip="Baseline (end)
+135° at 154 mm/s: 1182.1 mm/s²
+motor A 0 · B -217.79 mm/s"/><circle class="hit" cx="650.0" cy="237.7" r="7" data-tip="Baseline (end)
+135° at 160 mm/s: 1141.9 mm/s²
+motor A 0 · B -226.27 mm/s"/><path class="line s2" d="M56.0,241.0 L60.2,243.4 L64.5,244.2 L73.0,243.4 L77.2,240.1 L85.7,239.6 L89.9,241.9 L98.4,243.7 L106.9,243.5 L115.4,237.8 L123.9,206.7 L132.4,130.2 L140.9,169.6 L153.6,216.9 L162.1,225.0 L174.8,231.8 L187.5,235.9 L200.3,236.1 L213.0,236.2 L230.0,241.2 L242.7,239.4 L259.7,237.2 L276.6,221.7 L293.6,165.1 L314.8,206.8 L336.0,225.2 L357.2,223.5 L378.5,214.5 L403.9,215.5 L429.4,221.9 L459.1,230.8 L488.8,230.9 L518.5,230.7 L552.4,230.8 L586.4,228.5 L624.5,227.1 L650.0,237.5"/><circle class="hit" cx="56.0" cy="241.0" r="7" data-tip="Reference (morning)
+135° at 20 mm/s: 937.5 mm/s²
+motor A 0 · B -28.28 mm/s"/><circle class="hit" cx="60.2" cy="243.4" r="7" data-tip="Reference (morning)
+135° at 21 mm/s: 785.2 mm/s²
+motor A 0 · B -29.7 mm/s"/><circle class="hit" cx="64.5" cy="244.2" r="7" data-tip="Reference (morning)
+135° at 22 mm/s: 739.7 mm/s²
+motor A 0 · B -31.11 mm/s"/><circle class="hit" cx="73.0" cy="243.4" r="7" data-tip="Reference (morning)
+135° at 24 mm/s: 786.7 mm/s²
+motor A 0 · B -33.94 mm/s"/><circle class="hit" cx="77.2" cy="240.1" r="7" data-tip="Reference (morning)
+135° at 25 mm/s: 995.8 mm/s²
+motor A 0 · B -35.36 mm/s"/><circle class="hit" cx="85.7" cy="239.6" r="7" data-tip="Reference (morning)
+135° at 27 mm/s: 1024 mm/s²
+motor A 0 · B -38.18 mm/s"/><circle class="hit" cx="89.9" cy="241.9" r="7" data-tip="Reference (morning)
+135° at 28 mm/s: 880.1 mm/s²
+motor A 0 · B -39.6 mm/s"/><circle class="hit" cx="98.4" cy="243.7" r="7" data-tip="Reference (morning)
+135° at 30 mm/s: 771.2 mm/s²
+motor A 0 · B -42.43 mm/s"/><circle class="hit" cx="106.9" cy="243.5" r="7" data-tip="Reference (morning)
+135° at 32 mm/s: 778.8 mm/s²
+motor A 0 · B -45.25 mm/s"/><circle class="hit" cx="115.4" cy="237.8" r="7" data-tip="Reference (morning)
+135° at 34 mm/s: 1139.9 mm/s²
+motor A 0 · B -48.08 mm/s"/><circle class="hit" cx="123.9" cy="206.7" r="7" data-tip="Reference (morning)
+135° at 36 mm/s: 3083.7 mm/s²
+motor A 0 · B -50.91 mm/s"/><circle class="hit" cx="132.4" cy="130.2" r="7" data-tip="Reference (morning)
+135° at 38 mm/s: 7864 mm/s²
+motor A 0 · B -53.74 mm/s"/><circle class="hit" cx="140.9" cy="169.6" r="7" data-tip="Reference (morning)
+135° at 40 mm/s: 5401.9 mm/s²
+motor A 0 · B -56.57 mm/s"/><circle class="hit" cx="153.6" cy="216.9" r="7" data-tip="Reference (morning)
+135° at 43 mm/s: 2442.1 mm/s²
+motor A 0 · B -60.81 mm/s"/><circle class="hit" cx="162.1" cy="225.0" r="7" data-tip="Reference (morning)
+135° at 45 mm/s: 1939.7 mm/s²
+motor A 0 · B -63.64 mm/s"/><circle class="hit" cx="174.8" cy="231.8" r="7" data-tip="Reference (morning)
+135° at 48 mm/s: 1514.9 mm/s²
+motor A 0 · B -67.88 mm/s"/><circle class="hit" cx="187.5" cy="235.9" r="7" data-tip="Reference (morning)
+135° at 51 mm/s: 1256.2 mm/s²
+motor A 0 · B -72.12 mm/s"/><circle class="hit" cx="200.3" cy="236.1" r="7" data-tip="Reference (morning)
+135° at 54 mm/s: 1244.7 mm/s²
+motor A 0 · B -76.37 mm/s"/><circle class="hit" cx="213.0" cy="236.2" r="7" data-tip="Reference (morning)
+135° at 57 mm/s: 1238 mm/s²
+motor A 0 · B -80.61 mm/s"/><circle class="hit" cx="230.0" cy="241.2" r="7" data-tip="Reference (morning)
+135° at 61 mm/s: 923 mm/s²
+motor A 0 · B -86.27 mm/s"/><circle class="hit" cx="242.7" cy="239.4" r="7" data-tip="Reference (morning)
+135° at 64 mm/s: 1040.1 mm/s²
+motor A 0 · B -90.51 mm/s"/><circle class="hit" cx="259.7" cy="237.2" r="7" data-tip="Reference (morning)
+135° at 68 mm/s: 1178.1 mm/s²
+motor A 0 · B -96.17 mm/s"/><circle class="hit" cx="276.6" cy="221.7" r="7" data-tip="Reference (morning)
+135° at 72 mm/s: 2141.4 mm/s²
+motor A 0 · B -101.82 mm/s"/><circle class="hit" cx="293.6" cy="165.1" r="7" data-tip="Reference (morning)
+135° at 76 mm/s: 5681.4 mm/s²
+motor A 0 · B -107.48 mm/s"/><circle class="hit" cx="314.8" cy="206.8" r="7" data-tip="Reference (morning)
+135° at 81 mm/s: 3074.4 mm/s²
+motor A 0 · B -114.55 mm/s"/><circle class="hit" cx="336.0" cy="225.2" r="7" data-tip="Reference (morning)
+135° at 86 mm/s: 1927.6 mm/s²
+motor A 0 · B -121.62 mm/s"/><circle class="hit" cx="357.2" cy="223.5" r="7" data-tip="Reference (morning)
+135° at 91 mm/s: 2032.9 mm/s²
+motor A 0 · B -128.69 mm/s"/><circle class="hit" cx="378.5" cy="214.5" r="7" data-tip="Reference (morning)
+135° at 96 mm/s: 2593.4 mm/s²
+motor A 0 · B -135.76 mm/s"/><circle class="hit" cx="403.9" cy="215.5" r="7" data-tip="Reference (morning)
+135° at 102 mm/s: 2529.6 mm/s²
+motor A 0 · B -144.25 mm/s"/><circle class="hit" cx="429.4" cy="221.9" r="7" data-tip="Reference (morning)
+135° at 108 mm/s: 2130.2 mm/s²
+motor A 0 · B -152.74 mm/s"/><circle class="hit" cx="459.1" cy="230.8" r="7" data-tip="Reference (morning)
+135° at 115 mm/s: 1575.9 mm/s²
+motor A 0 · B -162.63 mm/s"/><circle class="hit" cx="488.8" cy="230.9" r="7" data-tip="Reference (morning)
+135° at 122 mm/s: 1567.1 mm/s²
+motor A 0 · B -172.53 mm/s"/><circle class="hit" cx="518.5" cy="230.7" r="7" data-tip="Reference (morning)
+135° at 129 mm/s: 1579.5 mm/s²
+motor A 0 · B -182.43 mm/s"/><circle class="hit" cx="552.4" cy="230.8" r="7" data-tip="Reference (morning)
+135° at 137 mm/s: 1574.9 mm/s²
+motor A 0 · B -193.75 mm/s"/><circle class="hit" cx="586.4" cy="228.5" r="7" data-tip="Reference (morning)
+135° at 145 mm/s: 1721.4 mm/s²
+motor A 0 · B -205.06 mm/s"/><circle class="hit" cx="624.5" cy="227.1" r="7" data-tip="Reference (morning)
+135° at 154 mm/s: 1803.5 mm/s²
+motor A 0 · B -217.79 mm/s"/><circle class="hit" cx="650.0" cy="237.5" r="7" data-tip="Reference (morning)
+135° at 160 mm/s: 1154.1 mm/s²
+motor A 0 · B -226.27 mm/s"/><path class="line s3" d="M56.0,245.7 L60.2,244.4 L64.5,242.1 L73.0,244.8 L77.2,245.9 L85.7,246.3 L89.9,244.9 L98.4,244.9 L106.9,246.6 L115.4,246.7 L123.9,245.4 L132.4,242.7 L140.9,236.7 L153.6,224.1 L162.1,229.7 L174.8,236.9 L187.5,239.6 L200.3,241.1 L213.0,240.9 L230.0,242.2 L242.7,240.4 L259.7,238.0 L276.6,230.6 L293.6,215.4 L314.8,165.1 L336.0,187.3 L357.2,212.1 L378.5,218.1 L403.9,219.4 L429.4,137.1 L459.1,80.6 L488.8,74.6 L518.5,54.6 L552.4,77.4 L586.4,79.7 L624.5,55.5 L650.0,51.6"/><circle class="hit" cx="56.0" cy="245.7" r="7" data-tip="StealthChop
+135° at 20 mm/s: 645.1 mm/s²
+motor A 0 · B -28.28 mm/s"/><circle class="hit" cx="60.2" cy="244.4" r="7" data-tip="StealthChop
+135° at 21 mm/s: 723.6 mm/s²
+motor A 0 · B -29.7 mm/s"/><circle class="hit" cx="64.5" cy="242.1" r="7" data-tip="StealthChop
+135° at 22 mm/s: 871 mm/s²
+motor A 0 · B -31.11 mm/s"/><circle class="hit" cx="73.0" cy="244.8" r="7" data-tip="StealthChop
+135° at 24 mm/s: 701 mm/s²
+motor A 0 · B -33.94 mm/s"/><circle class="hit" cx="77.2" cy="245.9" r="7" data-tip="StealthChop
+135° at 25 mm/s: 634 mm/s²
+motor A 0 · B -35.36 mm/s"/><circle class="hit" cx="85.7" cy="246.3" r="7" data-tip="StealthChop
+135° at 27 mm/s: 603.4 mm/s²
+motor A 0 · B -38.18 mm/s"/><circle class="hit" cx="89.9" cy="244.9" r="7" data-tip="StealthChop
+135° at 28 mm/s: 693.7 mm/s²
+motor A 0 · B -39.6 mm/s"/><circle class="hit" cx="98.4" cy="244.9" r="7" data-tip="StealthChop
+135° at 30 mm/s: 694.4 mm/s²
+motor A 0 · B -42.43 mm/s"/><circle class="hit" cx="106.9" cy="246.6" r="7" data-tip="StealthChop
+135° at 32 mm/s: 589.2 mm/s²
+motor A 0 · B -45.25 mm/s"/><circle class="hit" cx="115.4" cy="246.7" r="7" data-tip="StealthChop
+135° at 34 mm/s: 580.8 mm/s²
+motor A 0 · B -48.08 mm/s"/><circle class="hit" cx="123.9" cy="245.4" r="7" data-tip="StealthChop
+135° at 36 mm/s: 664 mm/s²
+motor A 0 · B -50.91 mm/s"/><circle class="hit" cx="132.4" cy="242.7" r="7" data-tip="StealthChop
+135° at 38 mm/s: 833.4 mm/s²
+motor A 0 · B -53.74 mm/s"/><circle class="hit" cx="140.9" cy="236.7" r="7" data-tip="StealthChop
+135° at 40 mm/s: 1206.2 mm/s²
+motor A 0 · B -56.57 mm/s"/><circle class="hit" cx="153.6" cy="224.1" r="7" data-tip="StealthChop
+135° at 43 mm/s: 1994.2 mm/s²
+motor A 0 · B -60.81 mm/s"/><circle class="hit" cx="162.1" cy="229.7" r="7" data-tip="StealthChop
+135° at 45 mm/s: 1642 mm/s²
+motor A 0 · B -63.64 mm/s"/><circle class="hit" cx="174.8" cy="236.9" r="7" data-tip="StealthChop
+135° at 48 mm/s: 1192.5 mm/s²
+motor A 0 · B -67.88 mm/s"/><circle class="hit" cx="187.5" cy="239.6" r="7" data-tip="StealthChop
+135° at 51 mm/s: 1025.3 mm/s²
+motor A 0 · B -72.12 mm/s"/><circle class="hit" cx="200.3" cy="241.1" r="7" data-tip="StealthChop
+135° at 54 mm/s: 930.2 mm/s²
+motor A 0 · B -76.37 mm/s"/><circle class="hit" cx="213.0" cy="240.9" r="7" data-tip="StealthChop
+135° at 57 mm/s: 942.3 mm/s²
+motor A 0 · B -80.61 mm/s"/><circle class="hit" cx="230.0" cy="242.2" r="7" data-tip="StealthChop
+135° at 61 mm/s: 864.6 mm/s²
+motor A 0 · B -86.27 mm/s"/><circle class="hit" cx="242.7" cy="240.4" r="7" data-tip="StealthChop
+135° at 64 mm/s: 972.6 mm/s²
+motor A 0 · B -90.51 mm/s"/><circle class="hit" cx="259.7" cy="238.0" r="7" data-tip="StealthChop
+135° at 68 mm/s: 1124.7 mm/s²
+motor A 0 · B -96.17 mm/s"/><circle class="hit" cx="276.6" cy="230.6" r="7" data-tip="StealthChop
+135° at 72 mm/s: 1589.6 mm/s²
+motor A 0 · B -101.82 mm/s"/><circle class="hit" cx="293.6" cy="215.4" r="7" data-tip="StealthChop
+135° at 76 mm/s: 2537 mm/s²
+motor A 0 · B -107.48 mm/s"/><circle class="hit" cx="314.8" cy="165.1" r="7" data-tip="StealthChop
+135° at 81 mm/s: 5681.4 mm/s²
+motor A 0 · B -114.55 mm/s"/><circle class="hit" cx="336.0" cy="187.3" r="7" data-tip="StealthChop
+135° at 86 mm/s: 4293.8 mm/s²
+motor A 0 · B -121.62 mm/s"/><circle class="hit" cx="357.2" cy="212.1" r="7" data-tip="StealthChop
+135° at 91 mm/s: 2743.2 mm/s²
+motor A 0 · B -128.69 mm/s"/><circle class="hit" cx="378.5" cy="218.1" r="7" data-tip="StealthChop
+135° at 96 mm/s: 2370.6 mm/s²
+motor A 0 · B -135.76 mm/s"/><circle class="hit" cx="403.9" cy="219.4" r="7" data-tip="StealthChop
+135° at 102 mm/s: 2287.2 mm/s²
+motor A 0 · B -144.25 mm/s"/><circle class="hit" cx="429.4" cy="137.1" r="7" data-tip="StealthChop
+135° at 108 mm/s: 7428.7 mm/s²
+motor A 0 · B -152.74 mm/s"/><circle class="hit" cx="459.1" cy="80.6" r="7" data-tip="StealthChop
+135° at 115 mm/s: 10963.8 mm/s²
+motor A 0 · B -162.63 mm/s"/><circle class="hit" cx="488.8" cy="74.6" r="7" data-tip="StealthChop
+135° at 122 mm/s: 11334.6 mm/s²
+motor A 0 · B -172.53 mm/s"/><circle class="hit" cx="518.5" cy="54.6" r="7" data-tip="StealthChop
+135° at 129 mm/s: 12590.5 mm/s²
+motor A 0 · B -182.43 mm/s"/><circle class="hit" cx="552.4" cy="77.4" r="7" data-tip="StealthChop
+135° at 137 mm/s: 11164.7 mm/s²
+motor A 0 · B -193.75 mm/s"/><circle class="hit" cx="586.4" cy="79.7" r="7" data-tip="StealthChop
+135° at 145 mm/s: 11021.8 mm/s²
+motor A 0 · B -205.06 mm/s"/><circle class="hit" cx="624.5" cy="55.5" r="7" data-tip="StealthChop
+135° at 154 mm/s: 12533.2 mm/s²
+motor A 0 · B -217.79 mm/s"/><circle class="hit" cx="650.0" cy="51.6" r="7" data-tip="StealthChop
+135° at 160 mm/s: 12775.7 mm/s²
+motor A 0 · B -226.27 mm/s"/><path class="line s4" d="M56.0,241.8 L60.2,244.2 L64.5,243.5 L73.0,242.4 L77.2,240.0 L85.7,242.3 L89.9,242.8 L98.4,243.5 L106.9,242.8 L115.4,235.1 L123.9,190.3 L132.4,153.7 L140.9,198.9 L153.6,224.3 L162.1,229.0 L174.8,233.8 L187.5,236.9 L200.3,237.7 L213.0,236.1 L230.0,239.2 L242.7,237.4 L259.7,234.9 L276.6,211.7 L293.6,185.8 L314.8,219.3 L336.0,228.8 L357.2,225.6 L378.5,214.2 L403.9,214.5 L429.4,233.9 L459.1,231.3 L488.8,229.0 L518.5,238.2 L552.4,238.0 L586.4,229.1 L624.5,237.5 L650.0,227.0"/><circle class="hit" cx="56.0" cy="241.8" r="7" data-tip="1.3 A
+135° at 20 mm/s: 885.8 mm/s²
+motor A 0 · B -28.28 mm/s"/><circle class="hit" cx="60.2" cy="244.2" r="7" data-tip="1.3 A
+135° at 21 mm/s: 740.4 mm/s²
+motor A 0 · B -29.7 mm/s"/><circle class="hit" cx="64.5" cy="243.5" r="7" data-tip="1.3 A
+135° at 22 mm/s: 781 mm/s²
+motor A 0 · B -31.11 mm/s"/><circle class="hit" cx="73.0" cy="242.4" r="7" data-tip="1.3 A
+135° at 24 mm/s: 851.2 mm/s²
+motor A 0 · B -33.94 mm/s"/><circle class="hit" cx="77.2" cy="240.0" r="7" data-tip="1.3 A
+135° at 25 mm/s: 999.2 mm/s²
+motor A 0 · B -35.36 mm/s"/><circle class="hit" cx="85.7" cy="242.3" r="7" data-tip="1.3 A
+135° at 27 mm/s: 854.3 mm/s²
+motor A 0 · B -38.18 mm/s"/><circle class="hit" cx="89.9" cy="242.8" r="7" data-tip="1.3 A
+135° at 28 mm/s: 827.3 mm/s²
+motor A 0 · B -39.6 mm/s"/><circle class="hit" cx="98.4" cy="243.5" r="7" data-tip="1.3 A
+135° at 30 mm/s: 782 mm/s²
+motor A 0 · B -42.43 mm/s"/><circle class="hit" cx="106.9" cy="242.8" r="7" data-tip="1.3 A
+135° at 32 mm/s: 825.1 mm/s²
+motor A 0 · B -45.25 mm/s"/><circle class="hit" cx="115.4" cy="235.1" r="7" data-tip="1.3 A
+135° at 34 mm/s: 1307.1 mm/s²
+motor A 0 · B -48.08 mm/s"/><circle class="hit" cx="123.9" cy="190.3" r="7" data-tip="1.3 A
+135° at 36 mm/s: 4103.8 mm/s²
+motor A 0 · B -50.91 mm/s"/><circle class="hit" cx="132.4" cy="153.7" r="7" data-tip="1.3 A
+135° at 38 mm/s: 6393.2 mm/s²
+motor A 0 · B -53.74 mm/s"/><circle class="hit" cx="140.9" cy="198.9" r="7" data-tip="1.3 A
+135° at 40 mm/s: 3568.3 mm/s²
+motor A 0 · B -56.57 mm/s"/><circle class="hit" cx="153.6" cy="224.3" r="7" data-tip="1.3 A
+135° at 43 mm/s: 1984.2 mm/s²
+motor A 0 · B -60.81 mm/s"/><circle class="hit" cx="162.1" cy="229.0" r="7" data-tip="1.3 A
+135° at 45 mm/s: 1689.6 mm/s²
+motor A 0 · B -63.64 mm/s"/><circle class="hit" cx="174.8" cy="233.8" r="7" data-tip="1.3 A
+135° at 48 mm/s: 1386.6 mm/s²
+motor A 0 · B -67.88 mm/s"/><circle class="hit" cx="187.5" cy="236.9" r="7" data-tip="1.3 A
+135° at 51 mm/s: 1196.5 mm/s²
+motor A 0 · B -72.12 mm/s"/><circle class="hit" cx="200.3" cy="237.7" r="7" data-tip="1.3 A
+135° at 54 mm/s: 1146.4 mm/s²
+motor A 0 · B -76.37 mm/s"/><circle class="hit" cx="213.0" cy="236.1" r="7" data-tip="1.3 A
+135° at 57 mm/s: 1246.7 mm/s²
+motor A 0 · B -80.61 mm/s"/><circle class="hit" cx="230.0" cy="239.2" r="7" data-tip="1.3 A
+135° at 61 mm/s: 1049.1 mm/s²
+motor A 0 · B -86.27 mm/s"/><circle class="hit" cx="242.7" cy="237.4" r="7" data-tip="1.3 A
+135° at 64 mm/s: 1162.1 mm/s²
+motor A 0 · B -90.51 mm/s"/><circle class="hit" cx="259.7" cy="234.9" r="7" data-tip="1.3 A
+135° at 68 mm/s: 1320 mm/s²
+motor A 0 · B -96.17 mm/s"/><circle class="hit" cx="276.6" cy="211.7" r="7" data-tip="1.3 A
+135° at 72 mm/s: 2771.2 mm/s²
+motor A 0 · B -101.82 mm/s"/><circle class="hit" cx="293.6" cy="185.8" r="7" data-tip="1.3 A
+135° at 76 mm/s: 4390.5 mm/s²
+motor A 0 · B -107.48 mm/s"/><circle class="hit" cx="314.8" cy="219.3" r="7" data-tip="1.3 A
+135° at 81 mm/s: 2291.9 mm/s²
+motor A 0 · B -114.55 mm/s"/><circle class="hit" cx="336.0" cy="228.8" r="7" data-tip="1.3 A
+135° at 86 mm/s: 1701.8 mm/s²
+motor A 0 · B -121.62 mm/s"/><circle class="hit" cx="357.2" cy="225.6" r="7" data-tip="1.3 A
+135° at 91 mm/s: 1901.4 mm/s²
+motor A 0 · B -128.69 mm/s"/><circle class="hit" cx="378.5" cy="214.2" r="7" data-tip="1.3 A
+135° at 96 mm/s: 2614.8 mm/s²
+motor A 0 · B -135.76 mm/s"/><circle class="hit" cx="403.9" cy="214.5" r="7" data-tip="1.3 A
+135° at 102 mm/s: 2591.8 mm/s²
+motor A 0 · B -144.25 mm/s"/><circle class="hit" cx="429.4" cy="233.9" r="7" data-tip="1.3 A
+135° at 108 mm/s: 1384.2 mm/s²
+motor A 0 · B -152.74 mm/s"/><circle class="hit" cx="459.1" cy="231.3" r="7" data-tip="1.3 A
+135° at 115 mm/s: 1542.1 mm/s²
+motor A 0 · B -162.63 mm/s"/><circle class="hit" cx="488.8" cy="229.0" r="7" data-tip="1.3 A
+135° at 122 mm/s: 1684.5 mm/s²
+motor A 0 · B -172.53 mm/s"/><circle class="hit" cx="518.5" cy="238.2" r="7" data-tip="1.3 A
+135° at 129 mm/s: 1115.5 mm/s²
+motor A 0 · B -182.43 mm/s"/><circle class="hit" cx="552.4" cy="238.0" r="7" data-tip="1.3 A
+135° at 137 mm/s: 1126.1 mm/s²
+motor A 0 · B -193.75 mm/s"/><circle class="hit" cx="586.4" cy="229.1" r="7" data-tip="1.3 A
+135° at 145 mm/s: 1680.3 mm/s²
+motor A 0 · B -205.06 mm/s"/><circle class="hit" cx="624.5" cy="237.5" r="7" data-tip="1.3 A
+135° at 154 mm/s: 1158.7 mm/s²
+motor A 0 · B -217.79 mm/s"/><circle class="hit" cx="650.0" cy="227.0" r="7" data-tip="1.3 A
+135° at 160 mm/s: 1811.1 mm/s²
+motor A 0 · B -226.27 mm/s"/><path class="line s5" d="M56.0,241.6 L60.2,243.5 L64.5,243.9 L73.0,243.4 L77.2,241.6 L85.7,241.2 L89.9,242.7 L98.4,243.6 L106.9,243.4 L115.4,238.6 L123.9,210.4 L132.4,126.9 L140.9,161.6 L153.6,214.9 L162.1,223.3 L174.8,230.2 L187.5,235.0 L200.3,235.7 L213.0,233.9 L230.0,238.9 L242.7,237.1 L259.7,235.2 L276.6,225.4 L293.6,162.0 L314.8,203.7 L336.0,223.8 L357.2,224.6 L378.5,215.9 L403.9,213.3 L429.4,227.7 L459.1,229.3 L488.8,228.5 L518.5,230.4 L552.4,230.2 L586.4,228.2 L624.5,237.7 L650.0,235.4"/><circle class="hit" cx="56.0" cy="241.6" r="7" data-tip="No interpolation
+135° at 20 mm/s: 901.9 mm/s²
+motor A 0 · B -28.28 mm/s"/><circle class="hit" cx="60.2" cy="243.5" r="7" data-tip="No interpolation
+135° at 21 mm/s: 783.3 mm/s²
+motor A 0 · B -29.7 mm/s"/><circle class="hit" cx="64.5" cy="243.9" r="7" data-tip="No interpolation
+135° at 22 mm/s: 753.4 mm/s²
+motor A 0 · B -31.11 mm/s"/><circle class="hit" cx="73.0" cy="243.4" r="7" data-tip="No interpolation
+135° at 24 mm/s: 789.5 mm/s²
+motor A 0 · B -33.94 mm/s"/><circle class="hit" cx="77.2" cy="241.6" r="7" data-tip="No interpolation
+135° at 25 mm/s: 897.6 mm/s²
+motor A 0 · B -35.36 mm/s"/><circle class="hit" cx="85.7" cy="241.2" r="7" data-tip="No interpolation
+135° at 27 mm/s: 924.4 mm/s²
+motor A 0 · B -38.18 mm/s"/><circle class="hit" cx="89.9" cy="242.7" r="7" data-tip="No interpolation
+135° at 28 mm/s: 832.2 mm/s²
+motor A 0 · B -39.6 mm/s"/><circle class="hit" cx="98.4" cy="243.6" r="7" data-tip="No interpolation
+135° at 30 mm/s: 774.4 mm/s²
+motor A 0 · B -42.43 mm/s"/><circle class="hit" cx="106.9" cy="243.4" r="7" data-tip="No interpolation
+135° at 32 mm/s: 788.9 mm/s²
+motor A 0 · B -45.25 mm/s"/><circle class="hit" cx="115.4" cy="238.6" r="7" data-tip="No interpolation
+135° at 34 mm/s: 1087.7 mm/s²
+motor A 0 · B -48.08 mm/s"/><circle class="hit" cx="123.9" cy="210.4" r="7" data-tip="No interpolation
+135° at 36 mm/s: 2852.1 mm/s²
+motor A 0 · B -50.91 mm/s"/><circle class="hit" cx="132.4" cy="126.9" r="7" data-tip="No interpolation
+135° at 38 mm/s: 8071.1 mm/s²
+motor A 0 · B -53.74 mm/s"/><circle class="hit" cx="140.9" cy="161.6" r="7" data-tip="No interpolation
+135° at 40 mm/s: 5899.4 mm/s²
+motor A 0 · B -56.57 mm/s"/><circle class="hit" cx="153.6" cy="214.9" r="7" data-tip="No interpolation
+135° at 43 mm/s: 2570.6 mm/s²
+motor A 0 · B -60.81 mm/s"/><circle class="hit" cx="162.1" cy="223.3" r="7" data-tip="No interpolation
+135° at 45 mm/s: 2043.6 mm/s²
+motor A 0 · B -63.64 mm/s"/><circle class="hit" cx="174.8" cy="230.2" r="7" data-tip="No interpolation
+135° at 48 mm/s: 1611 mm/s²
+motor A 0 · B -67.88 mm/s"/><circle class="hit" cx="187.5" cy="235.0" r="7" data-tip="No interpolation
+135° at 51 mm/s: 1312.6 mm/s²
+motor A 0 · B -72.12 mm/s"/><circle class="hit" cx="200.3" cy="235.7" r="7" data-tip="No interpolation
+135° at 54 mm/s: 1266 mm/s²
+motor A 0 · B -76.37 mm/s"/><circle class="hit" cx="213.0" cy="233.9" r="7" data-tip="No interpolation
+135° at 57 mm/s: 1380 mm/s²
+motor A 0 · B -80.61 mm/s"/><circle class="hit" cx="230.0" cy="238.9" r="7" data-tip="No interpolation
+135° at 61 mm/s: 1067.9 mm/s²
+motor A 0 · B -86.27 mm/s"/><circle class="hit" cx="242.7" cy="237.1" r="7" data-tip="No interpolation
+135° at 64 mm/s: 1182.2 mm/s²
+motor A 0 · B -90.51 mm/s"/><circle class="hit" cx="259.7" cy="235.2" r="7" data-tip="No interpolation
+135° at 68 mm/s: 1300.3 mm/s²
+motor A 0 · B -96.17 mm/s"/><circle class="hit" cx="276.6" cy="225.4" r="7" data-tip="No interpolation
+135° at 72 mm/s: 1915.6 mm/s²
+motor A 0 · B -101.82 mm/s"/><circle class="hit" cx="293.6" cy="162.0" r="7" data-tip="No interpolation
+135° at 76 mm/s: 5873.1 mm/s²
+motor A 0 · B -107.48 mm/s"/><circle class="hit" cx="314.8" cy="203.7" r="7" data-tip="No interpolation
+135° at 81 mm/s: 3267.7 mm/s²
+motor A 0 · B -114.55 mm/s"/><circle class="hit" cx="336.0" cy="223.8" r="7" data-tip="No interpolation
+135° at 86 mm/s: 2014.6 mm/s²
+motor A 0 · B -121.62 mm/s"/><circle class="hit" cx="357.2" cy="224.6" r="7" data-tip="No interpolation
+135° at 91 mm/s: 1960 mm/s²
+motor A 0 · B -128.69 mm/s"/><circle class="hit" cx="378.5" cy="215.9" r="7" data-tip="No interpolation
+135° at 96 mm/s: 2506.2 mm/s²
+motor A 0 · B -135.76 mm/s"/><circle class="hit" cx="403.9" cy="213.3" r="7" data-tip="No interpolation
+135° at 102 mm/s: 2668.4 mm/s²
+motor A 0 · B -144.25 mm/s"/><circle class="hit" cx="429.4" cy="227.7" r="7" data-tip="No interpolation
+135° at 108 mm/s: 1769.1 mm/s²
+motor A 0 · B -152.74 mm/s"/><circle class="hit" cx="459.1" cy="229.3" r="7" data-tip="No interpolation
+135° at 115 mm/s: 1669.7 mm/s²
+motor A 0 · B -162.63 mm/s"/><circle class="hit" cx="488.8" cy="228.5" r="7" data-tip="No interpolation
+135° at 122 mm/s: 1720.5 mm/s²
+motor A 0 · B -172.53 mm/s"/><circle class="hit" cx="518.5" cy="230.4" r="7" data-tip="No interpolation
+135° at 129 mm/s: 1599.6 mm/s²
+motor A 0 · B -182.43 mm/s"/><circle class="hit" cx="552.4" cy="230.2" r="7" data-tip="No interpolation
+135° at 137 mm/s: 1609.7 mm/s²
+motor A 0 · B -193.75 mm/s"/><circle class="hit" cx="586.4" cy="228.2" r="7" data-tip="No interpolation
+135° at 145 mm/s: 1737.7 mm/s²
+motor A 0 · B -205.06 mm/s"/><circle class="hit" cx="624.5" cy="237.7" r="7" data-tip="No interpolation
+135° at 154 mm/s: 1142.5 mm/s²
+motor A 0 · B -217.79 mm/s"/><circle class="hit" cx="650.0" cy="235.4" r="7" data-tip="No interpolation
+135° at 160 mm/s: 1288.4 mm/s²
+motor A 0 · B -226.27 mm/s"/></svg></section>
+</main><div id="tip"></div>
+<script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');
+if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';
+const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

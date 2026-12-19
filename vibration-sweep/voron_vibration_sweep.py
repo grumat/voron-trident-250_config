@@ -12,6 +12,7 @@ where VFAs are printed.
 Subcommands
   run      drive the printer through Moonraker, collect data, write the report
   analyze  re-run the analysis on a finished sweep folder (e.g. other --guard)
+  compare  put several finished sweeps side by side (e.g. driver settings)
   devices  list audio input devices (only for the optional --mic measurement)
 
 Only numpy is required. sounddevice is needed for --mic only.
@@ -133,6 +134,7 @@ def printer_info(mr: Moonraker) -> dict:
         "full_steps": int(sx.get("full_steps_per_rotation", 200)),
         "accel_chip_section": chip_section,
         "accel_chip": chip_section.split()[-1] if chip_section else None,
+        "drivers": driver_config(settings),
     }
 
 
@@ -153,6 +155,84 @@ def test_limits_gcode(info: dict, velocity: float, accel: float) -> str:
     elif info.get("max_accel_to_decel") is not None:
         g += f" ACCEL_TO_DECEL={accel:.0f}"
     return g
+
+
+# --------------------------------------------------------------------------- A/B stepper drivers
+AB_STEPPERS = ("stepper_x", "stepper_y")
+
+
+def driver_config(settings: dict) -> dict:
+    """Configured TMC settings of the A/B steppers, as Klipper parsed them."""
+    out = {}
+    for st in AB_STEPPERS:
+        sec = next((k for k in settings if k.startswith("tmc") and k.split()[-1] == st), None)
+        tmc = settings.get(sec, {}) if sec else {}
+        out[st] = {"driver": sec.split()[0] if sec else None,
+                   "microsteps": settings.get(st, {}).get("microsteps"),
+                   "run_current": tmc.get("run_current"),
+                   "interpolate": tmc.get("interpolate"),
+                   "stealthchop_threshold": tmc.get("stealthchop_threshold")}
+    return out
+
+
+def parse_driver_spec(spec: str | None) -> dict:
+    """--driver stealthchop,current=1.3,interpolate=0  ->  {"mode": ..., "current": ..., "interpolate": ...}"""
+    out = {}
+    for tok in (spec or "").replace(" ", "").split(","):
+        if not tok:
+            continue
+        k, _, v = tok.partition("=")
+        k = k.lower()
+        if k in ("stealthchop", "spreadcycle") and not v:
+            out["mode"] = k
+        elif k == "current" and v:
+            out["current"] = float(v)
+        elif k in ("interpolate", "intpol") and v in ("0", "1"):
+            out["interpolate"] = int(v)
+        else:
+            sys.exit(f"--driver: cannot read '{tok}'. Use stealthchop, spreadcycle, current=<A>, interpolate=0|1")
+    return out
+
+
+def driver_gcode(cfg: dict, want: dict) -> tuple[str, str]:
+    """G-code that applies `want` to the A/B drivers, and G-code that puts back the configured values.
+    Nothing is written to the config files: a Klipper restart also restores everything."""
+    apply, restore = [], []
+    for st in AB_STEPPERS:
+        c = cfg[st]
+        if "current" in want:
+            apply.append(f"SET_TMC_CURRENT STEPPER={st} CURRENT={want['current']:g}")
+            restore.append(f"SET_TMC_CURRENT STEPPER={st} CURRENT={c['run_current']:g}")
+        if "interpolate" in want:
+            apply.append(f"SET_TMC_FIELD STEPPER={st} FIELD=intpol VALUE={want['interpolate']}")
+            restore.append(f"SET_TMC_FIELD STEPPER={st} FIELD=intpol VALUE={int(bool(c['interpolate']))}")
+        if "mode" in want:
+            # Klipper: StealthChop is on below the tpwmthrs speed (en_spreadcycle=0); 0xfffff = never.
+            thr = c["stealthchop_threshold"]
+            if want["mode"] == "stealthchop":
+                apply += [f"SET_TMC_FIELD STEPPER={st} FIELD=en_spreadcycle VALUE=0",
+                          f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VELOCITY=999999"]
+            else:
+                apply.append(f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VALUE=1048575")
+            if thr is None:
+                restore += [f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VALUE=1048575",
+                            f"SET_TMC_FIELD STEPPER={st} FIELD=en_spreadcycle VALUE=1"]
+            elif float(thr) > 0:
+                restore.append(f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VELOCITY={float(thr):g}")
+            else:
+                restore.append(f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VALUE=1048575")
+    return "\n".join(apply), "\n".join(restore)
+
+
+def driver_label(cfg: dict, want: dict) -> str:
+    c = cfg["stepper_x"]
+    thr = c.get("stealthchop_threshold")
+    mode = want.get("mode") or ("spreadcycle" if thr is None or float(thr) <= 0 else
+                                "stealthchop" if float(thr) >= 9999 else f"stealthchop<{float(thr):g}")
+    ip = want.get("interpolate", None)
+    ip = bool(c.get("interpolate")) if ip is None else bool(ip)
+    cur = want.get("current", c.get("run_current"))
+    return f"{c.get('microsteps')} µsteps{' +interp' if ip else ''}, {mode}, {cur:g} A"
 
 
 # --------------------------------------------------------------------------- planning
@@ -292,7 +372,9 @@ def cmd_run(args):
                 "position": [150, 150, 30], "homed_axes": "xyz", "max_velocity": 300,
                 "max_accel": 10000, "minimum_cruise_ratio": 0.5, "max_accel_to_decel": None,
                 "state": "standby", "extruder_temp": 25, "rotation_distance": 40,
-                "full_steps": 200, "accel_chip_section": "adxl345", "accel_chip": "adxl345"}
+                "full_steps": 200, "accel_chip_section": "adxl345", "accel_chip": "adxl345",
+                "drivers": {st: {"driver": "tmc2209", "microsteps": 16, "run_current": 1.0, "interpolate": True,
+                                 "stealthchop_threshold": 0} for st in AB_STEPPERS}}
         print("(dry run without --host: assuming a 300x300 CoreXY)")
     else:
         sys.exit("--host is required (Moonraker address, e.g. voron.local)")
@@ -315,6 +397,12 @@ def cmd_run(args):
     segs = plan_segments(angles, speeds, args.length, accel, args.cruise_time, center,
                          info["rotation_distance"], info["full_steps"])
 
+    want = parse_driver_spec(args.driver)
+    drv_apply, drv_restore = driver_gcode(info["drivers"], want) if want else ("", "")
+    drv_label = driver_label(info["drivers"], want)
+    if want.get("mode") == "stealthchop" and max(speeds) > 200:
+        print("WARNING: StealthChop loses torque at high speed; consider --speeds up to about 160.")
+
     # ---- safety checks
     problems = []
     if info["kinematics"] != "corexy":
@@ -336,6 +424,7 @@ def cmd_run(args):
     print(f"\nPrinter: {info['kinematics']}, rotation_distance {info['rotation_distance']}, "
           f"{info['full_steps']} full steps, accel {accel:.0f} mm/s²")
     print(f"Accelerometer: {chip if use_accel else 'off'}   Microphone: {'on' if args.mic else 'off'}")
+    print(f"A/B drivers: {drv_label}" + ("  (set for this run only)" if want else ""))
     print(f"{len(angles)} angles x {len(speeds)} speeds, path {args.length} mm around "
           f"({center[0]:.0f},{center[1]:.0f}), Z {args.z}. Estimated time: {est / 60:.1f} min\n")
     print(" angle  speed  motorA  motorB  stepA_Hz stepB_Hz passes")
@@ -347,6 +436,8 @@ def cmd_run(args):
         first = next((s for s in segs if s["valid"]), None)
         if first:
             print("\nExample G-code for the first segment:\n" + seg_moves(first)[:600])
+        if drv_apply:
+            print("\nDriver G-code before the run:\n" + drv_apply + "\nand after it:\n" + drv_restore)
         return
 
     # ---- printer state checks
@@ -369,7 +460,8 @@ def cmd_run(args):
     session = {"version": 1, "run_id": run_id, "tag": tag, "created": dt.datetime.now().isoformat(),
                "args": {k: v for k, v in vars(args).items() if k != "func"}, "printer": info, "accel": accel, "center": center,
                "length": args.length, "chip": chip if use_accel else None,
-               "mic": None, "baseline": {}, "segments": []}
+               "mic": None, "baseline": {}, "segments": [],
+               "driver": {"configured": info["drivers"], "applied": want, "label": drv_label}}
 
     rec = None
     if args.mic:
@@ -389,6 +481,9 @@ def cmd_run(args):
         z = max(args.z, mr.query("toolhead")["toolhead"]["position"][2])
         mr.gcode(f"G90\nG1 Z{z:.2f} F900\nG1 X{center[0]:.2f} Y{center[1]:.2f} F{args.travel * 60:.0f}\nM400")
         mr.gcode(test_limits_gcode(info, vmax * 1.05, accel))
+        if drv_apply:
+            print(f"Setting A/B drivers: {drv_label}")
+            mr.gcode(drv_apply + "\nG4 P1000")  # let StealthChop settle its PWM before the baseline
 
         # ---- baseline (machine idle, motors energised)
         print("Baseline: 3 s idle ...")
@@ -437,10 +532,14 @@ def cmd_run(args):
             if measuring:
                 mr.gcode(f"M400\nACCELEROMETER_MEASURE CHIP={chip} NAME={measuring}")
             mr.gcode(restore_limits_gcode(info))
+            if drv_apply:
+                mr.gcode(drv_restore)
+                print("A/B driver settings restored.")
             mr.gcode(f"G1 X{center[0]:.2f} Y{center[1]:.2f} F{args.travel * 60:.0f}")
             print("Velocity and acceleration limits restored.")
         except Exception as e:  # keep going so the data is saved
-            print(f"WARNING: could not restore limits ({e}). Run: {restore_limits_gcode(info)}")
+            print(f"WARNING: could not restore limits/drivers ({e}). Run: {restore_limits_gcode(info)}"
+                  + (f"\n{drv_restore}" if drv_apply else "") + "\nor restart Klipper.")
         if rec:
             audio = rec.stop()
             write_wav(os.path.join(out, "recording.wav"), audio, rec.sr)
@@ -847,12 +946,24 @@ def render_report(rows, meta):
              + "".join("<tr>" + "".join(f"<td>{'' if r[k] is None else html.escape(str(r[k]))}</td>" for k, _ in used) + "</tr>"
                        for r in rows) + "</tbody></table>")
     p = s["printer"]
+    drv = s.get("driver", {}).get("label")
+    drv = f" · A/B drivers: {html.escape(drv)}" if drv else ""
+    return html_page(f"Vibration sweep {s['run_id']}", f"""<h1>Vibration sweep · {html.escape(s['run_id'])}</h1>
+<p class="dim">{len(angles)} angles × {len(speeds)} speeds · path {s['length']:g} mm · accel {s['accel']:.0f} mm/s² ·
+rotation_distance {p['rotation_distance']:g}, {p['full_steps']} full steps/rev · CoreXY motor A = X+Y, B = X−Y.
+At 45° motor B stands still and A runs at 1.41× speed; at 135° it is the other way round.{drv}</p>
+{''.join(body)}
+<section><details><summary>Data table</summary>{table}</details></section>
+""")
+
+
+def html_page(title, content):
     light_series = "".join(f".s{i}{{--c:{l}}}" for i, (l, _) in enumerate(SERIES))
     dark_series = "".join(f".s{i}{{--c:{d}}}" for i, (_, d) in enumerate(SERIES))
     light_q = "".join(f".q{i}{{fill:{c};background:{c}}}" for i, c in enumerate(SEQ_LIGHT))
     dark_q = "".join(f".q{i}{{fill:{c};background:{c}}}" for i, c in enumerate(SEQ_DARK))
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Vibration sweep {s['run_id']}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <style>
 :root{{--bg:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--empty:#f0f0f0}}
 {light_series}{light_q}
@@ -871,17 +982,12 @@ h1{{font-size:22px;margin:0 0 4px}} h2{{font-size:17px;margin:0 0 4px}} h3{{font
 .scale{{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--ink2);margin-top:4px}}
 .scale i{{width:22px;height:10px;border-radius:2px}} .scale span{{margin:0 6px}} .scale em{{margin-left:10px}}
 table{{border-collapse:collapse;font-size:12px;width:100%}} th,td{{padding:3px 6px;text-align:right;border-bottom:1px solid var(--grid)}}
-th{{color:var(--ink2);font-weight:600}} td:last-child,th:last-child{{text-align:left}}
+th{{color:var(--ink2);font-weight:600}} td:last-child,th:last-child{{text-align:left}} .cmp td,.cmp th{{text-align:left;vertical-align:top}}
 #tip{{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;
 padding:6px 8px;font-size:12px;white-space:pre;display:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}}
 summary{{cursor:pointer;font-weight:600}}
 </style></head><body><main>
-<h1>Vibration sweep · {html.escape(s['run_id'])}</h1>
-<p class="dim">{len(angles)} angles × {len(speeds)} speeds · path {s['length']:g} mm · accel {s['accel']:.0f} mm/s² ·
-rotation_distance {p['rotation_distance']:g}, {p['full_steps']} full steps/rev · CoreXY motor A = X+Y, B = X−Y.
-At 45° motor B stands still and A runs at 1.41× speed; at 135° it is the other way round.</p>
-{''.join(body)}
-<section><details><summary>Data table</summary>{table}</details></section>
+{content}
 </main><div id="tip"></div>
 <script>
 const tip=document.getElementById('tip');
@@ -889,6 +995,139 @@ document.addEventListener('mousemove',e=>{{const t=e.target.closest('[data-tip]'
 if(!t){{tip.style.display='none';return}}tip.textContent=t.dataset.tip;tip.style.display='block';
 const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}});
 </script></body></html>"""
+
+
+
+# --------------------------------------------------------------------------- compare runs
+def load_run(folder):
+    with open(os.path.join(folder, "session.json")) as f:
+        session = json.load(f)
+    rows = []
+    with open(os.path.join(folder, "results.csv")) as f:
+        cols = f.readline().strip().split(",")
+        for line in f:
+            r = dict(zip(cols, line.rstrip("\n").split(",")))
+            for k in cols:
+                if k != "flags":
+                    r[k] = float(r[k]) if r.get(k) not in (None, "") else None
+            rows.append(r)
+    return session, rows
+
+
+def compare_chart(runs, key, unit, angle):
+    """One angle: vibration vs speed, one line per run."""
+    W, H, ml, mr_, mt, mb = 760, 300, 56, 110, 16, 44
+    pw, ph = W - ml - mr_, H - mt - mb
+    series = []
+    for i, (label, rows) in enumerate(runs):
+        pts = sorted((r["speed"], r[key], r) for r in rows if r["angle"] == angle and r[key] is not None)
+        if pts:
+            series.append((i, label, pts))
+    if not series:
+        return ""
+    vals = [v for _, _, pts in series for _, v, _ in pts]
+    speeds = sorted({sp for _, _, pts in series for sp, _, _ in pts})
+    yt = nice_ticks(min(0, min(vals)), max(vals))
+    y0, y1 = yt[0], yt[-1]
+    xs0, xs1 = speeds[0], speeds[-1]
+    X = lambda v: ml + (v - xs0) / ((xs1 - xs0) or 1) * pw
+    Y = lambda v: mt + ph - (v - y0) / ((y1 - y0) or 1) * ph
+    g = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="{angle:g} degrees: {html.escape(unit)} versus speed per run">']
+    for t in yt:
+        g.append(f'<line class="grid" x1="{ml}" x2="{ml + pw}" y1="{Y(t):.1f}" y2="{Y(t):.1f}"/>'
+                 f'<text class="tick" x="{ml - 8}" y="{Y(t) + 4:.1f}" text-anchor="end">{t:g}</text>')
+    g.append(f'<line class="axis" x1="{ml}" x2="{ml + pw}" y1="{mt + ph}" y2="{mt + ph}"/>')
+    for t in nice_ticks(xs0, xs1, 8):
+        if xs0 <= t <= xs1:
+            g.append(f'<text class="tick" x="{X(t):.1f}" y="{mt + ph + 18}" text-anchor="middle">{t:g}</text>')
+    g.append(f'<text class="axtitle" x="{ml + pw / 2}" y="{H - 6}" text-anchor="middle">speed (mm/s)</text>')
+    g.append(f'<text class="axtitle" x="14" y="{mt + ph / 2}" transform="rotate(-90 14 {mt + ph / 2})" text-anchor="middle">{html.escape(unit)}</text>')
+    ends = []
+    for i, label, pts in series:
+        cls = f"s{i % 8}"
+        d = " ".join(f"{'M' if j == 0 else 'L'}{X(sp):.1f},{Y(v):.1f}" for j, (sp, v, _) in enumerate(pts))
+        g.append(f'<path class="line {cls}" d="{d}"/>')
+        for sp, v, r in pts:
+            t = tip([f"{label}", f"{angle:g}° at {sp:g} mm/s: {v:g} {unit}",
+                     f"motor A {r['motor_a']:g} · B {r['motor_b']:g} mm/s"])
+            g.append(f'<circle class="hit" cx="{X(sp):.1f}" cy="{Y(v):.1f}" r="7" data-tip="{t}"/>')
+        ends.append([Y(pts[-1][1]), label, cls])
+    ends.sort()
+    for j in range(1, len(ends)):
+        ends[j][0] = max(ends[j][0], ends[j - 1][0] + 13)
+    if len(series) <= 4:
+        for y, lab, cls in ends:
+            g.append(f'<text class="endlab" x="{ml + pw + 8}" y="{y + 4:.1f}">{html.escape(lab[:16])}</text>'
+                     f'<rect class="sw {cls}" x="{ml + pw + 2}" y="{y - 1:.1f}" width="4" height="2"/>')
+    g.append("</svg>")
+    return "".join(g)
+
+
+def ratio_stats(base, other, key, angles=None):
+    """Median and range of other/base over the (angle, speed) points both runs have."""
+    b = {(r["angle"], r["speed"]): r[key] for r in base if r[key]}
+    ratios = sorted(r[key] / b[(r["angle"], r["speed"])] for r in other
+                    if r[key] and (r["angle"], r["speed"]) in b and (angles is None or r["angle"] in angles))
+    if not ratios:
+        return None
+    q = lambda p: ratios[min(len(ratios) - 1, int(p * (len(ratios) - 1) + 0.5))]
+    return {"n": len(ratios), "median": q(0.5), "p10": q(0.1), "p90": q(0.9)}
+
+
+def cmd_compare(args):
+    runs = []
+    labels = [x.strip() for x in args.labels.split(",")] if args.labels else []
+    for i, folder in enumerate(args.folders):
+        session, rows = load_run(folder)
+        label = labels[i] if i < len(labels) and labels[i] else \
+            session.get("driver", {}).get("label") or session["run_id"]
+        runs.append({"folder": folder, "session": session, "rows": rows, "label": label})
+    key, unit = ("dba", "dB(A)") if args.sound else ("vib_rms", "mm/s²")
+    if not all(any(r[key] is not None for r in run["rows"]) for run in runs):
+        sys.exit(f"Not every run has '{key}' data.")
+    angles = sorted({r["angle"] for run in runs for r in run["rows"] if r[key] is not None})
+    base = runs[0]
+
+    # ---- summary table: each run relative to the first, on shared points
+    groups = [("all angles", None)] + [(n, set(a)) for n, a in GROUPS if all(x in angles for x in a)]
+    head = "".join(f"<th>{html.escape(n)}</th>" for n, _ in groups)
+    trs = []
+    print(f"\nRelative to '{base['label']}' (median of {unit} ratios on shared points, 10–90 % range):")
+    for run in runs:
+        s = run["session"]
+        cells = []
+        line = []
+        for n, angs in groups:
+            st = ratio_stats(base["rows"], run["rows"], key, angs)
+            if st is None:
+                cells.append("<td>–</td>")
+                continue
+            pct = (st["median"] - 1) * 100
+            cells.append(f'<td><b>{pct:+.0f} %</b> <span class=dim>({(st["p10"] - 1) * 100:+.0f}…{(st["p90"] - 1) * 100:+.0f})</span></td>')
+            line.append(f"{n} {pct:+.0f} %")
+        info = f"{s['run_id']} · accel {s['accel']:.0f}"
+        trs.append(f'<tr><td><span class="lg"><i class="s{runs.index(run) % 8}"></i></span>{html.escape(run["label"])}'
+                   f'<br><span class=dim>{html.escape(info)}</span></td>{"".join(cells)}</tr>')
+        print(f"  {run['label']:<40} " + ", ".join(line))
+    table = f"<table class=cmp><thead><tr><th>run</th>{head}</tr></thead><tbody>{''.join(trs)}</tbody></table>"
+    accels = {round(r["session"]["accel"]) for r in runs}
+    warn = ("" if len(accels) == 1 else
+            f"<p><b>Note:</b> the runs used different accelerations ({', '.join(map(str, sorted(accels)))} mm/s²); "
+            "earlier repeats read about 11–16 % higher at 5000 than at 3000.</p>")
+    legend = "".join(f'<span class="lg"><i class="s{i % 8}"></i>{html.escape(r["label"])}</span>' for i, r in enumerate(runs))
+    charts = "".join(f"<h3>{a:g}°</h3>" + compare_chart([(r["label"], r["rows"]) for r in runs], key, unit, a)
+                     for a in angles)
+    content = f"""<h1>Vibration sweep comparison</h1>
+<p class="dim">{len(runs)} runs, {unit} during cruise, lower is better. Each run is compared with the first one
+(“{html.escape(base['label'])}”) on the angle × speed points both have. Repeats of the same settings differed by
+up to about ±20 % per point, with a median near 0 %, so look at the median and at whole stretches of a curve,
+not at single points.</p>
+<section><h2>Change against “{html.escape(base['label'])}”</h2>{warn}{table}</section>
+<section><h2>By angle</h2><div class="legend">{legend}</div>{charts}</section>"""
+    out = args.out or "comparison.html"
+    with open(out, "w") as f:
+        f.write(html_page("Vibration sweep comparison", content))
+    print(f"\nReport: {os.path.abspath(out)}")
 
 
 # --------------------------------------------------------------------------- CLI
@@ -916,6 +1155,8 @@ def main():
     r.add_argument("--samplerate", type=int, help="audio sample rate (default: device default)")
     r.add_argument("--cal-db", type=float, default=0.0, help="dB offset to turn mic dBFS into dB SPL")
     r.add_argument("--guard", type=float, default=0.04, help="seconds trimmed from each cruise window (default %(default)s)")
+    r.add_argument("--driver", help="A/B driver settings for this run only: stealthchop, spreadcycle, "
+                   "current=<A>, interpolate=0|1 (comma separated); restored afterwards")
     r.add_argument("--home", action="store_true", help="run G28 first if the printer is not homed")
     r.add_argument("--out", help="output folder (default sweeps/<timestamp>)")
     r.add_argument("--dry-run", action="store_true", help="show the plan only, move nothing")
@@ -927,6 +1168,13 @@ def main():
     a.add_argument("--guard", type=float, default=0.04)
     a.add_argument("--cal-db", type=float, default=0.0)
     a.set_defaults(func=lambda x: analyze(x.folder, x.guard, x.cal_db))
+
+    c = sub.add_parser("compare", help="compare finished sweeps, e.g. driver settings, in one report")
+    c.add_argument("folders", nargs="+", help="sweep folders; the first one is the reference")
+    c.add_argument("--labels", help="comma separated names for the runs (default: driver settings or run id)")
+    c.add_argument("--sound", action="store_true", help="compare the microphone level instead of vibration")
+    c.add_argument("--out", help="output HTML file (default comparison.html)")
+    c.set_defaults(func=cmd_compare)
 
     d = sub.add_parser("devices", help="list audio input devices")
     d.set_defaults(func=cmd_devices)
