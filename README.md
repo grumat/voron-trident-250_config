@@ -40,6 +40,7 @@ being considered, not necessarily when it was installed.
 | Jan 2026 | DragonBurner toolhead with a TZE3 mount; NanoPC-T4 host |
 | Feb 2026 | FYSETC UCAN adapter and H36 Combo toolhead board on CAN; inductive Z probe benchmark |
 | Mar 2026 | Mechanical review; latest input shaper run |
+| Sep–Oct 2026 | Tried 1.8° A/B steppers and reverted to the 0.9° motors: louder, with no visible VFA improvement; input shaper recalibrated |
 | Dec 2026 | Vibration sweep and speed profiles derived from it |
 
 The `backup/module/` folder still holds configs from earlier stages: extruder
