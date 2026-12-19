@@ -185,12 +185,18 @@ def parse_driver_spec(spec: str | None) -> dict:
         k = k.lower()
         if k in ("stealthchop", "spreadcycle") and not v:
             out["mode"] = k
+        elif k == "stealthchop" and v:
+            out["mode"] = "hybrid"
+            out["threshold"] = float(v)
+            if out["threshold"] <= 0:
+                sys.exit("--driver stealthchop=<v>: v must be a motor speed above 0 mm/s")
         elif k == "current" and v:
             out["current"] = float(v)
         elif k in ("interpolate", "intpol") and v in ("0", "1"):
             out["interpolate"] = int(v)
         else:
-            sys.exit(f"--driver: cannot read '{tok}'. Use stealthchop, spreadcycle, current=<A>, interpolate=0|1")
+            sys.exit(f"--driver: cannot read '{tok}'. Use stealthchop, stealthchop=<mm/s>, spreadcycle, "
+                     "current=<A>, interpolate=0|1")
     return out
 
 
@@ -209,9 +215,11 @@ def driver_gcode(cfg: dict, want: dict) -> tuple[str, str]:
         if "mode" in want:
             # Klipper: StealthChop is on below the tpwmthrs speed (en_spreadcycle=0); 0xfffff = never.
             thr = c["stealthchop_threshold"]
-            if want["mode"] == "stealthchop":
+            if want["mode"] in ("stealthchop", "hybrid"):
+                # VELOCITY is the stepper's own speed, i.e. motor A/B speed, not print speed
+                v = want.get("threshold", 999999)
                 apply += [f"SET_TMC_FIELD STEPPER={st} FIELD=en_spreadcycle VALUE=0",
-                          f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VELOCITY=999999"]
+                          f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VELOCITY={v:g}"]
             else:
                 apply.append(f"SET_TMC_FIELD STEPPER={st} FIELD=tpwmthrs VALUE=1048575")
             if thr is None:
@@ -227,7 +235,7 @@ def driver_gcode(cfg: dict, want: dict) -> tuple[str, str]:
 def driver_label(cfg: dict, want: dict) -> str:
     c = cfg["stepper_x"]
     thr = c.get("stealthchop_threshold")
-    mode = want.get("mode") or ("spreadcycle" if thr is None or float(thr) <= 0 else
+    mode = (f"stealthchop<{want['threshold']:g}" if want.get("mode") == "hybrid" else want.get("mode")) or ("spreadcycle" if thr is None or float(thr) <= 0 else
                                 "stealthchop" if float(thr) >= 9999 else f"stealthchop<{float(thr):g}")
     ip = want.get("interpolate", None)
     ip = bool(c.get("interpolate")) if ip is None else bool(ip)
@@ -1155,7 +1163,8 @@ def main():
     r.add_argument("--samplerate", type=int, help="audio sample rate (default: device default)")
     r.add_argument("--cal-db", type=float, default=0.0, help="dB offset to turn mic dBFS into dB SPL")
     r.add_argument("--guard", type=float, default=0.04, help="seconds trimmed from each cruise window (default %(default)s)")
-    r.add_argument("--driver", help="A/B driver settings for this run only: stealthchop, spreadcycle, "
+    r.add_argument("--driver", help="A/B driver settings for this run only: stealthchop, stealthchop=<motor mm/s> "
+                   "(StealthChop below that motor speed, SpreadCycle above), spreadcycle, "
                    "current=<A>, interpolate=0|1 (comma separated); restored afterwards")
     r.add_argument("--home", action="store_true", help="run G28 first if the printer is not homed")
     r.add_argument("--out", help="output folder (default sweeps/<timestamp>)")
