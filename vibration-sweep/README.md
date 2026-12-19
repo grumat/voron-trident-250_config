@@ -1,0 +1,130 @@
+# Voron vibration sweep
+
+Maps toolhead vibration against **print direction × speed** on a Klipper CoreXY
+printer, so you can pick printing speeds that are low in VFAs and low in noise.
+
+For every angle/speed combination the toolhead runs back and forth along that
+direction while the ADXL345 on the toolhead board records. Only the
+**constant-speed part** of each pass is scored. The acceleration and reversal
+shocks are cut out, because VFAs show up during cruise.
+
+Set up for the Trident at `192.168.0.20`: ADXL345 on the H36 Combo over CAN,
+0.9° motors (400 full steps), `max_velocity` 300, `max_accel` 3000. The script
+reads all of this from Klipper, so nothing needs to be configured.
+
+## One-time setup (Mac)
+
+```bash
+cd vibration-sweep   # this folder
+python3 -m venv .venv
+.venv/bin/pip install numpy
+```
+
+Check that the accelerometer files can be copied without a password. Your
+`~/.ssh/config` already uses the user `klipper` for this address:
+
+```bash
+ssh -o BatchMode=yes 192.168.0.20 'echo ok as $(whoami)'
+```
+
+## Before each run
+
+- Let the hotend cool below ~45 °C so the hotend fan stays off. It shakes the toolhead.
+- Turn off the part-cooling fan and, if you can, the Nevermore and other fans.
+- Home the printer, or add `--home`. Z tilt is not needed: the script only lifts Z
+  to 20 mm and then moves in X/Y.
+
+## Run
+
+Preview the plan first. Nothing moves:
+
+```bash
+.venv/bin/python voron_vibration_sweep.py run --host 192.168.0.20 --dry-run
+```
+
+Real sweep (about 5 minutes; it asks for Enter before moving):
+
+```bash
+.venv/bin/python voron_vibration_sweep.py run --host 192.168.0.20
+```
+
+Result folder: `sweeps/<date_time>/` with `report.html` (charts plus
+recommendations), `results.csv`, the raw accelerometer CSVs and `session.json`.
+The velocity and acceleration limits are set back to your config at the end,
+even after Ctrl-C.
+
+Useful options:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--angles 0,45,90,135` or `0:170:10` | 0,30,45,60,90 | list or range; 135° runs motor B alone, 45° motor A alone |
+| `--speeds 20:300:10` or `20:160:6%` | 50 to max_velocity, step 25 | fixed step, or a percentage step (rounded to whole mm/s) for resonances |
+| `--accel 5000` | printer max_accel | use the accel you actually print with |
+| `--length 150` | 150 mm | longer path = more cruise time at high speed |
+| `--cruise-time 2` | 2 s | constant-speed seconds measured per point |
+| `--mic` | off | also record sound with the Mac's microphone (needs `pip install sounddevice`) |
+
+Re-analyse a finished run, for example with a different guard time:
+
+```bash
+.venv/bin/python voron_vibration_sweep.py analyze sweeps/<folder> --guard 0.08
+```
+
+## Reading the report
+
+- **Walls (0°/90°)** and **Surfaces / solid infill (45°/135°)**: speeds ranked by
+  the worse of the two angles, matching how OrcaSlicer applies one speed per feature.
+- **Best speeds in every direction**: ranked by the *worst* angle; use it for
+  features that run in all directions (small perimeters, gap fill, overhangs, curves).
+- **Lowest per angle**: useful if you only care about, say, perimeters along X/Y.
+- Hover over a point to see the motor A/B speeds and their **full-step frequency**.
+  Peaks at the same step frequency across different angles point to motor/driver
+  resonance (mid-band resonance) rather than the frame.
+- CoreXY: motor A = X+Y, motor B = X−Y. At 0° and 90° both motors run at
+  speed v; at 45° motor A runs at 1.41·v and B stands still.
+
+## Results so far (December 2026)
+
+Runs in `sweeps/` (the folder name is the start time):
+
+| Run | Angles | Speeds | Accel | Purpose |
+|---|---|---|---|---|
+| `20261219_005444` | 0/45/90/135 | 20–300, step 10 | 3000 | first full map |
+| `20261219_012432` | 0/45/90/135 | 150–300, step 10 | 5000 | inner walls / infill accel |
+| `20261219_013104` | 0/45/90/135 | 20–160, step 6 % | 3000 | fine low-speed map |
+
+Main finding: **one motor resonance at ~54 mm/s motor speed (540 Hz full-step) and
+its harmonic at ~108 mm/s.** Walls hit it at 54 and 108 mm/s, diagonals at 38 and
+76 mm/s (one motor runs 1.41× faster). Keep each motor out of ~50–58 and
+~104–115 mm/s. The 5000 run differs from the 3000 run by up to ~40 % at high
+speed, so a repeat run is still needed to separate accel effects from scatter.
+
+Profiles derived from the data are in `orca-profiles/` (copies of the OrcaSlicer
+user files; earlier states in `profile-backups/`):
+
+- `0.20mm Claude @Voron`: outer/inner wall 200, top surface 130, solid infill 220,
+  small perimeters / small support perimeters / gap fill 86, overhangs 86/72/30/20,
+  bridges 22, internal bridges 30, first layer 45, first-layer infill 64.
+- `0.20mm Claude Organic @Voron`: same for now; all-direction values pending an
+  18-angle sweep (`--angles 0:170:10`).
+- Machine profile: resonance avoidance window 46–64 mm/s (was 60–70).
+
+## Things to try once you have a baseline
+
+Re-run the sweep after each change and compare the reports:
+
+- TMC driver current, interpolation, and StealthChop vs SpreadCycle on the A/B motors
+- `klipper_tmc_autotune`
+- belt tension (compare the 45° and 135° results: each loads one belt path)
+
+## Notes
+
+- Motion uses `SET_VELOCITY_LIMIT … MINIMUM_CRUISE_RATIO=0` during the sweep so
+  each pass is a clean trapezoid that can be timed exactly from Klipper's print
+  clock. Your config values are restored afterwards.
+- If segments show `partial_data` or `no_accel_samples`, the accelerometer
+  stream dropped samples. On CAN, a bus bitrate of 1000000 is recommended for
+  accelerometer streaming.
+- Accelerometer files are written by Klipper to `/tmp` on the Pi as
+  `adxl345-nswXXXXXX_*.csv` and copied with `scp` at the end. If the copy fails,
+  the script prints the exact `scp` and `analyze` commands to run by hand.

@@ -1,0 +1,35 @@
+{
+	"from": "User",
+	"inherits": "Voron Trident 250 0.4 nozzle",
+	"machine_max_acceleration_extruding": [
+		"10000",
+		"20000"
+	],
+	"machine_max_acceleration_x": [
+		"12000",
+		"20000"
+	],
+	"machine_max_acceleration_y": [
+		"12000",
+		"20000"
+	],
+	"machine_start_gcode": "PRINT_START EXTRUDER=[nozzle_temperature_initial_layer] BED=[bed_temperature_initial_layer_single] Chamber=[chamber_temperature] PRINT_MIN={first_layer_print_min[0]},{first_layer_print_min[1]} PRINT_MAX={first_layer_print_max[0]},{first_layer_print_max[1]}",
+	"max_resonance_avoidance_speed": "70",
+	"min_resonance_avoidance_speed": "60",
+	"name": "Voron Trident 250 0.4 nozzle - DragonBurner",
+	"print_host": "192.168.0.20",
+	"printable_height": "240",
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_notes": "0.9 Stepper VFA Quality (L2R):\n  30  |\n  40  |__\n  50   __|\n  60  |\n  70  |____\n  80      __|\n  90      |\n100      |\n110       |\n120      |\n130      |__\n140           |\n150           |__\n160                |\n170                |\n180                |\n190                |\n200                |\n",
+	"printer_settings_id": "Voron Trident 250 0.4 nozzle - DragonBurner",
+	"resonance_avoidance": "1",
+	"retraction_length": [
+		"0.5"
+	],
+	"version": "2.3.0.3"
+}
