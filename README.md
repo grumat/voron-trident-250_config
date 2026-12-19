@@ -1,6 +1,7 @@
 # voron-trident-250_config
 
-Configuration backup, documentation and measurements for my Voron Trident 250.
+Configuration backup, documentation and measurements for my Voron Trident 250,
+built from a CopyMaster3D Trident 250 kit.
 
 ## The printer
 
@@ -8,9 +9,10 @@ Configuration backup, documentation and measurements for my Voron Trident 250.
 - **Host:** NanoPC-T4 running Armbian, Klipper, Moonraker and Fluidd
 - **Mainboard:** BTT Octopus (STM32F446)
 - **Toolhead:** DragonBurner with an HGX-Lite extruder, TZE3 v3 hotend and a
-  Fysetc H36 Combo toolhead board (ADXL345 on board)
+  Fysetc H36 Combo toolhead board (ADXL345 on board). The TZE3 uses one-piece
+  nozzles with the heat break built in, so a nozzle swaps quickly as a single part.
 - **CAN bus:** mainboard and toolhead board both on `can0`, through a UCAN adapter
-- **Homing:** sensorless X/Y; Z homes on the probe
+- **Homing:** sensorless X/Y (replaced Hall-effect endstops); Z homes on the probe
 
 ## Contents
 
@@ -23,10 +25,67 @@ Configuration backup, documentation and measurements for my Voron Trident 250.
 | [`input-shaper/`](input-shaper/) | Resonance measurements by date (`calibration_data_<axis>_<date>.csv/png`) and `Results.txt` with Klipper's recommendations |
 | [`vibration-sweep/`](vibration-sweep/) | Toolhead vibration mapped against print direction × speed with the ADXL345, used to pick quiet, VFA-free speeds; includes all sweep data, the derived OrcaSlicer profiles and an A/B test part |
 
+## Build history
+
+Reconstructed from my research folders and this repo's history. Dates before
+November 2025 are when material was collected, which is roughly when a part was
+being considered, not necessarily when it was installed.
+
+| When | Stage |
+|---|---|
+| 2024 | Planning: Stealthburner, Mellow Fly-UTOR umbilical board, Mellow SB2040 v3, Stealthburner mount for the TZ-E3 v2 hotend |
+| Jul–Aug 2025 | Build from the CopyMaster3D Trident 250 kit; OrcaSlicer, KAMP and the LCD menu set up |
+| Aug–Oct 2025 | Toolhead experiments: BTT EBB36, Afterburner, Voron SB PCB, Mellow SHT36 v3, MiniSB extruder mounts; Mini Stealth evaluated but never built; umbilical connections over USB, CAN and RS232 |
+| Nov 2025 | First input shaper measurement |
+| Jan 2026 | DragonBurner toolhead with a TZE3 mount; NanoPC-T4 host |
+| Feb 2026 | FYSETC UCAN adapter and H36 Combo toolhead board on CAN; inductive Z probe benchmark |
+| Mar 2026 | Mechanical review; latest input shaper run |
+| Dec 2026 | Vibration sweep and speed profiles derived from it |
+
+The `backup/module/` folder still holds configs from earlier stages: extruder
+control for the Octopus, SHT36 and H36; Volcano, Rapido, TZ v4 and TZE3 v3 hotends;
+Stealthburner LEDs; Z switch and Z probe endstops; sensor and sensorless homing.
+X/Y first homed on Hall-effect endstops (`homing-sensor.cfg`), later replaced by
+sensorless homing. The chamber also got a Voron Daylight light bar (`caselight.cfg`).
+
+The Stealthburner was the only toolhead that deformed in use. It looks great but
+its thermal design is poor: "bonito e ordinário", as we say in Portuguese. The
+DragonBurner replaced it and won over the Mini Stealth by its simplicity. The
+toolhead is printed in Spectrum PET-G Matt, chosen for its colours. It doesn't
+reach the 100 °C of Spectrum's PETG HT, but its datasheet (Vicat 85 °C, HDT 80/70 °C)
+beats other brands. Its weak point is layer adhesion, even at the hotend's maximum
+temperature, after baking the parts on the bed for 1.5 h, and with a coat of
+superglue. The DragonBurner's fan ducts have thin walls, which hold up in most
+filaments but not in this one.
+
+The Rapido was the worst part I tested: an expensive hotend that went into a
+drawer for good. Its config is kept only as a record. The TZ v4 worked well,
+but its Bambu-style screw mounting doesn't hold in a PETG-printed toolhead; it
+would likely need stiffer ABS parts, which I can't print at home since I only
+use non-toxic filaments.
+
+Of the umbilical links I tried, the H36 Combo's RS232 serial link was the worst:
+its noise rejection was poor, the toolhead board mostly failed to be detected at
+boot, and when it was, the connection dropped mid-print. USB, the "modern"
+option, was rejected too: any interference makes the device re-enumerate, the USB
+handshake interrupts the link, and Klipper's real-time communication stops the
+print at once. CAN through the UCAN adapter replaced both.
+
+CAN works well, with one weak spot that every umbilical link shares: Z homing
+and probing. The inductive probe is read by the toolhead board while the Octopus
+drives the Z steppers, so every probe trigger has to be synchronized between two
+controllers over the link. Any link can add enough time skew to exceed Klipper's
+limits, so this occasionally fails; with CAN the error rate is acceptable but not
+zero. The ideal umbilical would add two or three wires so the probe connects
+directly to the Octopus, keeping the trigger and the steppers on one controller.
+
 ## Key results
 
-- **Input shaper** (latest run, 2026-03-06): X mzv @ 70.6 Hz, Y mzv @ 49.8 Hz.
-  Y limits acceleration to about 7300 mm/s².
+- **Input shaper** (in use since 2026-10-01): X mzv @ 63.6 Hz, Y mzv @ 45.6 Hz.
+  The raw data of that calibration isn't in `input-shaper/`; the latest run there
+  (2026-03-06: X 70.6 Hz, Y 49.8 Hz) limits acceleration to about 7300 mm/s², set by Y.
+- **A/B steppers** (since 2026-09-28): 16 microsteps with interpolation, SpreadCycle
+  (`stealthchop_threshold = 0`), 1.4 A. The vibration sweep was measured with these.
 - **Motor resonance** (vibration sweep, 2026-12): the A/B motors resonate at about
   **54 mm/s motor speed** (540 Hz full-step) and its harmonic at about **108 mm/s**.
   On CoreXY each motor runs at 1× (along X/Y) to 1.41× (diagonals) the print speed,
