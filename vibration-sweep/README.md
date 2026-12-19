@@ -63,6 +63,15 @@ Useful options:
 | `--length 150` | 150 mm | longer path = more cruise time at high speed |
 | `--cruise-time 2` | 2 s | constant-speed seconds measured per point |
 | `--mic` | off | also record sound with the Mac's microphone (needs `pip install sounddevice`) |
+| `--driver=stealthchop` | config | A/B driver settings for this run only: `stealthchop`, `stealthchop=<motor mm/s>` (hybrid), `spreadcycle`, `current=<A>`, `interpolate=0\|1`, comma separated; restored afterwards |
+
+In zsh, write `--driver=<value>` with `=` when it comes from a shell variable.
+
+Compare finished runs in one report (the first folder is the reference):
+
+```bash
+.venv/bin/python voron_vibration_sweep.py compare sweeps/<a> sweeps/<b> --labels "Baseline,StealthChop" --out comparisons/<name>.html
+```
 
 Re-analyse a finished run, for example with a different guard time:
 
@@ -94,6 +103,9 @@ Runs in `sweeps/` (the folder name is the start time):
 | `20261219_013104` | 0/45/90/135 | 20–160, step 6 % | 3000 | fine low-speed map |
 | `20261219_110218` | 0–170, step 10 | 22, 32, 46, 72, 86, 190, 210 | 6500 | all directions (organic shapes) |
 | `20261219_112105` | 0/45/90/135 | 150–300, step 10 | 3000 | repeat of the first map |
+| `20261219_201811` … `221308` | 0/45/90/135 | 20–160, step 6 % | 3000 | driver comparison: baseline, StealthChop, 1.3 A, no interpolation, baseline |
+| `20261219_224047`, `230033` | 0/45/90/135 | 20–160, step 6 % | 3000 | baseline and hybrid (StealthChop below 110 mm/s) |
+| `20261219_232710`, `20261220_000228` | 0/45/90/135 | 150–300, step 10 | 3000 | baseline and hybrid at profile speeds |
 
 Main finding: **one motor resonance at ~54 mm/s motor speed (540 Hz full-step) and
 its harmonic at ~108 mm/s.** Walls hit it at 54 and 108 mm/s, diagonals at 38 and
@@ -117,11 +129,36 @@ user files; earlier states in `profile-backups/`):
   quieter of the two fast speeds measured at all 18 angles).
 - Machine profile: resonance avoidance window 46–64 mm/s (was 60–70).
 
+### A/B driver settings
+
+Reports in `comparisons/`. Each variant was set only for its run (`--driver`), with
+baselines in the same session, since readings differ more between days (+27 % on
+walls) than within one evening (±5–10 %). Starting point: 16 microsteps with
+interpolation, SpreadCycle, 1.4 A.
+
+| Variant | Vibration vs SpreadCycle | Verdict |
+|---|---|---|
+| 1.3 A instead of 1.4 A | ±0 % (peaks 10–20 % lower, within the scatter) | no real difference |
+| No interpolation | +7 % (session drift was +5 %) | no real difference; keep interpolation |
+| StealthChop | −12 % median, but see below | not usable at print speeds |
+| Hybrid, StealthChop below 110 mm/s | −18 % at 20–160 mm/s, **+39 %** at 150–300 mm/s | not worth it |
+
+StealthChop removes the motor resonance: at 54 mm/s it drops by about 75 %, at
+108 mm/s by 35–65 %. But by motor speed it adds a bump at 115–130 mm/s and gets
+5–10× worse above about 150 mm/s. The hybrid keeps the low-speed gain and loses the
+bump, but at wall and infill speeds it still vibrates more than plain SpreadCycle
+(0° about 2.5×, up to 6600 mm/s² at 210–220 mm/s), even though the drivers should
+be in SpreadCycle there. Walls and infill are most of the print time and where wall
+VFAs come from, so **the drivers stay on SpreadCycle** and the profiles keep the
+speeds out of the resonances (`comparisons/20261219_drivers.html`,
+`20261219_hybrid.html`, `20261220_hybrid_fast.html`).
+
 ## Things to try once you have a baseline
 
 Re-run the sweep after each change and compare the reports:
 
-- TMC driver current, interpolation, and StealthChop vs SpreadCycle on the A/B motors
+- the August driver setup: 32 microsteps without interpolation (needs a
+  `stepper.cfg` edit and a Klipper restart; can't be set with `--driver`)
 - `klipper_tmc_autotune`
 - belt tension (compare the 45° and 135° results: each loads one belt path)
 

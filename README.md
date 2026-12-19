@@ -92,3 +92,7 @@ directly to the Octopus, keeping the trigger and the steppers on one controller.
   On CoreXY each motor runs at 1× (along X/Y) to 1.41× (diagonals) the print speed,
   so walls hit it at 54/108 mm/s and diagonals at 38/76 mm/s. Details and speed
   recommendations in [`vibration-sweep/README.md`](vibration-sweep/README.md).
+- **Driver settings** (2026-12-19/20): StealthChop removes most of that resonance at
+  low speed but vibrates far more at wall and infill speeds; a hybrid (StealthChop
+  below 110 mm/s) still adds 39 % at 150–300 mm/s. 1.3 A and disabling interpolation
+  make no real difference. The drivers stay on SpreadCycle.
