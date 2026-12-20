@@ -95,4 +95,5 @@ directly to the Octopus, keeping the trigger and the steppers on one controller.
 - **Driver settings** (2026-12-19/20): StealthChop removes most of that resonance at
   low speed but vibrates far more at wall and infill speeds; a hybrid (StealthChop
   below 110 mm/s) still adds 39 % at 150–300 mm/s. 1.3 A and disabling interpolation
-  make no real difference. The drivers stay on SpreadCycle.
+  make no real difference, nor do the SpreadCycle chopper settings (TOFF, HSTRT, HEND,
+  TBL varied one at a time). The drivers stay on SpreadCycle with Klipper's defaults.

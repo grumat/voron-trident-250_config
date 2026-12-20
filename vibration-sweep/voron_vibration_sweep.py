@@ -159,6 +159,10 @@ def test_limits_gcode(info: dict, velocity: float, accel: float) -> str:
 
 # --------------------------------------------------------------------------- A/B stepper drivers
 AB_STEPPERS = ("stepper_x", "stepper_y")
+# SpreadCycle chopper fields, raw register values as in Klipper's driver_<FIELD> options:
+# toff 1..15 (0 would switch the driver off), hstrt 0..7 (= 1..8), hend 0..15 (= -3..12), tbl 0..3
+CHOPPER_FIELDS = {"toff": (1, 15), "hstrt": (0, 7), "hend": (0, 15), "tbl": (0, 3)}
+CHOPPER_DEFAULTS = {"toff": 3, "hstrt": 5, "hend": 0, "tbl": 2}  # Klipper's defaults for TMC2208/2209
 
 
 def driver_config(settings: dict) -> dict:
@@ -171,7 +175,8 @@ def driver_config(settings: dict) -> dict:
                    "microsteps": settings.get(st, {}).get("microsteps"),
                    "run_current": tmc.get("run_current"),
                    "interpolate": tmc.get("interpolate"),
-                   "stealthchop_threshold": tmc.get("stealthchop_threshold")}
+                   "stealthchop_threshold": tmc.get("stealthchop_threshold"),
+                   **{f: tmc.get(f"driver_{f}", CHOPPER_DEFAULTS[f]) for f in CHOPPER_FIELDS}}
     return out
 
 
@@ -194,9 +199,14 @@ def parse_driver_spec(spec: str | None) -> dict:
             out["current"] = float(v)
         elif k in ("interpolate", "intpol") and v in ("0", "1"):
             out["interpolate"] = int(v)
+        elif k in CHOPPER_FIELDS and v.isdigit():
+            lo, hi = CHOPPER_FIELDS[k]
+            if not lo <= int(v) <= hi:
+                sys.exit(f"--driver: {k} must be {lo}..{hi} (raw register value)")
+            out[k] = int(v)
         else:
             sys.exit(f"--driver: cannot read '{tok}'. Use stealthchop, stealthchop=<mm/s>, spreadcycle, "
-                     "current=<A>, interpolate=0|1")
+                     "current=<A>, interpolate=0|1, toff=, hstrt=, hend=, tbl=")
     return out
 
 
@@ -206,6 +216,14 @@ def driver_gcode(cfg: dict, want: dict) -> tuple[str, str]:
     apply, restore = [], []
     for st in AB_STEPPERS:
         c = cfg[st]
+        hs = want.get("hstrt", c.get("hstrt", 5))
+        he = want.get("hend", c.get("hend", 0))
+        if hs + he > 18:  # datasheet: HSTRT + HEND <= 16 in real values (hstrt+1, hend-3)
+            sys.exit(f"--driver: hstrt {hs} + hend {he} is too high (raw sum must be at most 18)")
+        for f in CHOPPER_FIELDS:
+            if f in want:
+                apply.append(f"SET_TMC_FIELD STEPPER={st} FIELD={f} VALUE={want[f]}")
+                restore.append(f"SET_TMC_FIELD STEPPER={st} FIELD={f} VALUE={c.get(f, CHOPPER_DEFAULTS[f])}")
         if "current" in want:
             apply.append(f"SET_TMC_CURRENT STEPPER={st} CURRENT={want['current']:g}")
             restore.append(f"SET_TMC_CURRENT STEPPER={st} CURRENT={c['run_current']:g}")
@@ -240,7 +258,10 @@ def driver_label(cfg: dict, want: dict) -> str:
     ip = want.get("interpolate", None)
     ip = bool(c.get("interpolate")) if ip is None else bool(ip)
     cur = want.get("current", c.get("run_current"))
-    return f"{c.get('microsteps')} µsteps{' +interp' if ip else ''}, {mode}, {cur:g} A"
+    chop = ""
+    if any(f in want for f in CHOPPER_FIELDS):
+        chop = ", " + " ".join(f"{f} {want.get(f, c.get(f, CHOPPER_DEFAULTS[f]))}" for f in CHOPPER_FIELDS)
+    return f"{c.get('microsteps')} µsteps{' +interp' if ip else ''}, {mode}, {cur:g} A{chop}"
 
 
 # --------------------------------------------------------------------------- planning
@@ -1165,6 +1186,7 @@ def main():
     r.add_argument("--guard", type=float, default=0.04, help="seconds trimmed from each cruise window (default %(default)s)")
     r.add_argument("--driver", help="A/B driver settings for this run only: stealthchop, stealthchop=<motor mm/s> "
                    "(StealthChop below that motor speed, SpreadCycle above), spreadcycle, "
+                   "toff=/hstrt=/hend=/tbl= (raw chopper values), "
                    "current=<A>, interpolate=0|1 (comma separated); restored afterwards")
     r.add_argument("--home", action="store_true", help="run G28 first if the printer is not homed")
     r.add_argument("--out", help="output folder (default sweeps/<timestamp>)")
