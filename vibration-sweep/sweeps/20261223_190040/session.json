@@ -1,0 +1,4123 @@
+{
+ "version": 1,
+ "run_id": "20261223_190040",
+ "tag": "nsw190040",
+ "created": "2026-12-23T19:00:40.789105",
+ "args": {
+  "cmd": "run",
+  "host": "192.168.0.20",
+  "api_key": null,
+  "angles": "0,45,90,135",
+  "speeds": "20:160:6%",
+  "length": 100.0,
+  "cruise_time": 2.0,
+  "accel": 3000.0,
+  "travel": 150,
+  "center": null,
+  "z": 20,
+  "settle": 0.5,
+  "chip": null,
+  "no_accel": false,
+  "ssh": null,
+  "mic": null,
+  "mic_channel": 1,
+  "samplerate": null,
+  "cal_db": 0.0,
+  "guard": 0.04,
+  "driver": null,
+  "home": true,
+  "out": null,
+  "dry_run": false,
+  "yes": true
+ },
+ "printer": {
+  "kinematics": "corexy",
+  "axis_min": [
+   -1.0,
+   -3.0,
+   -1.5
+  ],
+  "axis_max": [
+   255.0,
+   258.0,
+   246.0
+  ],
+  "position": [
+   125.0,
+   107.0,
+   -1.5
+  ],
+  "homed_axes": "xyz",
+  "max_velocity": 300.0,
+  "max_accel": 6500.0,
+  "minimum_cruise_ratio": 0.5,
+  "max_accel_to_decel": null,
+  "state": "standby",
+  "extruder_temp": 25.93,
+  "rotation_distance": 40.0,
+  "full_steps": 400,
+  "accel_chip_section": "adxl345",
+  "accel_chip": "adxl345",
+  "drivers": {
+   "stepper_x": {
+    "driver": "tmc2209",
+    "microsteps": 16,
+    "run_current": 1.4,
+    "interpolate": true,
+    "stealthchop_threshold": 0.0,
+    "toff": 3,
+    "hstrt": 5,
+    "hend": 0,
+    "tbl": 2
+   },
+   "stepper_y": {
+    "driver": "tmc2209",
+    "microsteps": 16,
+    "run_current": 1.4,
+    "interpolate": true,
+    "stealthchop_threshold": 0.0,
+    "toff": 3,
+    "hstrt": 5,
+    "hend": 0,
+    "tbl": 2
+   }
+  }
+ },
+ "accel": 3000.0,
+ "center": [
+  127.0,
+  127.5
+ ],
+ "length": 100.0,
+ "chip": "adxl345",
+ "mic": null,
+ "baseline": {
+  "accel_name": "nsw190040_base"
+ },
+ "segments": [
+  {
+   "angle": 0.0,
+   "speed": 20.0,
+   "motor_a": 20.0,
+   "motor_b": 20.0,
+   "step_hz_a": 200.0,
+   "step_hz_b": 200.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.006666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.993333333333333,
+   "T": 5.006666666666667,
+   "name": "a0_v20",
+   "accel_name": "nsw190040_a0_v20",
+   "print_time_end": 440.2645313277777,
+   "mic_end": null,
+   "wall_s": 10.794
+  },
+  {
+   "angle": 0.0,
+   "speed": 21.0,
+   "motor_a": 21.0,
+   "motor_b": 21.0,
+   "step_hz_a": 210.0,
+   "step_hz_b": 210.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.007,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.754904761904761,
+   "T": 4.7689047619047615,
+   "name": "a0_v21",
+   "accel_name": "nsw190040_a0_v21",
+   "print_time_end": 451.2164763944444,
+   "mic_end": null,
+   "wall_s": 10.349
+  },
+  {
+   "angle": 0.0,
+   "speed": 22.0,
+   "motor_a": 22.0,
+   "motor_b": 22.0,
+   "step_hz_a": 220.0,
+   "step_hz_b": 220.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.007333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.5381212121212124,
+   "T": 4.552787878787879,
+   "name": "a0_v22",
+   "accel_name": "nsw190040_a0_v22",
+   "print_time_end": 461.88019761111104,
+   "mic_end": null,
+   "wall_s": 9.925
+  },
+  {
+   "angle": 0.0,
+   "speed": 24.0,
+   "motor_a": 24.0,
+   "motor_b": 24.0,
+   "step_hz_a": 240.0,
+   "step_hz_b": 240.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.008,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.158666666666667,
+   "T": 4.174666666666667,
+   "name": "a0_v24",
+   "accel_name": "nsw190040_a0_v24",
+   "print_time_end": 471.38936894444447,
+   "mic_end": null,
+   "wall_s": 9.166
+  },
+  {
+   "angle": 0.0,
+   "speed": 25.0,
+   "motor_a": 25.0,
+   "motor_b": 25.0,
+   "step_hz_a": 250.0,
+   "step_hz_b": 250.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.008333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.9916666666666667,
+   "T": 4.008333333333334,
+   "name": "a0_v25",
+   "accel_name": "nsw190040_a0_v25",
+   "print_time_end": 481.1697722611111,
+   "mic_end": null,
+   "wall_s": 8.792
+  },
+  {
+   "angle": 0.0,
+   "speed": 27.0,
+   "motor_a": 27.0,
+   "motor_b": 27.0,
+   "step_hz_a": 270.0,
+   "step_hz_b": 270.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.009,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.694703703703704,
+   "T": 3.7127037037037036,
+   "name": "a0_v27",
+   "accel_name": "nsw190040_a0_v27",
+   "print_time_end": 489.9053748685185,
+   "mic_end": null,
+   "wall_s": 8.201
+  },
+  {
+   "angle": 0.0,
+   "speed": 28.0,
+   "motor_a": 28.0,
+   "motor_b": 28.0,
+   "step_hz_a": 280.0,
+   "step_hz_b": 280.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.009333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.562095238095238,
+   "T": 3.580761904761905,
+   "name": "a0_v28",
+   "accel_name": "nsw190040_a0_v28",
+   "print_time_end": 498.5456331333333,
+   "mic_end": null,
+   "wall_s": 7.971
+  },
+  {
+   "angle": 0.0,
+   "speed": 30.0,
+   "motor_a": 30.0,
+   "motor_b": 30.0,
+   "step_hz_a": 300.0,
+   "step_hz_b": 300.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.01,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.3233333333333333,
+   "T": 3.3433333333333333,
+   "name": "a0_v30",
+   "accel_name": "nsw190040_a0_v30",
+   "print_time_end": 506.5972397611111,
+   "mic_end": null,
+   "wall_s": 7.531
+  },
+  {
+   "angle": 0.0,
+   "speed": 32.0,
+   "motor_a": 32.0,
+   "motor_b": 32.0,
+   "step_hz_a": 320.0,
+   "step_hz_b": 320.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.010666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.114333333333333,
+   "T": 3.1356666666666664,
+   "name": "a0_v32",
+   "accel_name": "nsw190040_a0_v32",
+   "print_time_end": 514.3299407444445,
+   "mic_end": null,
+   "wall_s": 7.025
+  },
+  {
+   "angle": 0.0,
+   "speed": 34.0,
+   "motor_a": 34.0,
+   "motor_b": 34.0,
+   "step_hz_a": 340.0,
+   "step_hz_b": 340.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.011333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.929843137254902,
+   "T": 2.952509803921569,
+   "name": "a0_v34",
+   "accel_name": "nsw190040_a0_v34",
+   "print_time_end": 521.4521904055556,
+   "mic_end": null,
+   "wall_s": 6.743
+  },
+  {
+   "angle": 0.0,
+   "speed": 36.0,
+   "motor_a": 36.0,
+   "motor_b": 36.0,
+   "step_hz_a": 360.0,
+   "step_hz_b": 360.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.012,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.7657777777777777,
+   "T": 2.7897777777777777,
+   "name": "a0_v36",
+   "accel_name": "nsw190040_a0_v36",
+   "print_time_end": 528.3496555166666,
+   "mic_end": null,
+   "wall_s": 6.384
+  },
+  {
+   "angle": 0.0,
+   "speed": 38.0,
+   "motor_a": 38.0,
+   "motor_b": 38.0,
+   "step_hz_a": 380.0,
+   "step_hz_b": 380.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.012666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.618912280701754,
+   "T": 2.6442456140350874,
+   "name": "a0_v38",
+   "accel_name": "nsw190040_a0_v38",
+   "print_time_end": 535.1701170055555,
+   "mic_end": null,
+   "wall_s": 6.126
+  },
+  {
+   "angle": 0.0,
+   "speed": 40.0,
+   "motor_a": 40.0,
+   "motor_b": 40.0,
+   "step_hz_a": 400.0,
+   "step_hz_b": 400.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.013333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.486666666666667,
+   "T": 2.5133333333333336,
+   "name": "a0_v40",
+   "accel_name": "nsw190040_a0_v40",
+   "print_time_end": 541.5678378444444,
+   "mic_end": null,
+   "wall_s": 5.794
+  },
+  {
+   "angle": 0.0,
+   "speed": 43.0,
+   "motor_a": 43.0,
+   "motor_b": 43.0,
+   "step_hz_a": 430.0,
+   "step_hz_b": 430.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.014333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.311248062015504,
+   "T": 2.3399147286821704,
+   "name": "a0_v43",
+   "accel_name": "nsw190040_a0_v43",
+   "print_time_end": 547.7270309666667,
+   "mic_end": null,
+   "wall_s": 5.519
+  },
+  {
+   "angle": 0.0,
+   "speed": 45.0,
+   "motor_a": 45.0,
+   "motor_b": 45.0,
+   "step_hz_a": 450.0,
+   "step_hz_b": 450.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.015,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.207222222222222,
+   "T": 2.237222222222222,
+   "name": "a0_v45",
+   "accel_name": "nsw190040_a0_v45",
+   "print_time_end": 553.5806111166667,
+   "mic_end": null,
+   "wall_s": 5.315
+  },
+  {
+   "angle": 0.0,
+   "speed": 48.0,
+   "motor_a": 48.0,
+   "motor_b": 48.0,
+   "step_hz_a": 480.0,
+   "step_hz_b": 480.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.016,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.0673333333333335,
+   "T": 2.0993333333333335,
+   "name": "a0_v48",
+   "accel_name": "nsw190040_a0_v48",
+   "print_time_end": 559.1975205888887,
+   "mic_end": null,
+   "wall_s": 4.98
+  },
+  {
+   "angle": 0.0,
+   "speed": 51.0,
+   "motor_a": 51.0,
+   "motor_b": 51.0,
+   "step_hz_a": 510.0,
+   "step_hz_b": 510.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.017,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.9437843137254902,
+   "T": 1.9777843137254902,
+   "name": "a0_v51",
+   "accel_name": "nsw190040_a0_v51",
+   "print_time_end": 564.6014895777778,
+   "mic_end": null,
+   "wall_s": 4.755
+  },
+  {
+   "angle": 0.0,
+   "speed": 54.0,
+   "motor_a": 54.0,
+   "motor_b": 54.0,
+   "step_hz_a": 540.0,
+   "step_hz_b": 540.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.018,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.833851851851852,
+   "T": 1.869851851851852,
+   "name": "a0_v54",
+   "accel_name": "nsw190040_a0_v54",
+   "print_time_end": 570.0144190944444,
+   "mic_end": null,
+   "wall_s": 4.522
+  },
+  {
+   "angle": 0.0,
+   "speed": 57.0,
+   "motor_a": 57.0,
+   "motor_b": 57.0,
+   "step_hz_a": 570.0,
+   "step_hz_b": 570.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.019,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.7353859649122807,
+   "T": 1.7733859649122807,
+   "name": "a0_v57",
+   "accel_name": "nsw190040_a0_v57",
+   "print_time_end": 575.0143000166667,
+   "mic_end": null,
+   "wall_s": 4.354
+  },
+  {
+   "angle": 0.0,
+   "speed": 61.0,
+   "motor_a": 61.0,
+   "motor_b": 61.0,
+   "step_hz_a": 610.0,
+   "step_hz_b": 610.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.02033333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.6190109289617485,
+   "T": 1.659677595628415,
+   "name": "a0_v61",
+   "accel_name": "nsw190040_a0_v61",
+   "print_time_end": 579.4397839245904,
+   "mic_end": null,
+   "wall_s": 4.102
+  },
+  {
+   "angle": 0.0,
+   "speed": 64.0,
+   "motor_a": 64.0,
+   "motor_b": 64.0,
+   "step_hz_a": 640.0,
+   "step_hz_b": 640.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.021333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.5411666666666666,
+   "T": 1.5838333333333332,
+   "name": "a0_v64",
+   "accel_name": "nsw190040_a0_v64",
+   "print_time_end": 584.2705059333334,
+   "mic_end": null,
+   "wall_s": 3.967
+  },
+  {
+   "angle": 0.0,
+   "speed": 68.0,
+   "motor_a": 68.0,
+   "motor_b": 68.0,
+   "step_hz_a": 680.0,
+   "step_hz_b": 680.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.02266666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.4479215686274511,
+   "T": 1.4932549019607846,
+   "name": "a0_v68",
+   "accel_name": "nsw190040_a0_v68",
+   "print_time_end": 588.9438272039213,
+   "mic_end": null,
+   "wall_s": 3.752
+  },
+  {
+   "angle": 0.0,
+   "speed": 72.0,
+   "motor_a": 72.0,
+   "motor_b": 72.0,
+   "step_hz_a": 720.0,
+   "step_hz_b": 720.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.024,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.364888888888889,
+   "T": 1.412888888888889,
+   "name": "a0_v72",
+   "accel_name": "nsw190040_a0_v72",
+   "print_time_end": 593.2890398666667,
+   "mic_end": null,
+   "wall_s": 3.596
+  },
+  {
+   "angle": 0.0,
+   "speed": 76.0,
+   "motor_a": 76.0,
+   "motor_b": 76.0,
+   "step_hz_a": 760.0,
+   "step_hz_b": 760.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.025333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.2904561403508772,
+   "T": 1.3411228070175438,
+   "name": "a0_v76",
+   "accel_name": "nsw190040_a0_v76",
+   "print_time_end": 597.3112552055555,
+   "mic_end": null,
+   "wall_s": 3.49
+  },
+  {
+   "angle": 0.0,
+   "speed": 81.0,
+   "motor_a": 81.0,
+   "motor_b": 81.0,
+   "step_hz_a": 810.0,
+   "step_hz_b": 810.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.027,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.207567901234568,
+   "T": 1.261567901234568,
+   "name": "a0_v81",
+   "accel_name": "nsw190040_a0_v81",
+   "print_time_end": 601.2884513555556,
+   "mic_end": null,
+   "wall_s": 3.335
+  },
+  {
+   "angle": 0.0,
+   "speed": 86.0,
+   "motor_a": 86.0,
+   "motor_b": 86.0,
+   "step_hz_a": 860.0,
+   "step_hz_b": 860.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.028666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.1341240310077518,
+   "T": 1.191457364341085,
+   "name": "a0_v86",
+   "accel_name": "nsw190040_a0_v86",
+   "print_time_end": 605.0218059888889,
+   "mic_end": null,
+   "wall_s": 3.146
+  },
+  {
+   "angle": 0.0,
+   "speed": 91.0,
+   "motor_a": 91.0,
+   "motor_b": 91.0,
+   "step_hz_a": 910.0,
+   "step_hz_b": 910.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.030333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0685677655677654,
+   "T": 1.129234432234432,
+   "name": "a0_v91",
+   "accel_name": "nsw190040_a0_v91",
+   "print_time_end": 608.2493775700245,
+   "mic_end": null,
+   "wall_s": 3.098
+  },
+  {
+   "angle": 0.0,
+   "speed": 96.0,
+   "motor_a": 96.0,
+   "motor_b": 96.0,
+   "step_hz_a": 960.0,
+   "step_hz_b": 960.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.032,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0096666666666667,
+   "T": 1.0736666666666668,
+   "name": "a0_v96",
+   "accel_name": "nsw190040_a0_v96",
+   "print_time_end": 611.9384568944445,
+   "mic_end": null,
+   "wall_s": 2.918
+  },
+  {
+   "angle": 0.0,
+   "speed": 102.0,
+   "motor_a": 102.0,
+   "motor_b": 102.0,
+   "step_hz_a": 1020.0,
+   "step_hz_b": 1020.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.034,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.946392156862745,
+   "T": 1.014392156862745,
+   "name": "a0_v102",
+   "accel_name": "nsw190040_a0_v102",
+   "print_time_end": 616.3427530428105,
+   "mic_end": null,
+   "wall_s": 3.8
+  },
+  {
+   "angle": 0.0,
+   "speed": 108.0,
+   "motor_a": 108.0,
+   "motor_b": 108.0,
+   "step_hz_a": 1080.0,
+   "step_hz_b": 1080.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.036,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.8899259259259259,
+   "T": 0.9619259259259259,
+   "name": "a0_v108",
+   "accel_name": "nsw190040_a0_v108",
+   "print_time_end": 621.47099945,
+   "mic_end": null,
+   "wall_s": 3.666
+  },
+  {
+   "angle": 0.0,
+   "speed": 115.0,
+   "motor_a": 115.0,
+   "motor_b": 115.0,
+   "step_hz_a": 1150.0,
+   "step_hz_b": 1150.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.03833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.831231884057971,
+   "T": 0.9078985507246377,
+   "name": "a0_v115",
+   "accel_name": "nsw190040_a0_v115",
+   "print_time_end": 626.5584472021736,
+   "mic_end": null,
+   "wall_s": 3.456
+  },
+  {
+   "angle": 0.0,
+   "speed": 122.0,
+   "motor_a": 122.0,
+   "motor_b": 122.0,
+   "step_hz_a": 1220.0,
+   "step_hz_b": 1220.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.04066666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7790054644808744,
+   "T": 0.8603387978142077,
+   "name": "a0_v122",
+   "accel_name": "nsw190040_a0_v122",
+   "print_time_end": 631.4733272722223,
+   "mic_end": null,
+   "wall_s": 3.368
+  },
+  {
+   "angle": 0.0,
+   "speed": 129.0,
+   "motor_a": 129.0,
+   "motor_b": 129.0,
+   "step_hz_a": 1290.0,
+   "step_hz_b": 1290.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.043,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7321937984496124,
+   "T": 0.8181937984496124,
+   "name": "a0_v129",
+   "accel_name": "nsw190040_a0_v129",
+   "print_time_end": 636.4101099111111,
+   "mic_end": null,
+   "wall_s": 3.278
+  },
+  {
+   "angle": 0.0,
+   "speed": 137.0,
+   "motor_a": 137.0,
+   "motor_b": 137.0,
+   "step_hz_a": 1370.0,
+   "step_hz_b": 1370.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.04566666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.6842603406326034,
+   "T": 0.7755936739659368,
+   "name": "a0_v137",
+   "accel_name": "nsw190040_a0_v137",
+   "print_time_end": 641.0714618722222,
+   "mic_end": null,
+   "wall_s": 3.095
+  },
+  {
+   "angle": 0.0,
+   "speed": 145.0,
+   "motor_a": 145.0,
+   "motor_b": 145.0,
+   "step_hz_a": 1450.0,
+   "step_hz_b": 1450.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.04833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.6413218390804597,
+   "T": 0.7379885057471264,
+   "name": "a0_v145",
+   "accel_name": "nsw190040_a0_v145",
+   "print_time_end": 646.5185651333334,
+   "mic_end": null,
+   "wall_s": 3.657
+  },
+  {
+   "angle": 0.0,
+   "speed": 154.0,
+   "motor_a": 154.0,
+   "motor_b": 154.0,
+   "step_hz_a": 1540.0,
+   "step_hz_b": 1540.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.051333333333333335,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.598017316017316,
+   "T": 0.7006839826839827,
+   "name": "a0_v154",
+   "accel_name": "nsw190040_a0_v154",
+   "print_time_end": 650.7435829918468,
+   "mic_end": null,
+   "wall_s": 3.549
+  },
+  {
+   "angle": 0.0,
+   "speed": 160.0,
+   "motor_a": 160.0,
+   "motor_b": 160.0,
+   "step_hz_a": 1600.0,
+   "step_hz_b": 1600.0,
+   "p1": [
+    77.0,
+    127.5
+   ],
+   "p2": [
+    177.0,
+    127.5
+   ],
+   "t_acc": 0.05333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.5716666666666667,
+   "T": 0.6783333333333333,
+   "name": "a0_v160",
+   "accel_name": "nsw190040_a0_v160",
+   "print_time_end": 654.4789013999998,
+   "mic_end": null,
+   "wall_s": 3.473
+  },
+  {
+   "angle": 45.0,
+   "speed": 20.0,
+   "motor_a": 28.28,
+   "motor_b": 0.0,
+   "step_hz_a": 282.8,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.006666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.993333333333333,
+   "T": 5.006666666666667,
+   "name": "a45_v20",
+   "accel_name": "nsw190040_a45_v20",
+   "print_time_end": 666.9088663833332,
+   "mic_end": null,
+   "wall_s": 10.816
+  },
+  {
+   "angle": 45.0,
+   "speed": 21.0,
+   "motor_a": 29.7,
+   "motor_b": 0.0,
+   "step_hz_a": 297.0,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.007,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.754904761904761,
+   "T": 4.7689047619047615,
+   "name": "a45_v21",
+   "accel_name": "nsw190040_a45_v21",
+   "print_time_end": 677.8240018888888,
+   "mic_end": null,
+   "wall_s": 10.377
+  },
+  {
+   "angle": 45.0,
+   "speed": 22.0,
+   "motor_a": 31.11,
+   "motor_b": 0.0,
+   "step_hz_a": 311.1,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.007333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.5381212121212124,
+   "T": 4.552787878787879,
+   "name": "a45_v22",
+   "accel_name": "nsw190040_a45_v22",
+   "print_time_end": 688.2999680055556,
+   "mic_end": null,
+   "wall_s": 9.951
+  },
+  {
+   "angle": 45.0,
+   "speed": 24.0,
+   "motor_a": 33.94,
+   "motor_b": 0.0,
+   "step_hz_a": 339.4,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.008,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.158666666666667,
+   "T": 4.174666666666667,
+   "name": "a45_v24",
+   "accel_name": "nsw190040_a45_v24",
+   "print_time_end": 698.1378463333333,
+   "mic_end": null,
+   "wall_s": 9.176
+  },
+  {
+   "angle": 45.0,
+   "speed": 25.0,
+   "motor_a": 35.36,
+   "motor_b": 0.0,
+   "step_hz_a": 353.6,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.008333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.9916666666666667,
+   "T": 4.008333333333334,
+   "name": "a45_v25",
+   "accel_name": "nsw190040_a45_v25",
+   "print_time_end": 707.4629825740766,
+   "mic_end": null,
+   "wall_s": 8.777
+  },
+  {
+   "angle": 45.0,
+   "speed": 27.0,
+   "motor_a": 38.18,
+   "motor_b": 0.0,
+   "step_hz_a": 381.8,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.009,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.694703703703704,
+   "T": 3.7127037037037036,
+   "name": "a45_v27",
+   "accel_name": "nsw190040_a45_v27",
+   "print_time_end": 716.3574327777778,
+   "mic_end": null,
+   "wall_s": 8.192
+  },
+  {
+   "angle": 45.0,
+   "speed": 28.0,
+   "motor_a": 39.6,
+   "motor_b": 0.0,
+   "step_hz_a": 396.0,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.009333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.562095238095238,
+   "T": 3.580761904761905,
+   "name": "a45_v28",
+   "accel_name": "nsw190040_a45_v28",
+   "print_time_end": 725.0246431833333,
+   "mic_end": null,
+   "wall_s": 7.977
+  },
+  {
+   "angle": 45.0,
+   "speed": 30.0,
+   "motor_a": 42.43,
+   "motor_b": 0.0,
+   "step_hz_a": 424.3,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.01,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.3233333333333333,
+   "T": 3.3433333333333333,
+   "name": "a45_v30",
+   "accel_name": "nsw190040_a45_v30",
+   "print_time_end": 733.1781292777778,
+   "mic_end": null,
+   "wall_s": 7.496
+  },
+  {
+   "angle": 45.0,
+   "speed": 32.0,
+   "motor_a": 45.25,
+   "motor_b": 0.0,
+   "step_hz_a": 452.5,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.010666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.114333333333333,
+   "T": 3.1356666666666664,
+   "name": "a45_v32",
+   "accel_name": "nsw190040_a45_v32",
+   "print_time_end": 741.0168559611111,
+   "mic_end": null,
+   "wall_s": 7.097
+  },
+  {
+   "angle": 45.0,
+   "speed": 34.0,
+   "motor_a": 48.08,
+   "motor_b": 0.0,
+   "step_hz_a": 480.8,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.011333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.929843137254902,
+   "T": 2.952509803921569,
+   "name": "a45_v34",
+   "accel_name": "nsw190040_a45_v34",
+   "print_time_end": 748.3423387944445,
+   "mic_end": null,
+   "wall_s": 6.744
+  },
+  {
+   "angle": 45.0,
+   "speed": 36.0,
+   "motor_a": 50.91,
+   "motor_b": 0.0,
+   "step_hz_a": 509.1,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.012,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.7657777777777777,
+   "T": 2.7897777777777777,
+   "name": "a45_v36",
+   "accel_name": "nsw190040_a45_v36",
+   "print_time_end": 755.2070214,
+   "mic_end": null,
+   "wall_s": 6.349
+  },
+  {
+   "angle": 45.0,
+   "speed": 38.0,
+   "motor_a": 53.74,
+   "motor_b": 0.0,
+   "step_hz_a": 537.4,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.012666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.618912280701754,
+   "T": 2.6442456140350874,
+   "name": "a45_v38",
+   "accel_name": "nsw190040_a45_v38",
+   "print_time_end": 762.30665165,
+   "mic_end": null,
+   "wall_s": 6.097
+  },
+  {
+   "angle": 45.0,
+   "speed": 40.0,
+   "motor_a": 56.57,
+   "motor_b": 0.0,
+   "step_hz_a": 565.7,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.013333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.486666666666667,
+   "T": 2.5133333333333336,
+   "name": "a45_v40",
+   "accel_name": "nsw190040_a45_v40",
+   "print_time_end": 768.7171827664365,
+   "mic_end": null,
+   "wall_s": 5.801
+  },
+  {
+   "angle": 45.0,
+   "speed": 43.0,
+   "motor_a": 60.81,
+   "motor_b": 0.0,
+   "step_hz_a": 608.1,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.014333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.311248062015504,
+   "T": 2.3399147286821704,
+   "name": "a45_v43",
+   "accel_name": "nsw190040_a45_v43",
+   "print_time_end": 774.6917191444444,
+   "mic_end": null,
+   "wall_s": 5.524
+  },
+  {
+   "angle": 45.0,
+   "speed": 45.0,
+   "motor_a": 63.64,
+   "motor_b": 0.0,
+   "step_hz_a": 636.4,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.015,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.207222222222222,
+   "T": 2.237222222222222,
+   "name": "a45_v45",
+   "accel_name": "nsw190040_a45_v45",
+   "print_time_end": 780.5298729888889,
+   "mic_end": null,
+   "wall_s": 5.315
+  },
+  {
+   "angle": 45.0,
+   "speed": 48.0,
+   "motor_a": 67.88,
+   "motor_b": 0.0,
+   "step_hz_a": 678.8,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.016,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.0673333333333335,
+   "T": 2.0993333333333335,
+   "name": "a45_v48",
+   "accel_name": "nsw190040_a45_v48",
+   "print_time_end": 786.3160882525859,
+   "mic_end": null,
+   "wall_s": 4.945
+  },
+  {
+   "angle": 45.0,
+   "speed": 51.0,
+   "motor_a": 72.12,
+   "motor_b": 0.0,
+   "step_hz_a": 721.2,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.017,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.9437843137254902,
+   "T": 1.9777843137254902,
+   "name": "a45_v51",
+   "accel_name": "nsw190040_a45_v51",
+   "print_time_end": 791.6342321055556,
+   "mic_end": null,
+   "wall_s": 4.758
+  },
+  {
+   "angle": 45.0,
+   "speed": 54.0,
+   "motor_a": 76.37,
+   "motor_b": 0.0,
+   "step_hz_a": 763.7,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.018,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.833851851851852,
+   "T": 1.869851851851852,
+   "name": "a45_v54",
+   "accel_name": "nsw190040_a45_v54",
+   "print_time_end": 796.70481945,
+   "mic_end": null,
+   "wall_s": 4.548
+  },
+  {
+   "angle": 45.0,
+   "speed": 57.0,
+   "motor_a": 80.61,
+   "motor_b": 0.0,
+   "step_hz_a": 806.1,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.019,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.7353859649122807,
+   "T": 1.7733859649122807,
+   "name": "a45_v57",
+   "accel_name": "nsw190040_a45_v57",
+   "print_time_end": 801.70602635,
+   "mic_end": null,
+   "wall_s": 4.329
+  },
+  {
+   "angle": 45.0,
+   "speed": 61.0,
+   "motor_a": 86.27,
+   "motor_b": 0.0,
+   "step_hz_a": 862.7,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.02033333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.6190109289617485,
+   "T": 1.659677595628415,
+   "name": "a45_v61",
+   "accel_name": "nsw190040_a45_v61",
+   "print_time_end": 806.3507402333333,
+   "mic_end": null,
+   "wall_s": 4.141
+  },
+  {
+   "angle": 45.0,
+   "speed": 64.0,
+   "motor_a": 90.51,
+   "motor_b": 0.0,
+   "step_hz_a": 905.1,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.021333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.5411666666666666,
+   "T": 1.5838333333333332,
+   "name": "a45_v64",
+   "accel_name": "nsw190040_a45_v64",
+   "print_time_end": 810.8818987055555,
+   "mic_end": null,
+   "wall_s": 3.962
+  },
+  {
+   "angle": 45.0,
+   "speed": 68.0,
+   "motor_a": 96.17,
+   "motor_b": 0.0,
+   "step_hz_a": 961.7,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.02266666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.4479215686274511,
+   "T": 1.4932549019607846,
+   "name": "a45_v68",
+   "accel_name": "nsw190040_a45_v68",
+   "print_time_end": 814.9061370590149,
+   "mic_end": null,
+   "wall_s": 3.764
+  },
+  {
+   "angle": 45.0,
+   "speed": 72.0,
+   "motor_a": 101.82,
+   "motor_b": 0.0,
+   "step_hz_a": 1018.2,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.024,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.364888888888889,
+   "T": 1.412888888888889,
+   "name": "a45_v72",
+   "accel_name": "nsw190040_a45_v72",
+   "print_time_end": 819.292823266539,
+   "mic_end": null,
+   "wall_s": 3.587
+  },
+  {
+   "angle": 45.0,
+   "speed": 76.0,
+   "motor_a": 107.48,
+   "motor_b": 0.0,
+   "step_hz_a": 1074.8,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.025333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.2904561403508772,
+   "T": 1.3411228070175438,
+   "name": "a45_v76",
+   "accel_name": "nsw190040_a45_v76",
+   "print_time_end": 823.3290690777778,
+   "mic_end": null,
+   "wall_s": 3.516
+  },
+  {
+   "angle": 45.0,
+   "speed": 81.0,
+   "motor_a": 114.55,
+   "motor_b": 0.0,
+   "step_hz_a": 1145.5,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.027,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.207567901234568,
+   "T": 1.261567901234568,
+   "name": "a45_v81",
+   "accel_name": "nsw190040_a45_v81",
+   "print_time_end": 827.1961559944444,
+   "mic_end": null,
+   "wall_s": 3.332
+  },
+  {
+   "angle": 45.0,
+   "speed": 86.0,
+   "motor_a": 121.62,
+   "motor_b": 0.0,
+   "step_hz_a": 1216.2,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.028666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.1341240310077518,
+   "T": 1.191457364341085,
+   "name": "a45_v86",
+   "accel_name": "nsw190040_a45_v86",
+   "print_time_end": 830.9520781722222,
+   "mic_end": null,
+   "wall_s": 3.17
+  },
+  {
+   "angle": 45.0,
+   "speed": 91.0,
+   "motor_a": 128.69,
+   "motor_b": 0.0,
+   "step_hz_a": 1286.9,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.030333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0685677655677654,
+   "T": 1.129234432234432,
+   "name": "a45_v91",
+   "accel_name": "nsw190040_a45_v91",
+   "print_time_end": 834.3344854818895,
+   "mic_end": null,
+   "wall_s": 3.071
+  },
+  {
+   "angle": 45.0,
+   "speed": 96.0,
+   "motor_a": 135.76,
+   "motor_b": 0.0,
+   "step_hz_a": 1357.6,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.032,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0096666666666667,
+   "T": 1.0736666666666668,
+   "name": "a45_v96",
+   "accel_name": "nsw190040_a45_v96",
+   "print_time_end": 838.2793047333333,
+   "mic_end": null,
+   "wall_s": 2.952
+  },
+  {
+   "angle": 45.0,
+   "speed": 102.0,
+   "motor_a": 144.25,
+   "motor_b": 0.0,
+   "step_hz_a": 1442.5,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.034,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.946392156862745,
+   "T": 1.014392156862745,
+   "name": "a45_v102",
+   "accel_name": "nsw190040_a45_v102",
+   "print_time_end": 842.6871316590151,
+   "mic_end": null,
+   "wall_s": 3.798
+  },
+  {
+   "angle": 45.0,
+   "speed": 108.0,
+   "motor_a": 152.74,
+   "motor_b": 0.0,
+   "step_hz_a": 1527.4,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.036,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.8899259259259259,
+   "T": 0.9619259259259259,
+   "name": "a45_v108",
+   "accel_name": "nsw190040_a45_v108",
+   "print_time_end": 847.8353915888889,
+   "mic_end": null,
+   "wall_s": 3.664
+  },
+  {
+   "angle": 45.0,
+   "speed": 115.0,
+   "motor_a": 162.63,
+   "motor_b": 0.0,
+   "step_hz_a": 1626.3,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.03833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.831231884057971,
+   "T": 0.9078985507246377,
+   "name": "a45_v115",
+   "accel_name": "nsw190040_a45_v115",
+   "print_time_end": 853.0219370291068,
+   "mic_end": null,
+   "wall_s": 3.455
+  },
+  {
+   "angle": 45.0,
+   "speed": 122.0,
+   "motor_a": 172.53,
+   "motor_b": 0.0,
+   "step_hz_a": 1725.3,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.04066666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7790054644808744,
+   "T": 0.8603387978142077,
+   "name": "a45_v122",
+   "accel_name": "nsw190040_a45_v122",
+   "print_time_end": 857.9290124666667,
+   "mic_end": null,
+   "wall_s": 3.359
+  },
+  {
+   "angle": 45.0,
+   "speed": 129.0,
+   "motor_a": 182.43,
+   "motor_b": 0.0,
+   "step_hz_a": 1824.3,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.043,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7321937984496124,
+   "T": 0.8181937984496124,
+   "name": "a45_v129",
+   "accel_name": "nsw190040_a45_v129",
+   "print_time_end": 862.7635096277778,
+   "mic_end": null,
+   "wall_s": 3.268
+  },
+  {
+   "angle": 45.0,
+   "speed": 137.0,
+   "motor_a": 193.75,
+   "motor_b": 0.0,
+   "step_hz_a": 1937.5,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.04566666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.6842603406326034,
+   "T": 0.7755936739659368,
+   "name": "a45_v137",
+   "accel_name": "nsw190040_a45_v137",
+   "print_time_end": 867.4434162333333,
+   "mic_end": null,
+   "wall_s": 3.073
+  },
+  {
+   "angle": 45.0,
+   "speed": 145.0,
+   "motor_a": 205.06,
+   "motor_b": 0.0,
+   "step_hz_a": 2050.6,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.04833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.6413218390804597,
+   "T": 0.7379885057471264,
+   "name": "a45_v145",
+   "accel_name": "nsw190040_a45_v145",
+   "print_time_end": 872.7696784888889,
+   "mic_end": null,
+   "wall_s": 3.761
+  },
+  {
+   "angle": 45.0,
+   "speed": 154.0,
+   "motor_a": 217.79,
+   "motor_b": 0.0,
+   "step_hz_a": 2177.9,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.051333333333333335,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.598017316017316,
+   "T": 0.7006839826839827,
+   "name": "a45_v154",
+   "accel_name": "nsw190040_a45_v154",
+   "print_time_end": 876.8532068159701,
+   "mic_end": null,
+   "wall_s": 3.576
+  },
+  {
+   "angle": 45.0,
+   "speed": 160.0,
+   "motor_a": 226.27,
+   "motor_b": 0.0,
+   "step_hz_a": 2262.7,
+   "step_hz_b": 0.0,
+   "p1": [
+    91.645,
+    92.145
+   ],
+   "p2": [
+    162.355,
+    162.855
+   ],
+   "t_acc": 0.05333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.5716666666666667,
+   "T": 0.6783333333333333,
+   "name": "a45_v160",
+   "accel_name": "nsw190040_a45_v160",
+   "print_time_end": 880.9019730055555,
+   "mic_end": null,
+   "wall_s": 3.477
+  },
+  {
+   "angle": 90.0,
+   "speed": 20.0,
+   "motor_a": 20.0,
+   "motor_b": -20.0,
+   "step_hz_a": 200.0,
+   "step_hz_b": 200.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.006666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.993333333333333,
+   "T": 5.006666666666667,
+   "name": "a90_v20",
+   "accel_name": "nsw190040_a90_v20",
+   "print_time_end": 893.1683607555556,
+   "mic_end": null,
+   "wall_s": 10.777
+  },
+  {
+   "angle": 90.0,
+   "speed": 21.0,
+   "motor_a": 21.0,
+   "motor_b": -21.0,
+   "step_hz_a": 210.0,
+   "step_hz_b": 210.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.007,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.754904761904761,
+   "T": 4.7689047619047615,
+   "name": "a90_v21",
+   "accel_name": "nsw190040_a90_v21",
+   "print_time_end": 904.2710295166667,
+   "mic_end": null,
+   "wall_s": 10.371
+  },
+  {
+   "angle": 90.0,
+   "speed": 22.0,
+   "motor_a": 22.0,
+   "motor_b": -22.0,
+   "step_hz_a": 220.0,
+   "step_hz_b": 220.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.007333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.5381212121212124,
+   "T": 4.552787878787879,
+   "name": "a90_v22",
+   "accel_name": "nsw190040_a90_v22",
+   "print_time_end": 914.9376883444444,
+   "mic_end": null,
+   "wall_s": 9.951
+  },
+  {
+   "angle": 90.0,
+   "speed": 24.0,
+   "motor_a": 24.0,
+   "motor_b": -24.0,
+   "step_hz_a": 240.0,
+   "step_hz_b": 240.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.008,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.158666666666667,
+   "T": 4.174666666666667,
+   "name": "a90_v24",
+   "accel_name": "nsw190040_a90_v24",
+   "print_time_end": 924.48162065,
+   "mic_end": null,
+   "wall_s": 9.143
+  },
+  {
+   "angle": 90.0,
+   "speed": 25.0,
+   "motor_a": 25.0,
+   "motor_b": -25.0,
+   "step_hz_a": 250.0,
+   "step_hz_b": 250.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.008333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.9916666666666667,
+   "T": 4.008333333333334,
+   "name": "a90_v25",
+   "accel_name": "nsw190040_a90_v25",
+   "print_time_end": 934.2163789777777,
+   "mic_end": null,
+   "wall_s": 8.779
+  },
+  {
+   "angle": 90.0,
+   "speed": 27.0,
+   "motor_a": 27.0,
+   "motor_b": -27.0,
+   "step_hz_a": 270.0,
+   "step_hz_b": 270.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.009,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.694703703703704,
+   "T": 3.7127037037037036,
+   "name": "a90_v27",
+   "accel_name": "nsw190040_a90_v27",
+   "print_time_end": 943.3138375777778,
+   "mic_end": null,
+   "wall_s": 8.191
+  },
+  {
+   "angle": 90.0,
+   "speed": 28.0,
+   "motor_a": 28.0,
+   "motor_b": -28.0,
+   "step_hz_a": 280.0,
+   "step_hz_b": 280.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.009333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.562095238095238,
+   "T": 3.580761904761905,
+   "name": "a90_v28",
+   "accel_name": "nsw190040_a90_v28",
+   "print_time_end": 951.9876656277777,
+   "mic_end": null,
+   "wall_s": 7.94
+  },
+  {
+   "angle": 90.0,
+   "speed": 30.0,
+   "motor_a": 30.0,
+   "motor_b": -30.0,
+   "step_hz_a": 300.0,
+   "step_hz_b": 300.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.01,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.3233333333333333,
+   "T": 3.3433333333333333,
+   "name": "a90_v30",
+   "accel_name": "nsw190040_a90_v30",
+   "print_time_end": 959.9507974055556,
+   "mic_end": null,
+   "wall_s": 7.513
+  },
+  {
+   "angle": 90.0,
+   "speed": 32.0,
+   "motor_a": 32.0,
+   "motor_b": -32.0,
+   "step_hz_a": 320.0,
+   "step_hz_b": 320.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.010666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.114333333333333,
+   "T": 3.1356666666666664,
+   "name": "a90_v32",
+   "accel_name": "nsw190040_a90_v32",
+   "print_time_end": 967.8416975277777,
+   "mic_end": null,
+   "wall_s": 7.037
+  },
+  {
+   "angle": 90.0,
+   "speed": 34.0,
+   "motor_a": 34.0,
+   "motor_b": -34.0,
+   "step_hz_a": 340.0,
+   "step_hz_b": 340.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.011333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.929843137254902,
+   "T": 2.952509803921569,
+   "name": "a90_v34",
+   "accel_name": "nsw190040_a90_v34",
+   "print_time_end": 974.93042045,
+   "mic_end": null,
+   "wall_s": 6.714
+  },
+  {
+   "angle": 90.0,
+   "speed": 36.0,
+   "motor_a": 36.0,
+   "motor_b": -36.0,
+   "step_hz_a": 360.0,
+   "step_hz_b": 360.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.012,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.7657777777777777,
+   "T": 2.7897777777777777,
+   "name": "a90_v36",
+   "accel_name": "nsw190040_a90_v36",
+   "print_time_end": 981.8505205722222,
+   "mic_end": null,
+   "wall_s": 6.374
+  },
+  {
+   "angle": 90.0,
+   "speed": 38.0,
+   "motor_a": 38.0,
+   "motor_b": -38.0,
+   "step_hz_a": 380.0,
+   "step_hz_b": 380.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.012666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.618912280701754,
+   "T": 2.6442456140350874,
+   "name": "a90_v38",
+   "accel_name": "nsw190040_a90_v38",
+   "print_time_end": 988.6705122277777,
+   "mic_end": null,
+   "wall_s": 6.129
+  },
+  {
+   "angle": 90.0,
+   "speed": 40.0,
+   "motor_a": 40.0,
+   "motor_b": -40.0,
+   "step_hz_a": 400.0,
+   "step_hz_b": 400.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.013333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.486666666666667,
+   "T": 2.5133333333333336,
+   "name": "a90_v40",
+   "accel_name": "nsw190040_a90_v40",
+   "print_time_end": 995.0876048555555,
+   "mic_end": null,
+   "wall_s": 5.795
+  },
+  {
+   "angle": 90.0,
+   "speed": 43.0,
+   "motor_a": 43.0,
+   "motor_b": -43.0,
+   "step_hz_a": 430.0,
+   "step_hz_b": 430.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.014333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.311248062015504,
+   "T": 2.3399147286821704,
+   "name": "a90_v43",
+   "accel_name": "nsw190040_a90_v43",
+   "print_time_end": 1001.24803965,
+   "mic_end": null,
+   "wall_s": 5.518
+  },
+  {
+   "angle": 90.0,
+   "speed": 45.0,
+   "motor_a": 45.0,
+   "motor_b": -45.0,
+   "step_hz_a": 450.0,
+   "step_hz_b": 450.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.015,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.207222222222222,
+   "T": 2.237222222222222,
+   "name": "a90_v45",
+   "accel_name": "nsw190040_a90_v45",
+   "print_time_end": 1007.0677494666667,
+   "mic_end": null,
+   "wall_s": 5.298
+  },
+  {
+   "angle": 90.0,
+   "speed": 48.0,
+   "motor_a": 48.0,
+   "motor_b": -48.0,
+   "step_hz_a": 480.0,
+   "step_hz_b": 480.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.016,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.0673333333333335,
+   "T": 2.0993333333333335,
+   "name": "a90_v48",
+   "accel_name": "nsw190040_a90_v48",
+   "print_time_end": 1012.6059978777776,
+   "mic_end": null,
+   "wall_s": 4.983
+  },
+  {
+   "angle": 90.0,
+   "speed": 51.0,
+   "motor_a": 51.0,
+   "motor_b": -51.0,
+   "step_hz_a": 510.0,
+   "step_hz_b": 510.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.017,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.9437843137254902,
+   "T": 1.9777843137254902,
+   "name": "a90_v51",
+   "accel_name": "nsw190040_a90_v51",
+   "print_time_end": 1017.9053669055555,
+   "mic_end": null,
+   "wall_s": 4.756
+  },
+  {
+   "angle": 90.0,
+   "speed": 54.0,
+   "motor_a": 54.0,
+   "motor_b": -54.0,
+   "step_hz_a": 540.0,
+   "step_hz_b": 540.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.018,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.833851851851852,
+   "T": 1.869851851851852,
+   "name": "a90_v54",
+   "accel_name": "nsw190040_a90_v54",
+   "print_time_end": 1022.9872977944444,
+   "mic_end": null,
+   "wall_s": 4.548
+  },
+  {
+   "angle": 90.0,
+   "speed": 57.0,
+   "motor_a": 57.0,
+   "motor_b": -57.0,
+   "step_hz_a": 570.0,
+   "step_hz_b": 570.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.019,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.7353859649122807,
+   "T": 1.7733859649122807,
+   "name": "a90_v57",
+   "accel_name": "nsw190040_a90_v57",
+   "print_time_end": 1028.5097342277777,
+   "mic_end": null,
+   "wall_s": 4.322
+  },
+  {
+   "angle": 90.0,
+   "speed": 61.0,
+   "motor_a": 61.0,
+   "motor_b": -61.0,
+   "step_hz_a": 610.0,
+   "step_hz_b": 610.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.02033333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.6190109289617485,
+   "T": 1.659677595628415,
+   "name": "a90_v61",
+   "accel_name": "nsw190040_a90_v61",
+   "print_time_end": 1032.8199630245902,
+   "mic_end": null,
+   "wall_s": 4.134
+  },
+  {
+   "angle": 90.0,
+   "speed": 64.0,
+   "motor_a": 64.0,
+   "motor_b": -64.0,
+   "step_hz_a": 640.0,
+   "step_hz_b": 640.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.021333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.5411666666666666,
+   "T": 1.5838333333333332,
+   "name": "a90_v64",
+   "accel_name": "nsw190040_a90_v64",
+   "print_time_end": 1037.645821211111,
+   "mic_end": null,
+   "wall_s": 3.934
+  },
+  {
+   "angle": 90.0,
+   "speed": 68.0,
+   "motor_a": 68.0,
+   "motor_b": -68.0,
+   "step_hz_a": 680.0,
+   "step_hz_b": 680.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.02266666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.4479215686274511,
+   "T": 1.4932549019607846,
+   "name": "a90_v68",
+   "accel_name": "nsw190040_a90_v68",
+   "print_time_end": 1042.2186260983663,
+   "mic_end": null,
+   "wall_s": 3.769
+  },
+  {
+   "angle": 90.0,
+   "speed": 72.0,
+   "motor_a": 72.0,
+   "motor_b": -72.0,
+   "step_hz_a": 720.0,
+   "step_hz_b": 720.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.024,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.364888888888889,
+   "T": 1.412888888888889,
+   "name": "a90_v72",
+   "accel_name": "nsw190040_a90_v72",
+   "print_time_end": 1046.338069166666,
+   "mic_end": null,
+   "wall_s": 3.559
+  },
+  {
+   "angle": 90.0,
+   "speed": 76.0,
+   "motor_a": 76.0,
+   "motor_b": -76.0,
+   "step_hz_a": 760.0,
+   "step_hz_b": 760.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.025333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.2904561403508772,
+   "T": 1.3411228070175438,
+   "name": "a90_v76",
+   "accel_name": "nsw190040_a90_v76",
+   "print_time_end": 1050.3539958944446,
+   "mic_end": null,
+   "wall_s": 3.485
+  },
+  {
+   "angle": 90.0,
+   "speed": 81.0,
+   "motor_a": 81.0,
+   "motor_b": -81.0,
+   "step_hz_a": 810.0,
+   "step_hz_b": 810.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.027,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.207567901234568,
+   "T": 1.261567901234568,
+   "name": "a90_v81",
+   "accel_name": "nsw190040_a90_v81",
+   "print_time_end": 1054.3324186555556,
+   "mic_end": null,
+   "wall_s": 3.335
+  },
+  {
+   "angle": 90.0,
+   "speed": 86.0,
+   "motor_a": 86.0,
+   "motor_b": -86.0,
+   "step_hz_a": 860.0,
+   "step_hz_b": 860.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.028666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.1341240310077518,
+   "T": 1.191457364341085,
+   "name": "a90_v86",
+   "accel_name": "nsw190040_a90_v86",
+   "print_time_end": 1057.7730644897931,
+   "mic_end": null,
+   "wall_s": 3.159
+  },
+  {
+   "angle": 90.0,
+   "speed": 91.0,
+   "motor_a": 91.0,
+   "motor_b": -91.0,
+   "step_hz_a": 910.0,
+   "step_hz_b": 910.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.030333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0685677655677654,
+   "T": 1.129234432234432,
+   "name": "a90_v91",
+   "accel_name": "nsw190040_a90_v91",
+   "print_time_end": 1061.5959979533582,
+   "mic_end": null,
+   "wall_s": 3.078
+  },
+  {
+   "angle": 90.0,
+   "speed": 96.0,
+   "motor_a": 96.0,
+   "motor_b": -96.0,
+   "step_hz_a": 960.0,
+   "step_hz_b": 960.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.032,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0096666666666667,
+   "T": 1.0736666666666668,
+   "name": "a90_v96",
+   "accel_name": "nsw190040_a90_v96",
+   "print_time_end": 1065.5173579777777,
+   "mic_end": null,
+   "wall_s": 2.939
+  },
+  {
+   "angle": 90.0,
+   "speed": 102.0,
+   "motor_a": 102.0,
+   "motor_b": -102.0,
+   "step_hz_a": 1020.0,
+   "step_hz_b": 1020.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.034,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.946392156862745,
+   "T": 1.014392156862745,
+   "name": "a90_v102",
+   "accel_name": "nsw190040_a90_v102",
+   "print_time_end": 1069.938199715033,
+   "mic_end": null,
+   "wall_s": 3.797
+  },
+  {
+   "angle": 90.0,
+   "speed": 108.0,
+   "motor_a": 108.0,
+   "motor_b": -108.0,
+   "step_hz_a": 1080.0,
+   "step_hz_b": 1080.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.036,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.8899259259259259,
+   "T": 0.9619259259259259,
+   "name": "a90_v108",
+   "accel_name": "nsw190040_a90_v108",
+   "print_time_end": 1075.0952839166666,
+   "mic_end": null,
+   "wall_s": 3.665
+  },
+  {
+   "angle": 90.0,
+   "speed": 115.0,
+   "motor_a": 115.0,
+   "motor_b": -115.0,
+   "step_hz_a": 1150.0,
+   "step_hz_b": 1150.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.03833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.831231884057971,
+   "T": 0.9078985507246377,
+   "name": "a90_v115",
+   "accel_name": "nsw190040_a90_v115",
+   "print_time_end": 1080.185875146619,
+   "mic_end": null,
+   "wall_s": 3.464
+  },
+  {
+   "angle": 90.0,
+   "speed": 122.0,
+   "motor_a": 122.0,
+   "motor_b": -122.0,
+   "step_hz_a": 1220.0,
+   "step_hz_b": 1220.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.04066666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7790054644808744,
+   "T": 0.8603387978142077,
+   "name": "a90_v122",
+   "accel_name": "nsw190040_a90_v122",
+   "print_time_end": 1085.0880791555555,
+   "mic_end": null,
+   "wall_s": 3.352
+  },
+  {
+   "angle": 90.0,
+   "speed": 129.0,
+   "motor_a": 129.0,
+   "motor_b": -129.0,
+   "step_hz_a": 1290.0,
+   "step_hz_b": 1290.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.043,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7321937984496124,
+   "T": 0.8181937984496124,
+   "name": "a90_v129",
+   "accel_name": "nsw190040_a90_v129",
+   "print_time_end": 1089.953485234237,
+   "mic_end": null,
+   "wall_s": 3.171
+  },
+  {
+   "angle": 90.0,
+   "speed": 137.0,
+   "motor_a": 137.0,
+   "motor_b": -137.0,
+   "step_hz_a": 1370.0,
+   "step_hz_b": 1370.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.04566666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.6842603406326034,
+   "T": 0.7755936739659368,
+   "name": "a90_v137",
+   "accel_name": "nsw190040_a90_v137",
+   "print_time_end": 1094.6941395944446,
+   "mic_end": null,
+   "wall_s": 3.087
+  },
+  {
+   "angle": 90.0,
+   "speed": 145.0,
+   "motor_a": 145.0,
+   "motor_b": -145.0,
+   "step_hz_a": 1450.0,
+   "step_hz_b": 1450.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.04833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.6413218390804597,
+   "T": 0.7379885057471264,
+   "name": "a90_v145",
+   "accel_name": "nsw190040_a90_v145",
+   "print_time_end": 1100.030206911111,
+   "mic_end": null,
+   "wall_s": 3.756
+  },
+  {
+   "angle": 90.0,
+   "speed": 154.0,
+   "motor_a": 154.0,
+   "motor_b": -154.0,
+   "step_hz_a": 1540.0,
+   "step_hz_b": 1540.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.051333333333333335,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.598017316017316,
+   "T": 0.7006839826839827,
+   "name": "a90_v154",
+   "accel_name": "nsw190040_a90_v154",
+   "print_time_end": 1104.0915447362918,
+   "mic_end": null,
+   "wall_s": 3.575
+  },
+  {
+   "angle": 90.0,
+   "speed": 160.0,
+   "motor_a": 160.0,
+   "motor_b": -160.0,
+   "step_hz_a": 1600.0,
+   "step_hz_b": 1600.0,
+   "p1": [
+    127.0,
+    77.5
+   ],
+   "p2": [
+    127.0,
+    177.5
+   ],
+   "t_acc": 0.05333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.5716666666666667,
+   "T": 0.6783333333333333,
+   "name": "a90_v160",
+   "accel_name": "nsw190040_a90_v160",
+   "print_time_end": 1107.8362691555553,
+   "mic_end": null,
+   "wall_s": 3.506
+  },
+  {
+   "angle": 135.0,
+   "speed": 20.0,
+   "motor_a": 0.0,
+   "motor_b": -28.28,
+   "step_hz_a": 0.0,
+   "step_hz_b": 282.8,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.006666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.993333333333333,
+   "T": 5.006666666666667,
+   "name": "a135_v20",
+   "accel_name": "nsw190040_a135_v20",
+   "print_time_end": 1120.3086870500001,
+   "mic_end": null,
+   "wall_s": 10.817
+  },
+  {
+   "angle": 135.0,
+   "speed": 21.0,
+   "motor_a": 0.0,
+   "motor_b": -29.7,
+   "step_hz_a": 0.0,
+   "step_hz_b": 297.0,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.007,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.754904761904761,
+   "T": 4.7689047619047615,
+   "name": "a135_v21",
+   "accel_name": "nsw190040_a135_v21",
+   "print_time_end": 1131.237410227778,
+   "mic_end": null,
+   "wall_s": 10.346
+  },
+  {
+   "angle": 135.0,
+   "speed": 22.0,
+   "motor_a": 0.0,
+   "motor_b": -31.11,
+   "step_hz_a": 0.0,
+   "step_hz_b": 311.1,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.007333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.5381212121212124,
+   "T": 4.552787878787879,
+   "name": "a135_v22",
+   "accel_name": "nsw190040_a135_v22",
+   "print_time_end": 1141.9154373000001,
+   "mic_end": null,
+   "wall_s": 9.95
+  },
+  {
+   "angle": 135.0,
+   "speed": 24.0,
+   "motor_a": 0.0,
+   "motor_b": -33.94,
+   "step_hz_a": 0.0,
+   "step_hz_b": 339.4,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.008,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 4.158666666666667,
+   "T": 4.174666666666667,
+   "name": "a135_v24",
+   "accel_name": "nsw190040_a135_v24",
+   "print_time_end": 1151.8622891055556,
+   "mic_end": null,
+   "wall_s": 9.168
+  },
+  {
+   "angle": 135.0,
+   "speed": 25.0,
+   "motor_a": 0.0,
+   "motor_b": -35.36,
+   "step_hz_a": 0.0,
+   "step_hz_b": 353.6,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.008333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.9916666666666667,
+   "T": 4.008333333333334,
+   "name": "a135_v25",
+   "accel_name": "nsw190040_a135_v25",
+   "print_time_end": 1161.04864725,
+   "mic_end": null,
+   "wall_s": 8.813
+  },
+  {
+   "angle": 135.0,
+   "speed": 27.0,
+   "motor_a": 0.0,
+   "motor_b": -38.18,
+   "step_hz_a": 0.0,
+   "step_hz_b": 381.8,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.009,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.694703703703704,
+   "T": 3.7127037037037036,
+   "name": "a135_v27",
+   "accel_name": "nsw190040_a135_v27",
+   "print_time_end": 1169.9756807111112,
+   "mic_end": null,
+   "wall_s": 8.206
+  },
+  {
+   "angle": 135.0,
+   "speed": 28.0,
+   "motor_a": 0.0,
+   "motor_b": -39.6,
+   "step_hz_a": 0.0,
+   "step_hz_b": 396.0,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.009333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.562095238095238,
+   "T": 3.580761904761905,
+   "name": "a135_v28",
+   "accel_name": "nsw190040_a135_v28",
+   "print_time_end": 1178.330870738889,
+   "mic_end": null,
+   "wall_s": 7.975
+  },
+  {
+   "angle": 135.0,
+   "speed": 30.0,
+   "motor_a": 0.0,
+   "motor_b": -42.43,
+   "step_hz_a": 0.0,
+   "step_hz_b": 424.3,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.01,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.3233333333333333,
+   "T": 3.3433333333333333,
+   "name": "a135_v30",
+   "accel_name": "nsw190040_a135_v30",
+   "print_time_end": 1186.5254670333334,
+   "mic_end": null,
+   "wall_s": 7.534
+  },
+  {
+   "angle": 135.0,
+   "speed": 32.0,
+   "motor_a": 0.0,
+   "motor_b": -45.25,
+   "step_hz_a": 0.0,
+   "step_hz_b": 452.5,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.010666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 3.114333333333333,
+   "T": 3.1356666666666664,
+   "name": "a135_v32",
+   "accel_name": "nsw190040_a135_v32",
+   "print_time_end": 1193.962329601101,
+   "mic_end": null,
+   "wall_s": 7.023
+  },
+  {
+   "angle": 135.0,
+   "speed": 34.0,
+   "motor_a": 0.0,
+   "motor_b": -48.08,
+   "step_hz_a": 0.0,
+   "step_hz_b": 480.8,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.011333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.929843137254902,
+   "T": 2.952509803921569,
+   "name": "a135_v34",
+   "accel_name": "nsw190040_a135_v34",
+   "print_time_end": 1201.3661118500002,
+   "mic_end": null,
+   "wall_s": 6.742
+  },
+  {
+   "angle": 135.0,
+   "speed": 36.0,
+   "motor_a": 0.0,
+   "motor_b": -50.91,
+   "step_hz_a": 0.0,
+   "step_hz_b": 509.1,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.012,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.7657777777777777,
+   "T": 2.7897777777777777,
+   "name": "a135_v36",
+   "accel_name": "nsw190040_a135_v36",
+   "print_time_end": 1208.2470494777779,
+   "mic_end": null,
+   "wall_s": 6.37
+  },
+  {
+   "angle": 135.0,
+   "speed": 38.0,
+   "motor_a": 0.0,
+   "motor_b": -53.74,
+   "step_hz_a": 0.0,
+   "step_hz_b": 537.4,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.012666666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.618912280701754,
+   "T": 2.6442456140350874,
+   "name": "a135_v38",
+   "accel_name": "nsw190040_a135_v38",
+   "print_time_end": 1215.0776036555555,
+   "mic_end": null,
+   "wall_s": 6.106
+  },
+  {
+   "angle": 135.0,
+   "speed": 40.0,
+   "motor_a": 0.0,
+   "motor_b": -56.57,
+   "step_hz_a": 0.0,
+   "step_hz_b": 565.7,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.013333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.486666666666667,
+   "T": 2.5133333333333336,
+   "name": "a135_v40",
+   "accel_name": "nsw190040_a135_v40",
+   "print_time_end": 1221.5980581111112,
+   "mic_end": null,
+   "wall_s": 5.801
+  },
+  {
+   "angle": 135.0,
+   "speed": 43.0,
+   "motor_a": 0.0,
+   "motor_b": -60.81,
+   "step_hz_a": 0.0,
+   "step_hz_b": 608.1,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.014333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.311248062015504,
+   "T": 2.3399147286821704,
+   "name": "a135_v43",
+   "accel_name": "nsw190040_a135_v43",
+   "print_time_end": 1227.473436438889,
+   "mic_end": null,
+   "wall_s": 5.494
+  },
+  {
+   "angle": 135.0,
+   "speed": 45.0,
+   "motor_a": 0.0,
+   "motor_b": -63.64,
+   "step_hz_a": 0.0,
+   "step_hz_b": 636.4,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.015,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.207222222222222,
+   "T": 2.237222222222222,
+   "name": "a135_v45",
+   "accel_name": "nsw190040_a135_v45",
+   "print_time_end": 1233.2791132277778,
+   "mic_end": null,
+   "wall_s": 5.316
+  },
+  {
+   "angle": 135.0,
+   "speed": 48.0,
+   "motor_a": 0.0,
+   "motor_b": -67.88,
+   "step_hz_a": 0.0,
+   "step_hz_b": 678.8,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.016,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 2.0673333333333335,
+   "T": 2.0993333333333335,
+   "name": "a135_v48",
+   "accel_name": "nsw190040_a135_v48",
+   "print_time_end": 1238.8168728025864,
+   "mic_end": null,
+   "wall_s": 4.982
+  },
+  {
+   "angle": 135.0,
+   "speed": 51.0,
+   "motor_a": 0.0,
+   "motor_b": -72.12,
+   "step_hz_a": 0.0,
+   "step_hz_b": 721.2,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.017,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.9437843137254902,
+   "T": 1.9777843137254902,
+   "name": "a135_v51",
+   "accel_name": "nsw190040_a135_v51",
+   "print_time_end": 1244.0562128555555,
+   "mic_end": null,
+   "wall_s": 4.755
+  },
+  {
+   "angle": 135.0,
+   "speed": 54.0,
+   "motor_a": 0.0,
+   "motor_b": -76.37,
+   "step_hz_a": 0.0,
+   "step_hz_b": 763.7,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.018,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.833851851851852,
+   "T": 1.869851851851852,
+   "name": "a135_v54",
+   "accel_name": "nsw190040_a135_v54",
+   "print_time_end": 1249.1171104166667,
+   "mic_end": null,
+   "wall_s": 4.553
+  },
+  {
+   "angle": 135.0,
+   "speed": 57.0,
+   "motor_a": 0.0,
+   "motor_b": -80.61,
+   "step_hz_a": 0.0,
+   "step_hz_b": 806.1,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.019,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.7353859649122807,
+   "T": 1.7733859649122807,
+   "name": "a135_v57",
+   "accel_name": "nsw190040_a135_v57",
+   "print_time_end": 1253.9609755166666,
+   "mic_end": null,
+   "wall_s": 4.351
+  },
+  {
+   "angle": 135.0,
+   "speed": 61.0,
+   "motor_a": 0.0,
+   "motor_b": -86.27,
+   "step_hz_a": 0.0,
+   "step_hz_b": 862.7,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.02033333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.6190109289617485,
+   "T": 1.659677595628415,
+   "name": "a135_v61",
+   "accel_name": "nsw190040_a135_v61",
+   "print_time_end": 1258.6249449,
+   "mic_end": null,
+   "wall_s": 4.109
+  },
+  {
+   "angle": 135.0,
+   "speed": 64.0,
+   "motor_a": 0.0,
+   "motor_b": -90.51,
+   "step_hz_a": 0.0,
+   "step_hz_b": 905.1,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.021333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.5411666666666666,
+   "T": 1.5838333333333332,
+   "name": "a135_v64",
+   "accel_name": "nsw190040_a135_v64",
+   "print_time_end": 1263.4016139444445,
+   "mic_end": null,
+   "wall_s": 3.932
+  },
+  {
+   "angle": 135.0,
+   "speed": 68.0,
+   "motor_a": 0.0,
+   "motor_b": -96.17,
+   "step_hz_a": 0.0,
+   "step_hz_b": 961.7,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.02266666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.4479215686274511,
+   "T": 1.4932549019607846,
+   "name": "a135_v68",
+   "accel_name": "nsw190040_a135_v68",
+   "print_time_end": 1267.735162688889,
+   "mic_end": null,
+   "wall_s": 3.75
+  },
+  {
+   "angle": 135.0,
+   "speed": 72.0,
+   "motor_a": 0.0,
+   "motor_b": -101.82,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1018.2,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.024,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.364888888888889,
+   "T": 1.412888888888889,
+   "name": "a135_v72",
+   "accel_name": "nsw190040_a135_v72",
+   "print_time_end": 1271.8266718832049,
+   "mic_end": null,
+   "wall_s": 3.587
+  },
+  {
+   "angle": 135.0,
+   "speed": 76.0,
+   "motor_a": 0.0,
+   "motor_b": -107.48,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1074.8,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.025333333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.2904561403508772,
+   "T": 1.3411228070175438,
+   "name": "a135_v76",
+   "accel_name": "nsw190040_a135_v76",
+   "print_time_end": 1275.5319705659606,
+   "mic_end": null,
+   "wall_s": 3.516
+  },
+  {
+   "angle": 135.0,
+   "speed": 81.0,
+   "motor_a": 0.0,
+   "motor_b": -114.55,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1145.5,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.027,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.207567901234568,
+   "T": 1.261567901234568,
+   "name": "a135_v81",
+   "accel_name": "nsw190040_a135_v81",
+   "print_time_end": 1279.8606814733432,
+   "mic_end": null,
+   "wall_s": 3.304
+  },
+  {
+   "angle": 135.0,
+   "speed": 86.0,
+   "motor_a": 0.0,
+   "motor_b": -121.62,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1216.2,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.028666666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.1341240310077518,
+   "T": 1.191457364341085,
+   "name": "a135_v86",
+   "accel_name": "nsw190040_a135_v86",
+   "print_time_end": 1283.9617064651381,
+   "mic_end": null,
+   "wall_s": 3.155
+  },
+  {
+   "angle": 135.0,
+   "speed": 91.0,
+   "motor_a": 0.0,
+   "motor_b": -128.69,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1286.9,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.030333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0685677655677654,
+   "T": 1.129234432234432,
+   "name": "a135_v91",
+   "accel_name": "nsw190040_a135_v91",
+   "print_time_end": 1287.6910579,
+   "mic_end": null,
+   "wall_s": 3.099
+  },
+  {
+   "angle": 135.0,
+   "speed": 96.0,
+   "motor_a": 0.0,
+   "motor_b": -135.76,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1357.6,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.032,
+   "flags": [],
+   "valid": true,
+   "n": 2,
+   "t_cruise": 1.0096666666666667,
+   "T": 1.0736666666666668,
+   "name": "a135_v96",
+   "accel_name": "nsw190040_a135_v96",
+   "print_time_end": 1291.4644446166667,
+   "mic_end": null,
+   "wall_s": 2.963
+  },
+  {
+   "angle": 135.0,
+   "speed": 102.0,
+   "motor_a": 0.0,
+   "motor_b": -144.25,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1442.5,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.034,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.946392156862745,
+   "T": 1.014392156862745,
+   "name": "a135_v102",
+   "accel_name": "nsw190040_a135_v102",
+   "print_time_end": 1295.5188658423488,
+   "mic_end": null,
+   "wall_s": 3.802
+  },
+  {
+   "angle": 135.0,
+   "speed": 108.0,
+   "motor_a": 0.0,
+   "motor_b": -152.74,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1527.4,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.036,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.8899259259259259,
+   "T": 0.9619259259259259,
+   "name": "a135_v108",
+   "accel_name": "nsw190040_a135_v108",
+   "print_time_end": 1300.8094359065083,
+   "mic_end": null,
+   "wall_s": 3.669
+  },
+  {
+   "angle": 135.0,
+   "speed": 115.0,
+   "motor_a": 0.0,
+   "motor_b": -162.63,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1626.3,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.03833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.831231884057971,
+   "T": 0.9078985507246377,
+   "name": "a135_v115",
+   "accel_name": "nsw190040_a135_v115",
+   "print_time_end": 1306.46997605,
+   "mic_end": null,
+   "wall_s": 3.487
+  },
+  {
+   "angle": 135.0,
+   "speed": 122.0,
+   "motor_a": 0.0,
+   "motor_b": -172.53,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1725.3,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.04066666666666666,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7790054644808744,
+   "T": 0.8603387978142077,
+   "name": "a135_v122",
+   "accel_name": "nsw190040_a135_v122",
+   "print_time_end": 1311.4715605833333,
+   "mic_end": null,
+   "wall_s": 3.353
+  },
+  {
+   "angle": 135.0,
+   "speed": 129.0,
+   "motor_a": 0.0,
+   "motor_b": -182.43,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1824.3,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.043,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.7321937984496124,
+   "T": 0.8181937984496124,
+   "name": "a135_v129",
+   "accel_name": "nsw190040_a135_v129",
+   "print_time_end": 1315.919662409582,
+   "mic_end": null,
+   "wall_s": 3.16
+  },
+  {
+   "angle": 135.0,
+   "speed": 137.0,
+   "motor_a": 0.0,
+   "motor_b": -193.75,
+   "step_hz_a": 0.0,
+   "step_hz_b": 1937.5,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.04566666666666667,
+   "flags": [],
+   "valid": true,
+   "n": 3,
+   "t_cruise": 0.6842603406326034,
+   "T": 0.7755936739659368,
+   "name": "a135_v137",
+   "accel_name": "nsw190040_a135_v137",
+   "print_time_end": 1320.7025567617663,
+   "mic_end": null,
+   "wall_s": 3.14
+  },
+  {
+   "angle": 135.0,
+   "speed": 145.0,
+   "motor_a": 0.0,
+   "motor_b": -205.06,
+   "step_hz_a": 0.0,
+   "step_hz_b": 2050.6,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.04833333333333333,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.6413218390804597,
+   "T": 0.7379885057471264,
+   "name": "a135_v145",
+   "accel_name": "nsw190040_a135_v145",
+   "print_time_end": 1326.4799221333333,
+   "mic_end": null,
+   "wall_s": 3.746
+  },
+  {
+   "angle": 135.0,
+   "speed": 154.0,
+   "motor_a": 0.0,
+   "motor_b": -217.79,
+   "step_hz_a": 0.0,
+   "step_hz_b": 2177.9,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.051333333333333335,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.598017316017316,
+   "T": 0.7006839826839827,
+   "name": "a135_v154",
+   "accel_name": "nsw190040_a135_v154",
+   "print_time_end": 1330.3258085881919,
+   "mic_end": null,
+   "wall_s": 3.552
+  },
+  {
+   "angle": 135.0,
+   "speed": 160.0,
+   "motor_a": 0.0,
+   "motor_b": -226.27,
+   "step_hz_a": 0.0,
+   "step_hz_b": 2262.7,
+   "p1": [
+    162.355,
+    92.145
+   ],
+   "p2": [
+    91.645,
+    162.855
+   ],
+   "t_acc": 0.05333333333333334,
+   "flags": [],
+   "valid": true,
+   "n": 4,
+   "t_cruise": 0.5716666666666667,
+   "T": 0.6783333333333333,
+   "name": "a135_v160",
+   "accel_name": "nsw190040_a135_v160",
+   "print_time_end": 1334.5223301666667,
+   "mic_end": null,
+   "wall_s": 3.506
+  }
+ ],
+ "driver": {
+  "configured": {
+   "stepper_x": {
+    "driver": "tmc2209",
+    "microsteps": 16,
+    "run_current": 1.4,
+    "interpolate": true,
+    "stealthchop_threshold": 0.0,
+    "toff": 3,
+    "hstrt": 5,
+    "hend": 0,
+    "tbl": 2
+   },
+   "stepper_y": {
+    "driver": "tmc2209",
+    "microsteps": 16,
+    "run_current": 1.4,
+    "interpolate": true,
+    "stealthchop_threshold": 0.0,
+    "toff": 3,
+    "hstrt": 5,
+    "hend": 0,
+    "tbl": 2
+   }
+  },
+  "applied": {},
+  "label": "16 \u00b5steps +interp, spreadcycle, 1.4 A"
+ }
+}
