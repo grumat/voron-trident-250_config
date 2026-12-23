@@ -175,6 +175,9 @@ Belt A (`AXIS=1,1`) is about 14 % stronger at the lower peak, belt B (`AXIS=1,-1
 about 20 % at the upper one. There is no belt test from before the adjustment. The
 data is in `../input-shaper/` (`belt_a_…`, `belt_b_…`).
 
+Tears in the front idlers and the left XY joint were noticed afterwards, so these
+measurements were probably taken with cracked parts. Repeat them after the repair.
+
 ## Things to try once you have a baseline
 
 Re-run the sweep after each change and compare the reports:
