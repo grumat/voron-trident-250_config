@@ -22,7 +22,7 @@ built from a CopyMaster3D Trident 250 kit.
 | [`pi-install/`](pi-install/) | Step-by-step setup of the host: NanoPC-T4, Armbian/Debian, Klipper, G-code automount, migrating between SBCs, MCU firmware |
 | [`models/`](models/) | Printed parts I designed or adapted, mostly FreeCAD sources with STLs: DragonBurner toolhead mounts and probe adapters, Z endstop with nozzle wiper, NanoPC-T4 DIN rail mount, filament support arm, case thermometer, UCAN mount |
 | [`z-probe_benchmark/`](z-probe_benchmark/) | Thermal drift and repeatability benchmark of inductive Z probes (Panasonic GX-H8A/H12A/H15A, Omron TL-Q5MC, SuperPINDA), with scripts and raw data |
-| [`input-shaper/`](input-shaper/) | Resonance measurements by date (`calibration_data_<axis>_<date>.csv/png`) and `Results.txt` with Klipper's recommendations |
+| [`input-shaper/`](input-shaper/) | Resonance measurements by date (`calibration_data_<axis>_<date>.csv/png`, `belt_<a\|b>_<date>.csv`) and `Results.txt` with Klipper's recommendations |
 | [`vibration-sweep/`](vibration-sweep/) | Toolhead vibration mapped against print direction × speed with the ADXL345, used to pick quiet, VFA-free speeds; includes all sweep data, the derived OrcaSlicer profiles and an A/B test part |
 
 ## Build history
@@ -83,8 +83,12 @@ directly to the Octopus, keeping the trigger and the steppers on one controller.
 ## Key results
 
 - **Input shaper** (in use since 2026-10-01): X mzv @ 63.6 Hz, Y mzv @ 45.6 Hz.
-  The raw data of that calibration isn't in `input-shaper/`; the latest run there
-  (2026-03-06: X 70.6 Hz, Y 49.8 Hz) limits acceleration to about 7300 mm/s², set by Y.
+  Checked on 2026-12-23 after a belt adjustment: X 63.8 Hz, Y 46.6 Hz, so the values
+  stay. Y limits acceleration to about 6400 mm/s² (`max_accel` is 6500). The raw data
+  of the October calibration isn't in `input-shaper/`.
+- **Belts** (2026-12-23, after the adjustment): both show the same peaks at 45.5 and
+  62.8 Hz and their curves correlate at 97 %. The `belt_a`/`belt_b` files in
+  `input-shaper/` are the reference for future adjustments.
 - **A/B steppers** (since 2026-09-28): 16 microsteps with interpolation, SpreadCycle
   (`stealthchop_threshold = 0`), 1.4 A. The vibration sweep was measured with these.
 - **Motor resonance** (vibration sweep, 2026-12): the A/B motors resonate at about

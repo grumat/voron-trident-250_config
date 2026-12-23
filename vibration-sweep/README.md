@@ -107,6 +107,7 @@ Runs in `sweeps/` (the folder name is the start time):
 | `20261219_224047`, `230033` | 0/45/90/135 | 20–160, step 6 % | 3000 | baseline and hybrid (StealthChop below 110 mm/s) |
 | `20261219_232710`, `20261220_000228` | 0/45/90/135 | 150–300, step 10 | 3000 | baseline and hybrid at profile speeds |
 | `20261220_085627` … `111058` | 0/45/90/135 | 20–160, step 6 % | 3000 | chopper: baseline, toff 2, toff 5, hstrt 3, hend 3, tbl 1, baseline |
+| `20261223_190040` | 0/45/90/135 | 20–160, step 6 % | 3000 | after a belt adjustment, driver settings unchanged |
 
 Main finding: **one motor resonance at ~54 mm/s motor speed (540 Hz full-step) and
 its harmonic at ~108 mm/s.** Walls hit it at 54 and 108 mm/s, diagonals at 38 and
@@ -157,10 +158,22 @@ speeds out of the resonances (`comparisons/20261219_drivers.html`,
 
 The SpreadCycle chopper (Klipper defaults TOFF 3, HSTRT 5, HEND 0, TBL 2) was varied
 one field at a time on 2026-12-20. Every variant, and the closing baseline, read
-5–9 % above the opening one, and the resonance peaks at 54/108 mm/s (walls) and
-38/76 mm/s (diagonals) stayed within the spread of the two baselines. In
-SpreadCycle these settings don't change the resonance, so the defaults stay
+5–9 % above the opening one, and no variant lowered the resonance peaks at 54/108 mm/s
+(walls) or 38/76 mm/s (diagonals) below the opening baseline, so the defaults stay
 (`comparisons/20261220_chopper.html`).
+
+### After the belt adjustment (2026-12-23)
+
+Same settings as the two 2026-12-20 baselines. The motor resonance peaks are still at
+54/108 mm/s (walls) and 38/76 mm/s (diagonals). Median vibration was 3 % above the
+opening baseline, while the closing one was 7 % above it, so there is no measurable
+change and the profile speeds stay (`comparisons/20261223_belts.html`).
+
+Klipper's resonance test (`TEST_RESONANCES`) on each belt path, run right after the
+sweep, shows matched belts: the same peaks at 45.5 and 62.8 Hz and 97 % correlation.
+Belt A (`AXIS=1,1`) is about 14 % stronger at the lower peak, belt B (`AXIS=1,-1`)
+about 20 % at the upper one. There is no belt test from before the adjustment. The
+data is in `../input-shaper/` (`belt_a_…`, `belt_b_…`).
 
 ## Things to try once you have a baseline
 
@@ -169,7 +182,8 @@ Re-run the sweep after each change and compare the reports:
 - the August driver setup: 32 microsteps without interpolation (needs a
   `stepper.cfg` edit and a Klipper restart; can't be set with `--driver`)
 - `klipper_tmc_autotune`
-- belt tension (compare the 45° and 135° results: each loads one belt path)
+- belt tension: compare the 45° and 135° results (each loads one belt path), and run
+  `TEST_RESONANCES` with `AXIS=1,1` and `AXIS=1,-1` against the 2026-12-23 belt files
 
 ## Notes
 
