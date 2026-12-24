@@ -88,12 +88,11 @@ directly to the Octopus, keeping the trigger and the steppers on one controller.
   of the October calibration isn't in `input-shaper/`.
 - **Belts** (2026-12-23, after the adjustment): both show the same peaks at 45.5 and
   62.8 Hz and their curves correlate at 97 %. The `belt_a`/`belt_b` files in
-  `input-shaper/` are the reference for future adjustments, with one caveat: tears
-  between the printed layers were noticed afterwards in the front idlers, and a small
-  one in the left XY joint, caused by the filament's weak layer adhesion. The curves
-  were probably measured with the cracked parts, so repeat the belt and X/Y tests and
-  replace the reference once the parts are repaired or replaced. The plan is to glue
-  and clamp them for now; CNC replacements are being looked for.
+  `input-shaper/` are the reference for future adjustments, with one caveat: a crack
+  was noticed afterwards in the upper left XY joint, caused by the filament's weak
+  layer adhesion. The curves were probably measured with the cracked part, so repeat
+  the belt and X/Y tests and replace the reference once it is replaced. The plan is to
+  reprint it in SunLu PETG 2.0 with the `0.20mm Claude Slow @Voron` profile.
 - **A/B steppers** (since 2026-09-28): 16 microsteps with interpolation, SpreadCycle
   (`stealthchop_threshold = 0`), 1.4 A. The vibration sweep was measured with these.
 - **Motor resonance** (vibration sweep, 2026-12): the A/B motors resonate at about
