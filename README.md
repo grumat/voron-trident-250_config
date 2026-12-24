@@ -41,7 +41,7 @@ being considered, not necessarily when it was installed.
 | Feb 2026 | FYSETC UCAN adapter and H36 Combo toolhead board on CAN; inductive Z probe benchmark |
 | Mar 2026 | Mechanical review; latest input shaper run |
 | Sep–Oct 2026 | Tried 1.8° A/B steppers and reverted to the 0.9° motors: louder, with no visible VFA improvement; input shaper recalibrated |
-| Dec 2026 | Vibration sweep and speed profiles derived from it |
+| Dec 2026 | Vibration sweep and speed profiles derived from it; cracked upper left XY joint replaced, belts tensioned, input shaper recalibrated |
 
 The `backup/module/` folder still holds configs from earlier stages: extruder
 control for the Octopus, SHT36 and H36; Volcano, Rapido, TZ v4 and TZE3 v3 hotends;
@@ -82,17 +82,20 @@ directly to the Octopus, keeping the trigger and the steppers on one controller.
 
 ## Key results
 
-- **Input shaper** (in use since 2026-10-01): X mzv @ 63.6 Hz, Y mzv @ 45.6 Hz.
-  Checked on 2026-12-23 after a belt adjustment: X 63.8 Hz, Y 46.6 Hz, so the values
-  stay. Y limits acceleration to about 6400 mm/s² (`max_accel` is 6500). The raw data
-  of the October calibration isn't in `input-shaper/`.
-- **Belts** (2026-12-23, after the adjustment): both show the same peaks at 45.5 and
-  62.8 Hz and their curves correlate at 97 %. The `belt_a`/`belt_b` files in
-  `input-shaper/` are the reference for future adjustments, with one caveat: a crack
-  was noticed afterwards in the upper left XY joint, caused by the filament's weak
-  layer adhesion. The curves were probably measured with the cracked part, so repeat
-  the belt and X/Y tests and replace the reference once it is replaced. The plan is to
-  reprint it in SunLu PETG 2.0 with the `0.20mm Claude Slow @Voron` profile.
+- **Input shaper** (in use since 2026-12-24): X mzv @ 70.0 Hz, Y mzv @ 48.8 Hz, measured
+  after replacing the upper left XY joint and tensioning the belts. Y limits
+  acceleration to about 7000 mm/s² (`max_accel` is 6500). Before that, X 63.6 Hz and
+  Y 45.6 Hz were in use (from 2026-10-01; that raw data isn't in `input-shaper/`).
+- **Belts** (reference since 2026-12-24): both show the same peaks at 48.5 and 68.8 Hz
+  and their curves correlate at 98.7 % (`belt_a`/`belt_b` files in `input-shaper/`).
+  Plucked over a 150 mm free length, with the toolhead where it rests after the
+  resonance test, they read 116.5 Hz (left) and 115 Hz (right) in the "Frequency
+  Measure" tool of the Smart Belt Drive app. Below about 105 Hz: retension and repeat
+  the resonance tests.
+- **Upper left XY joint**: cracked from the old filament's weak layer adhesion,
+  noticed after the 2026-12-23 tests and replaced on 2026-12-24. In the first test with
+  the new part, before retensioning the belts and checking the screws, X and Y measured
+  only 56.2 and 39.8 Hz, so recheck the tension after any gantry work.
 - **A/B steppers** (since 2026-09-28): 16 microsteps with interpolation, SpreadCycle
   (`stealthchop_threshold = 0`), 1.4 A. The vibration sweep was measured with these.
 - **Motor resonance** (vibration sweep, 2026-12): the A/B motors resonate at about

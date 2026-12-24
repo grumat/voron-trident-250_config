@@ -176,7 +176,10 @@ about 20 % at the upper one. There is no belt test from before the adjustment. T
 data is in `../input-shaper/` (`belt_a_…`, `belt_b_…`).
 
 A crack in the upper left XY joint was noticed afterwards, so these measurements were
-probably taken with a cracked part. Repeat them after it is replaced.
+probably taken with a cracked part. It was replaced on 2026-12-24 and the belts were
+tensioned. The repeated resonance tests give X 70.0 Hz, Y 48.8 Hz, and both belts peak
+at 48.5 and 68.8 Hz with 98.7 % correlation. The `20261224_105700` files are the new
+reference. The vibration sweep itself hasn't been repeated with the new part yet.
 
 ## Things to try once you have a baseline
 
@@ -186,7 +189,9 @@ Re-run the sweep after each change and compare the reports:
   `stepper.cfg` edit and a Klipper restart; can't be set with `--driver`)
 - `klipper_tmc_autotune`
 - belt tension: compare the 45° and 135° results (each loads one belt path), and run
-  `TEST_RESONANCES` with `AXIS=1,1` and `AXIS=1,-1` against the 2026-12-23 belt files
+  `TEST_RESONANCES` with `AXIS=1,1` and `AXIS=1,-1` against the 2026-12-24 belt files
+- after a few prints with the new XY joint: repeat 20–160 and 150–300 mm/s at
+  0/45/90/135° to confirm the profile speeds
 
 ## Notes
 
