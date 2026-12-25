@@ -86,16 +86,25 @@ directly to the Octopus, keeping the trigger and the steppers on one controller.
   after replacing the upper left XY joint and tensioning the belts. Y limits
   acceleration to about 7000 mm/s² (`max_accel` is 6500). Before that, X 63.6 Hz and
   Y 45.6 Hz were in use (from 2026-10-01; that raw data isn't in `input-shaper/`).
-- **Belts** (reference since 2026-12-24): both show the same peaks at 48.5 and 68.8 Hz
-  and their curves correlate at 98.7 % (`belt_a`/`belt_b` files in `input-shaper/`).
-  Plucked over a 150 mm free length, with the toolhead where it rests after the
-  resonance test, they read 116.5 Hz (left) and 115 Hz (right) in the "Frequency
-  Measure" tool of the Smart Belt Drive app. Below about 105 Hz: retension and repeat
-  the resonance tests.
+- **Belts** (reference since 2026-12-25): **105 Hz** left and right, plucked with the
+  printer cold (bed off for hours, chamber around 27 °C) and the toolhead at X125 Y145,
+  which leaves a free length of roughly 150 mm. Measured with the "Frequency Measure"
+  tool of the Smart Belt Drive app. A warm printer reads higher. Below about 100 Hz:
+  retension and repeat the resonance tests.
+  - 2026-12-24, after tensioning: 116.5/115 Hz, belt curves correlate at 98.7 %.
+  - 2026-12-25, after about 9.5 h of printing and a night's cooling: left 105 Hz, right
+    too slack to ring; a quarter turn on its tensioner brought it back to 105 Hz. Both
+    still read 105 Hz after the resonance tests. Correlation 94.7 %, X 65.6 Hz,
+    Y 48.6 Hz; the input shaper stays. Still to confirm after the next long print.
 - **Upper left XY joint**: cracked from the old filament's weak layer adhesion,
   noticed after the 2026-12-23 tests and replaced on 2026-12-24. In the first test with
   the new part, before retensioning the belts and checking the screws, X and Y measured
   only 56.2 and 39.8 Hz, so recheck the tension after any gantry work.
+- **Fans** (2026-12-25, to reduce noise): the two GDSTIME 6020 controller fans run at 35 %
+  (45 % before; 65 % in the summer), and the exhaust target is 42 °C (35 °C before, which
+  meant about 80–100 % while printing). A printed tunnel lets a 4010 fan blow directly on
+  the stepper drivers and solved their overheating alarms from the summer; the sensor
+  glued to a heatsink base reads around 50 °C. Above 60 °C: raise the controller fans.
 - **A/B steppers** (since 2026-09-28): 16 microsteps with interpolation, SpreadCycle
   (`stealthchop_threshold = 0`), 1.4 A. The vibration sweep was measured with these.
 - **Motor resonance** (vibration sweep, 2026-12): the A/B motors resonate at about

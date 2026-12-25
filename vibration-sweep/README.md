@@ -178,8 +178,9 @@ data is in `../input-shaper/` (`belt_a_…`, `belt_b_…`).
 A crack in the upper left XY joint was noticed afterwards, so these measurements were
 probably taken with a cracked part. It was replaced on 2026-12-24 and the belts were
 tensioned. The repeated resonance tests give X 70.0 Hz, Y 48.8 Hz, and both belts peak
-at 48.5 and 68.8 Hz with 98.7 % correlation. The `20261224_105700` files are the new
-reference. The vibration sweep itself hasn't been repeated with the new part yet.
+at 48.5 and 68.8 Hz with 98.7 % correlation. The `20261224_105700` files are the
+reference for matched belts; the belts settled afterwards (see the top README). The
+vibration sweep itself hasn't been repeated with the new part yet.
 
 ## Things to try once you have a baseline
 
