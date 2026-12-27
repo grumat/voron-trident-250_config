@@ -82,6 +82,10 @@ limits, so this occasionally fails; with CAN the error rate is acceptable but no
 zero. The ideal umbilical would add two or three wires so the probe connects
 directly to the Octopus, keeping the trigger and the steppers on one controller.
 
+Z first homed on a switch (`endstop_z_switch.cfg`). Once the printer was heat
+soaked it proved less precise than a Panasonic inductive sensor, which replaced it
+(see [`z-probe_benchmark/`](z-probe_benchmark/)). The switch is still wired to DIAG2.
+
 ## Key results
 
 - **Input shaper** (in use since 2026-12-24): X mzv @ 70.0 Hz, Y mzv @ 48.8 Hz, measured
