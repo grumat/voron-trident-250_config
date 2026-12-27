@@ -11,7 +11,8 @@ built from a CopyMaster3D Trident 250 kit.
 - **Toolhead:** DragonBurner with an HGX-Lite extruder, TZE3 v3 hotend and a
   Fysetc H36 Combo toolhead board (ADXL345 on board). The TZE3 uses one-piece
   nozzles with the heat break built in, so a nozzle swaps quickly as a single part.
-- **CAN bus:** mainboard and toolhead board both on `can0`, through a UCAN adapter
+- **CAN bus:** mainboard and toolhead board both on `can0`, with the
+  Octopus itself as the USB-to-CAN bridge (Klipper firmware, no separate adapter)
 - **Homing:** sensorless X/Y (replaced Hall-effect endstops); Z homes on the probe
 
 ## Contents
@@ -70,7 +71,8 @@ its noise rejection was poor, the toolhead board mostly failed to be detected at
 boot, and when it was, the connection dropped mid-print. USB, the "modern"
 option, was rejected too: any interference makes the device re-enumerate, the USB
 handshake interrupts the link, and Klipper's real-time communication stops the
-print at once. CAN through the UCAN adapter replaced both.
+print at once. CAN replaced both, first through a UCAN
+adapter and now with the Octopus as the USB-to-CAN bridge.
 
 CAN works well, with one weak spot that every umbilical link shares: Z homing
 and probing. The inductive probe is read by the toolhead board while the Octopus
