@@ -75,9 +75,9 @@ with PdfPages(sys.argv[2]) as pdf:
     a.text(50,75,'Fan rewiring and connection list',fontsize=17,weight='bold',va='center')
     y=table(50,180,[180,170,300,360,330,400,330],[
      ('Filter line','Port','Pin','Fan','Capacitor','Change','Speed old > new'),
-     ('1','FAN2','PD12','Bay fan 1 (6020)','220 µF / 50 V','same port','35 % > 55 %'),
-     ('2','FAN3','PD13','Bay fan 2 (6020)','220 µF / 50 V','was on FAN1 (PE5)','35 % > 55 %'),
-     ('3','FAN4','PD14','TMC blower (4010)','220 µF / 50 V','same port','50 % > 75 %'),
+     ('1','FAN2','PD12','Bay fan 1 (6020)','220 µF / 50 V','same port','35 % > 50 %'),
+     ('2','FAN3','PD13','Bay fan 2 (6020)','220 µF / 50 V','was on FAN1 (PE5)','35 % > 50 %'),
+     ('3','FAN4','PD14','TMC blower (4010)','220 µF / 50 V','same port','50 % > 60 %'),
      ('4','FAN5','PD15','Exhaust (6020)','330 µF / 35 V','was on FAN3 (PD13)','min 25 % > 50 %')],'Fans (24 V, 0.1 A each), all at 25 kHz hardware PWM with the filter')
     y2=y+110
     table(50,y2,[340,320,200,430],[('Connector','Used for','Pin','Note'),
@@ -85,7 +85,7 @@ with PdfPages(sys.argv[2]) as pdf:
      ('MOTOR2_1','Z0 front left','PF11','MOTOR2_2 (parallel) is empty'),('MOTOR3','Z1 rear centre','PG4',''),('MOTOR4','Z2 front right','PF9',''),
      ('Power inputs','24 V, three pairs','','MOTOR, MAIN and BED linked'),
      ('HE0 + T0','Aux heater (tool)','PA2, PF4','aux-heater.cfg, off by default'),('HE1','Bed SSR','PA3','control side of the SSR'),('HE2','Case light','PB10',''),
-     ('TB','Bed thermistor','PF3','Generic 3950'),('T1','Chamber sensor','PF5','Generic 3950'),('T2','TMC heatsink sensor','PF6','warns at 60, pauses at 70 °C'),
+     ('TB','Bed thermistor','PF3','Generic 3950'),('T1','Chamber sensor','PF5','Generic 3950'),('T2','TMC heatsink sensor','PF6','warns at 62, pauses at 72 °C'),
      ('DIAG3','Filament sensor','PG11','inverted in the config (!PG11)'),('DIAG2','Z switch, not used','PG10','endstop_z_switch.cfg, off'),('EXP1 + EXP2','Mini12864 display','see page 1',''),
      ('USB-C','NanoPC-T4 (host)','PA11 PA12',''),('RJ11','CAN to toolhead','PD0 PD1','RJ11 > JST-XH joint > umbilical')],'Everything else in the Klipper config')
     a.text(1400,y2-28,'Before switching on',fontsize=12,weight='bold',va='center')
